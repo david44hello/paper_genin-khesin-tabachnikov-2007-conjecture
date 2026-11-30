@@ -1,0 +1,80 @@
+\begin{figure}[t!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=0.92cm, y=1cm, font=\small, >=stealth]
+  \node[anchor=west, font=\small\bfseries] at (0, 11.55) {(A) Oval rigidity, quantitative stability, and higher dimensions: Before vs.\ After};
+
+  \node[anchor=east, font=\footnotesize\bfseries] at (3.85, 10.90) {What is assumed};
+  \node[font=\footnotesize\bfseries] at (6.725, 10.90) {Before this work (2007--2026)};
+  \node[font=\footnotesize\bfseries] at (13.40, 10.90) {After this work};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (3.85, 10.00) {Conjugate pairs commute\\[-1pt]\scriptsize($F_{u,v_2(u)}^2=\id$, no $\kappa>0$ assumed)};
+  \fill[unknownK, draw=black!55, densely dashed, rounded corners=2pt] (4.00, 9.57) rectangle (9.45, 10.43);
+  \node[font=\scriptsize\bfseries, text=black!75, align=center] at (6.725, 10.00) {OPEN for general ovals\\[-1pt]\textnormal{(centrally symmetric only \cite{GKT2007,Tabachnikov2022})}};
+  \draw[->, very thick, holdsK!55!black] (9.60, 10.00) -- (10.02, 10.00);
+  \fill[holdsK!68, draw=holdsK!50!black, thick, rounded corners=2pt] (10.15, 9.57) rectangle (16.65, 10.43);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.40, 10.00) {PROVED at $C^3 \cap H^{7/2}$\\[-1pt]\textnormal{(Thm.\ \ref{thm:exp-q2}; $C^5$ case also in \cite{GoelFocused})}};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (3.85, 8.90) {Full 2007 conjecture\\[-1pt]\scriptsize(all direction pairs $(u,v)$)};
+  \fill[unknownK, draw=black!55, densely dashed, rounded corners=2pt] (4.00, 8.47) rectangle (9.45, 9.33);
+  \node[font=\scriptsize\bfseries, text=black!75, align=center] at (6.725, 8.90) {OPEN since 2007\\[-1pt]\textnormal{unsolved even for real-analytic ovals}};
+  \draw[->, very thick, holdsK!55!black] (9.60, 8.90) -- (10.02, 8.90);
+  \fill[holdsK!68, draw=holdsK!50!black, thick, rounded corners=2pt] (10.15, 8.47) rectangle (16.65, 9.33);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.40, 8.90) {PROVED at $C^2 \cap H^{5/2}$\\[-1pt]\textnormal{(Thm.\ \ref{thm:exp-gkt})}};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (3.85, 7.80) {Quantitative stability\\[-1pt]\scriptsize($\kappa > 0$, commutes up to $\varepsilon$)};
+  \fill[unknownK, draw=black!55, densely dashed, rounded corners=2pt] (4.00, 7.37) rectangle (9.45, 8.23);
+  \node[font=\scriptsize\bfseries, text=black!75, align=center] at (6.725, 7.80) {None known to us\\[-1pt]\textnormal{(exact rigidity was open)}};
+  \draw[->, very thick, holdsK!55!black] (9.60, 7.80) -- (10.02, 7.80);
+  \fill[holdsK!68, draw=holdsK!50!black, thick, rounded corners=2pt] (10.15, 7.37) rectangle (16.65, 8.23);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.40, 7.80) {PROVED: within $C\varepsilon^{\frac{k-1}{4(k+1)}}$ of ellipse\\[-1pt]\textnormal{(Thm.\ \ref{thm:exp-stab}; unbeatable limit $1/4$, Prop.\ \ref{prop:exp-extremal})}};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (3.85, 6.62) {Rough ovals (commuting\\[-1pt]\scriptsize pairs, or invariant measure)};
+  \fill[unknownK, draw=black!55, densely dashed, rounded corners=2pt] (4.00, 6.04) rectangle (9.45, 7.20);
+  \node[font=\fontsize{6.2}{6.9}\selectfont\bfseries, text=black!75, align=center] at (6.725, 6.62) {Stated for smooth ovals \cite{GKT2007,Tabachnikov2022}:\\[-0.5pt]\textnormal{symmetry (needs no smoothness)}\\[-0.5pt]\textnormal{or a common coordinate;}\\[-0.5pt]\textnormal{corners \& singularities untreated}};
+  \draw[->, very thick, holdsK!55!black] (9.60, 6.62) -- (10.02, 6.62);
+  \fill[holdsK!68, draw=holdsK!50!black, thick, rounded corners=2pt] (10.15, 6.04) rectangle (16.65, 7.20);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.40, 6.62) {PROVED (Thms.\ \ref{thm:exp-c0c1}--\ref{thm:exp-sing})\\[-1pt]\textnormal{No corners; symmetric/measure $\Rightarrow$ ellipse;}\\[-1pt]\textnormal{no non-empty nowhere-dense singular set}};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (3.85, 5.44) {Higher dimensions $\R^d$\\[-1pt]\scriptsize($d \ge 3$, commuting $2$-sections)};
+  \fill[unknownK, draw=black!55, densely dashed, rounded corners=2pt] (4.00, 5.01) rectangle (9.45, 5.87);
+  \node[font=\scriptsize\bfseries, text=black!75, align=center] at (6.725, 5.44) {No result: classical step to $\R^d$\\[-1pt]\textnormal{\cite{Burton1976,Busemann1955} needed the planar theorem}};
+  \draw[->, very thick, holdsK!55!black] (9.60, 5.44) -- (10.02, 5.44);
+  \fill[holdsK!68, draw=holdsK!50!black, thick, rounded corners=2pt] (10.15, 5.01) rectangle (16.65, 5.87);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.40, 5.44) {PROVED (Cor.\ \ref{cor:exp-rd})\\[-1pt]\textnormal{ellipsoid rigidity via planar theorem}};
+
+  \draw[black!25, thick] (0, 4.45) -- (16.65, 4.45);
+
+  \node[anchor=west, font=\small\bfseries] at (0, 3.92) {(B) Smoothness thresholds of our method for general (non-symmetric) ovals: Before vs.\ After};
+
+  \node[anchor=east, font=\footnotesize\bfseries] at (1.85, 3.00) {Before:};
+  \fill[unknownK, draw=black!55, densely dashed] (2.05, 2.65) rectangle (16.60, 3.35);
+  \node[font=\footnotesize\bfseries, text=black!75] at (9.325, 3.00) {OPEN across all smoothness classes (including $C^\infty$ and real-analytic $C^\omega$)};
+
+  \node[anchor=east, font=\footnotesize\bfseries] at (1.85, 1.85) {After:};
+  \fill[unknownK, draw=black!55, densely dashed] (2.05, 1.45) rectangle (5.85, 2.25);
+  \node[font=\scriptsize, text=black!75, align=center] at (3.95, 1.85) {Open\\[-1pt](no corners, Thm.\ \ref{thm:exp-c0c1})};
+  \fill[teal!28, draw=teal!65!black, thick] (5.85, 1.45) rectangle (9.55, 2.25);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (7.70, 1.85) {Full conjecture\\[-1pt]\textnormal{Thm.\ \ref{thm:exp-gkt} ($C^2\!\cap\!H^{5/2}$)}};
+  \fill[holdsK!72, draw=holdsK!50!black, thick] (9.55, 1.45) rectangle (16.60, 2.25);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.075, 1.85) {Conjugate pairs \& conjecture\\[-1pt]\textnormal{Thm.\ \ref{thm:exp-q2} ($C^3\!\cap\!H^{7/2}$ to $C^\omega$; $C^5$ in \cite{GoelFocused})}};
+
+  \draw[->, thick] (1.95, 1.05) -- (16.75, 1.05);
+  \foreach \x/\lab in {2.05/$C^0$, 3.95/$C^1$, 5.85/$C^2\!\cap\!H^{5/2}$, 9.55/$C^3\!\cap\!H^{7/2}$, 11.90/$C^5$, 14.25/$C^\infty$, 16.60/$C^\omega$} {
+    \draw[thick] (\x, 0.95) -- (\x, 1.15);
+    \node[anchor=north, font=\scriptsize] at (\x, 0.90) {\lab};
+  }
+  \node[anchor=north, font=\scriptsize\itshape, text=black!65] at (9.325, 0.36) {Increasing smoothness of the oval $\gamma$ (no a priori $\kappa > 0$ assumption; non-empty nowhere-dense singular sets excluded by Thm.\ \ref{thm:exp-sing})};
+
+  \node[anchor=west, font=\scriptsize\bfseries] at (0.0, -0.315) {Panel (B):};
+  \fill[holdsK!72, draw=holdsK!50!black, thick] (2.15, -0.45) rectangle (2.60, -0.18);
+  \node[anchor=west, font=\scriptsize] at (2.70, -0.315) {Proved (conjugate pairs \& conj.)};
+  \fill[teal!28, draw=teal!65!black, thick] (8.35, -0.45) rectangle (8.80, -0.18);
+  \node[anchor=west, font=\scriptsize] at (8.90, -0.315) {Proved (full conjecture)};
+  \fill[unknownK, draw=black!55, densely dashed] (13.30, -0.45) rectangle (13.75, -0.18);
+  \node[anchor=west, font=\scriptsize] at (13.85, -0.315) {Open / unknown};
+\end{tikzpicture}%
+}
+\caption{Summary of results in this expanded preprint compared to the state of the art before this work. \textbf{(A)}~Extensions of the $C^5$ rigidity theorem of~\cite{GoelFocused} across four directions---Sobolev smoothness thresholds ($H^s$: $s$ derivatives in the mean-square sense; $C^3 \cap H^{7/2}$ under commuting conjugate involutions and $C^2 \cap H^{5/2}$ under the full 2007 conjecture), quantitative stability on positively curved $C^{2k+3}$ ovals, global rough-oval ($C^0$) and singularity-propagation theorems, and $\R^d$ ($d\ge 3$) ellipsoid rigidity via $2$-plane sections---while smoothness below $C^2 \cap H^{5/2}$ remains open. \textbf{(B)}~Smoothness spectrum for general non-symmetric ovals: previously open across all smoothness classes, now proved down to $C^3 \cap H^{7/2}$ (commuting conjugate pairs alone) and $C^2 \cap H^{5/2}$ (the full conjecture, or commuting conjugate pairs together with the order-$4$ partner directions of Section~\ref{sec:exp-gkt}).}
+\label{fig:exp-before-after}
+\end{figure}

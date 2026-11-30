@@ -1,0 +1,84 @@
+\section{Automatic positive curvature, \texorpdfstring{$C^0 \cap H^{1/2}$}{C0 cap H1/2} calculus, and Radon symmetrization}\label{sec:exp-prelim}
+
+For $\theta \in S^1 := \R/2\pi\Z$, set $e(\theta) := (\cos\theta, \sin\theta)$ and $t(\theta) := e'(\theta) = (-\sin\theta, \cos\theta)$.
+
+\begin{lemma}[Automatic $\kappa > 0$ for $C^2$ ovals]\label{lem:exp-kappa}
+Let $\gamma \subset \R^2$ be any $C^2$ strictly convex oval ($0 \le \kappa \le \kappa_{\max} < \infty$) satisfying $F_{u,v_2(u)}^2 = \id$ for all $u \in \RP^1$. Writing $\tilde{h}_{\min} := \min_{\theta} \frac{1}{2}(h(\theta)+h(\theta+\pi)) > 0$ for the minimum half-width and $K_{\max} := \max_{\theta} \det[\tilde{\gamma}(\theta), \tilde{\gamma}(\theta_2(\theta))] > 0$ for the maximum conjugate-diameter area (with $\theta_2(\theta) \in (\theta,\theta+\pi)$ defined by~\eqref{eq:exp-radon-sym} below),
+\[
+\kappa(\gamma(\theta)) \ge \frac{\tilde{h}_{\min}^6}{2 K_{\max}^4 \kappa_{\max}} > 0 \qquad (\forall\,\theta \in S^1).
+\]
+Consequently, if $\gamma(\ell)$ belongs to $C^{k,\alpha}$ ($k \ge 2$, $\alpha \in [0,1]$) or $C^k \cap H^{k+1/2}$ ($k \ge 2$), its Gauss map is a global diffeomorphism of one lower class, its support function $h(\theta) := \gamma(\theta)\cdot e(\theta)$ belongs to the same class on $S^1$, and its radius of curvature $R(\theta) := h(\theta) + h''(\theta) = 1/\kappa(\gamma(\theta))$ is strictly positive everywhere.
+\end{lemma}
+
+\begin{proof}
+Strict convexity makes the Gauss map $\gamma \to S^1$ a homeomorphism with inverse $\theta \mapsto \gamma(\theta)$. By the supporting-line inequalities $\gamma(\theta)\cdot e(\phi) \le h(\phi)$ and $\gamma(\phi)\cdot e(\theta) \le h(\theta)$, difference quotients of $h$ are squeezed between $\gamma(\theta)\cdot\frac{e(\phi)-e(\theta)}{\phi-\theta}$ and $\gamma(\phi)\cdot\frac{e(\phi)-e(\theta)}{\phi-\theta}$, so continuity of $\gamma(\phi)$ yields $h \in C^1(S^1)$ with $h'(\theta) = \gamma(\theta)\cdot t(\theta)$. Hence $\tilde{\gamma}(\theta) := \frac{1}{2}(\gamma(\theta) - \gamma(\theta+\pi)) = \tilde{h}(\theta)e(\theta) + \tilde{h}'(\theta)t(\theta)$ is continuous with $\tilde{h}(\theta) := \frac{1}{2}(h(\theta) + h(\theta+\pi)) \ge \tilde{h}_{\min} > 0$.
+
+For any $u$ with conjugate $v = v_2(u)$ and $v$-tangency points $C, D$, strict convexity gives $v \neq u$, and $\gamma \in C^2 \subset C^1$ gives $f_u(C) \neq C$; then $f_v(f_u(C)) = f_u(f_v(C)) = f_u(C)$ forces $f_u(C) = D$, i.e., $CD \parallel u$. Now take $u \parallel t(\theta_1)$ and $C = \gamma(\theta_2)$, $D = \gamma(\theta_2+\pi)$; then $v = v_2(u)$ reads $\tilde{\gamma}(\theta_1)\cdot e(\theta_2) = 0$ and $CD \parallel u$ reads $\tilde{\gamma}(\theta_2)\cdot e(\theta_1) = 0$. Thus (cf.\ the proofs of~\cite[Theorem~7.2]{GKT2007} and~\cite[Theorem~3]{Tabachnikov2022})
+\begin{equation}\label{eq:exp-radon-sym}
+\tilde{\gamma}(\theta_1)\cdot e(\theta_2) = 0 \iff \tilde{\gamma}(\theta_2)\cdot e(\theta_1) = 0,
+\end{equation}
+defining $\theta_2 : S^1 \to S^1$ with $\theta_2(\theta_1) \in (\theta_1, \theta_1+\pi)$ and $\theta_2(\theta_2(\theta_1)) = \theta_1 + \pi$; since $t(\theta_2(\theta_1)) = -\tilde{\gamma}(\theta_1)/\|\tilde{\gamma}(\theta_1)\|$, $\theta_2$ is a homeomorphism.
+
+Let $U_+ := \{\theta \in S^1 : \kappa(\gamma(\theta)) > 0\}$. Continuity of $\kappa \circ \gamma$ makes $U_+$ open, and $U_+$ is dense because $\kappa \equiv 0$ on $(\theta_a, \theta_b)$ would give $\theta_b - \theta_a = \int_{\ell(\theta_a)}^{\ell(\theta_b)} \kappa(\ell)\,d\ell = 0$. Set $U := U_+ \cap (U_+ + \pi)$ and $W_1 := U \cap \theta_2^{-1}(U)$ (open, dense, $\theta_2(W_1) = W_1$). On $W_1$, $\tilde{\gamma}$ is locally $C^1$ with $\tilde{\gamma}'(\theta) = \tilde{R}(\theta)t(\theta)$ ($\tilde{R} := \frac{1}{2}(R_+ + R_-) \ge \kappa_{\max}^{-1}$). Setting $\Delta := \theta_2 - \theta_1 \in (0,\pi)$ gives $\tilde{\gamma}(\theta_1) = -\frac{\tilde{h}(\theta_1)}{\sin\Delta}t(\theta_2)$, $\tilde{\gamma}(\theta_2) = \frac{\tilde{h}(\theta_2)}{\sin\Delta}t(\theta_1)$, and continuous $K(\theta_1) := \det[\tilde{\gamma}(\theta_1), \tilde{\gamma}(\theta_2)] = \frac{\tilde{h}(\theta_1)\tilde{h}(\theta_2)}{\sin\Delta} \in (0, K_{\max}]$ with $K(\theta_2) = K(\theta_1)$. Since $\partial_{\theta_2}(\tilde{\gamma}(\theta_1)\cdot e(\theta_2)) = -\frac{\tilde{h}(\theta_1)}{\sin\Delta} \neq 0$, the implicit function theorem gives on $W_1$:
+\[
+\frac{d\theta_2}{d\theta_1} = \frac{\tilde{R}(\theta_1)\sin^2\Delta}{\tilde{h}(\theta_1)} = \frac{f(\theta_1)}{K(\theta_1)^2}\,\frac{\tilde{h}(\theta_2)^2}{\tilde{h}(\theta_1)^2}, \qquad f(\theta) := \tilde{R}(\theta)\,\tilde{h}(\theta)^3.
+\]
+Differentiating $\theta_2(\theta_2(\theta_1)) = \theta_1 + \pi$ on $W_1$ gives $\theta_2'(\theta_2)\theta_2'(\theta_1) = 1$, forcing $f(\theta_1)f(\theta_2) = K(\theta_1)^4 \le K_{\max}^4$. Since $f(\theta_2) \ge \tilde{h}_{\min}^3/\kappa_{\max}$, on $W_1$ we obtain
+\[
+\frac{1}{2\kappa(\gamma(\theta_1))} < \tilde{R}(\theta_1) = \frac{K(\theta_1)^4}{\tilde{h}(\theta_1)^3 f(\theta_2)} \le \frac{K_{\max}^4\kappa_{\max}}{\tilde{h}_{\min}^6} \implies \kappa(\gamma(\theta_1)) > \frac{\tilde{h}_{\min}^6}{2 K_{\max}^4\kappa_{\max}} > 0.
+\]
+Density of $W_1$ and continuity of $\kappa \circ \gamma$ extend this lower bound to all of $S^1$. Regularity transfer follows from $\theta'(\ell) = \kappa(\ell) > 0$, $h'(\theta) = \gamma(\theta)\cdot t(\theta)$, and Lemma~\ref{lem:exp-h12}(2) below.
+\end{proof}
+
+For $g \in L^2(S^1)$ with Fourier coefficients $\hat{g}_n := \frac{1}{2\pi}\int_{S^1} g(\theta)e^{-in\theta}\,d\theta$, set $\|g\|_{\dot{H}^{1/2}}^2 := \sum_{n\in\Z} |n|\,|\hat{g}_n|^2$.
+
+\begin{lemma}[Elementary calculus of $C^0 \cap H^{1/2}(S^1)$]\label{lem:exp-h12}
+The space $C^0 \cap H^{1/2}(S^1)$ satisfies the following elementary properties:
+\begin{enumerate}
+\item[\textup{(1)}] \emph{Exact Gagliardo--Fej\'er identity:} For every $g \in L^2(S^1)$,
+\[
+\frac{1}{2\pi}\int_{S^1}\int_{-\pi}^{\pi} \frac{|g(\theta+t) - g(\theta)|^2}{4\sin^2(t/2)}\,dt\,d\theta = 2\pi\|g\|_{\dot{H}^{1/2}}^2.
+\]
+Hence $C^{0,\alpha}(S^1) \subset C^0 \cap H^{1/2}(S^1)$ for all $\alpha > 1/2$, $H^s(S^1) \subset C^2 \cap H^{5/2}(S^1)$ for all $s > 5/2$ (including $H^3 = W^{3,2}$), and $H^s(S^1) \subset C^3 \cap H^{7/2}(S^1)$ for all $s > 7/2$ (including $H^4$).
+\item[\textup{(2)}] \emph{Algebra and diffeomorphism closure:} $C^0 \cap H^{1/2}(S^1)$ is an algebra closed under bounded reciprocals and composition with $C^1$ diffeomorphisms; hence for every $k \ge 1$, $C^k \cap H^{k+1/2}$ is closed under composition and inversion of local $C^k \cap H^{k+1/2}$ diffeomorphisms with non-vanishing derivative (and for $k \ge 2$ defines an affine-invariant local graph regularity class transferring cleanly to arc-length parameterization).
+\item[\textup{(3)}] \emph{Critical $o(\varepsilon^{\pm 1/2})$ bounds:} Fix a smooth, even, compactly supported unit-mass mollifier $\rho_1 \in C_c^\infty((-1,1))$ and set $\rho_\varepsilon(t) := \varepsilon^{-1}\rho_1(t/\varepsilon)$, $g_\varepsilon := g * \rho_\varepsilon$, $r_\varepsilon := g - g_\varepsilon$. For every $g \in H^{1/2}(S^1)$, $\|r_\varepsilon\|_{L^2} = o(\varepsilon^{1/2})$ and $\|g_\varepsilon'\|_{L^2} = o(\varepsilon^{-1/2})$ as $\varepsilon \to 0^+$. Moreover, for any $C^1$-diffeomorphism family $\phi_h : S^1 \to S^1$ with $|\phi_h(\theta) - \theta| \le C_0 |h|$ and $|\phi_h'(\theta) - 1| \le C_0 |h|$ uniformly:
+\begin{itemize}
+\item $\|g \circ \phi_h - g\|_{L^2} = o(|h|^{1/2})$ for every $g \in H^{1/2}(S^1)$;
+\item $\|H \circ \phi_h - H - H' b h\|_{L^2} = o(|h|^{3/2})$ for every $H \in C^1 \cap H^{3/2}(S^1)$ and $b \in C^1(S^1)$ with $|\phi_h(\theta) - \theta - b(\theta)h| \le C_1 h^2$.
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Parseval in $\theta$ gives $\frac{1}{2\pi}\int_{S^1}|g(\theta+t)-g(\theta)|^2\,d\theta = \sum 4\sin^2(nt/2)|\hat{g}_n|^2$, and the Fej\'er kernel identity gives $\int_{-\pi}^\pi \frac{\sin^2(nt/2)}{\sin^2(t/2)}\,dt = 2\pi|n|$.
+(2) Follows from (1) via $|u(x)v(x) - u(y)v(y)| \le \|u\|_\infty|v(x)-v(y)| + \|v\|_\infty|u(x)-u(y)|$, $|u(x)^{-1} - u(y)^{-1}| \le c^{-2}|u(x)-u(y)|$, the chord bound $|\sin(\frac{x-y}{2})| \ge \frac{2}{\pi C}|\sin(\frac{\psi(x)-\psi(y)}{2})|$ for $0 < c \le |\psi'| \le C$, and Fa\`a di Bruno's formula.
+(3) By Parseval,
+\[
+\varepsilon^{-1}\|r_\varepsilon\|_{L^2}^2 = 2\pi\sum_{n\neq 0} \frac{|1 - \hat{\rho}_1(\varepsilon n)|^2}{\varepsilon|n|}\,|n|\,|\hat{g}_n|^2,
+\qquad
+\varepsilon\|g_\varepsilon'\|_{L^2}^2 = 2\pi\sum_{n\neq 0} \bigl(\varepsilon|n|\,|\hat{\rho}_1(\varepsilon n)|^2\bigr)|n|\,|\hat{g}_n|^2;
+\]
+both multipliers are uniformly bounded on $\R$ and vanish at $0$, so dominated convergence on $\sum |n||\hat{g}_n|^2 < \infty$ sends both to $0$. For $\phi_h$, set $\varepsilon := |h|$ and split $g = g_\varepsilon + r_\varepsilon$: $\|r_\varepsilon \circ \phi_h - r_\varepsilon\|_{L^2} \le (\sqrt{2}+1)\|r_\varepsilon\|_{L^2} = o(|h|^{1/2})$, while $g_\varepsilon(\phi_h(\theta)) - g_\varepsilon(\theta) = \int_0^1 g_\varepsilon'(\psi_\tau(\theta))(\phi_h(\theta)-\theta)\,d\tau$ ($\psi_\tau(\theta) := \theta + \tau(\phi_h(\theta)-\theta)$, $\psi_\tau' \in [1/2, 3/2]$) gives $\|g_\varepsilon \circ \phi_h - g_\varepsilon\|_{L^2} \le \sqrt{2}C_0|h|\|g_\varepsilon'\|_{L^2} = o(|h|^{1/2})$ by Minkowski's inequality. Finally,
+\[
+H(\phi_h(\theta)) - H(\theta) - H'(\theta)b(\theta)h = \int_0^1 \bigl(H'(\psi_\tau(\theta)) - H'(\theta)\bigr)\bigl(\phi_h(\theta)-\theta\bigr)\,d\tau + H'(\theta)\bigl(\phi_h(\theta) - \theta - b(\theta)h\bigr)
+\]
+has $L^2$-norm at most $C_0|h|\int_0^1 \|H' \circ \psi_\tau - H'\|_{L^2}\,d\tau + O(h^2) = o(|h|^{3/2})$.
+\end{proof}
+
+\textbf{Notation.} Whenever $\kappa > 0$, set $w(\theta) := h(\theta)+h(\theta+\pi) = 2\tilde{h}(\theta)$, $m := w'/w$, $R_+(\theta) := R(\theta)$, $R_-(\theta) := R(\theta+\pi)$, $u_\pm := 1/R_\pm$, $\tilde{R} := \frac{1}{2}(R_+ + R_-)$, $D := \frac{1}{2}(R_+ - R_-)$, $f := \tilde{R}\tilde{h}^3$, and $q(\theta) := -D/\tilde{R} = \frac{R_- - R_+}{R_- + R_+} \in (-1,1)$ ($q(\theta+\pi) = -q(\theta)$, $R_\pm = \tilde{R}(1\mp q)$). Define $d\tau := d\theta/w(\theta)^2$, $\dot{g} := dg/d\tau = w^2 g'$, and period $T := \int_0^{2\pi} w(\theta)^{-2}\,d\theta$.
+
+\begin{lemma}[Classical $X^3$-ODE for $C^3$ ovals]\label{lem:exp-x3}
+If $\gamma \in C^3$ is strictly convex and satisfies $F_{u,v_2(u)}^2 = \id$ for all $u \in \RP^1$, then there exists $C > 0$ such that $u_+(\theta) + u_-(\theta) = C w(\theta)^3$ for all $\theta \in S^1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:exp-kappa}, $\kappa > 0$, $h \in C^3$, and $R, u_\pm \in C^1$. In the rotated frame $(\Delta x, \Delta y)$ aligned with $(t(\theta_0), e(\theta_0))$ at $A = \gamma(\theta_0)$ (so $B = \gamma(\theta_0+\pi)$ has $\Delta y = -w(\theta_0)$ and $\Delta x = -m(\theta_0)w(\theta_0)$), introduce sheared coordinates $X := \Delta x - m(\theta_0)\Delta y$, $y := \Delta y$. Arc-length $\gamma(\ell) \in C^3$ has $dX/d\ell = \pm 1$ at $A, B$, giving $C^3$ graphs $y_T = -Y_T(X)$ and $y_B = -w(\theta_0) + Y_B(X)$ with $Y_T(0)=Y_T'(0)=Y_B(0)=Y_B'(0)=0$, $Y_T''(0)=u_+$, $Y_B''(0)=u_-$. Integral remainders $Y_T(X) = X^2 g_T(X)$, $Y_B(X) = X^2 g_B(X)$ ($g_T, g_B \in C^1$, $a_2 := g_T(0) = \frac{1}{2}u_+ > 0$, $a_3 := g_T'(0)$, $b_2 := g_B(0) = \frac{1}{2}u_- > 0$, $b_3 := g_B'(0)$) yield a $C^1$ local diffeomorphism $Z(X) := X\sqrt{g_T(X)}$ with $Y_T(X) = Z(X)^2$. In sheared coordinates, $u$-chords are horizontal ($y = \text{const}$) and $v_2(u)$-chords are vertical ($X = \text{const}$), so $F_{u,v_2(u)}^2 = \id$ says $Y_T(X_1) = Y_T(X_2) \implies Y_B(X_1) = Y_B(X_2)$; substituting $X_1 = Z^{-1}(\xi)$ and $X_2 = Z^{-1}(-\xi)$ shows $Y_B(Z^{-1}(\xi)) = Y_B(Z^{-1}(-\xi))$, hence $Q(\xi) := Y_B(Z^{-1}(\xi))/\xi^2 = g_B(Z^{-1}(\xi))/g_T(Z^{-1}(\xi)) \in C^1$ is even near $0$. Therefore $Q'(0) = 0$, which simplifies to $b_3/b_2 = a_3/a_2$. Expanding $\Delta x_T = R_+\phi + \frac{R_+'}{2}\phi^2 + o(\phi^2)$ and $Y_T = \frac{R_+}{2}\phi^2 + \frac{R_+'}{3}\phi^3 + o(\phi^3)$ gives $a_3/a_2 = -m u_+ + \frac{1}{3}u_+'$, and symmetrically on the bottom arc relative to $B$, $b_3/b_2 = m u_- - \frac{1}{3}u_-'$. Equating gives $(u_+ + u_-)' = 3\frac{w'}{w}(u_+ + u_-)$, hence $u_+ + u_- = C w^3$.
+\end{proof}
+
+\begin{proposition}[Radon symmetrization~\cite{Radon1916,Blaschke1956,MartiniSwanepoel2006}]\label{prop:exp-radon}
+Under the hypotheses of Lemma~\ref{lem:exp-kappa}, the conjugate map $\theta_2(\theta_1) \in (\theta_1, \theta_1+\pi)$ lies in $C^1(S^1)$ (and in $C^2 \cap H^{5/2}(S^1)$ if $\gamma \in C^3 \cap H^{7/2}$), $K := \det[\tilde{\gamma}(\theta_1), \tilde{\gamma}(\theta_2)] = \frac{\tilde{h}(\theta_1)\tilde{h}(\theta_2)}{\sin(\theta_2-\theta_1)} > 0$ is constant, $\frac{d\tau_2}{d\tau_1} = \frac{f(\theta_1)}{K^2}$, and $f(\theta_1)f(\theta_2) = K^4$. Moreover, whenever $u_+ + u_- = C w^3$ holds classically, we have $f(\theta) = \frac{f_{\min}}{1 - q(\theta)^2}$ with $f_{\min} := \min f = \frac{1}{4C}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:exp-kappa}, $W_1 = S^1$, so $K'(\theta_1) = \det[\tilde{R}(\theta_1)t(\theta_1), \tilde{\gamma}(\theta_2)] + \det[\tilde{\gamma}(\theta_1), \tilde{R}(\theta_2)t(\theta_2)]\frac{d\theta_2}{d\theta_1} = 0$, giving $K = \text{const}$, $\frac{d\tau_2}{d\tau_1} = \frac{f(\theta_1)}{K^2}$, and $f(\theta_1)f(\theta_2) = K^4$. Substituting $8C\tilde{h}^3 = u_+ + u_- = \frac{2}{\tilde{R}(1-q^2)}$ gives $1 - q^2 = \frac{1}{4Cf}$; continuity and $q(\theta+\pi) = -q(\theta)$ force a zero of $q$, which gives $\frac{1}{4C} = f_{\min}$.
+\end{proof}

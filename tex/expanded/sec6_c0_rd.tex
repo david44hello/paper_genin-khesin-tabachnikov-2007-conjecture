@@ -1,0 +1,56 @@
+\section{Global \texorpdfstring{$C^0$}{C0} theorems, propagation of singularities, and \texorpdfstring{$\R^d$}{Rd} ellipsoids}\label{sec:exp-c0}
+
+This section treats rough ovals and singularity propagation (Theorems~\ref{thm:exp-c0c1}--\ref{thm:exp-sing}) as well as higher-dimensional ellipsoids (Corollary~\ref{cor:exp-rd}). Every proof in this section is self-contained: Theorems~\ref{thm:exp-c0c1}--\ref{thm:exp-c0meas} and Lemma~\ref{lem:exp-prop} use \emph{none} of Sections~\ref{sec:exp-prelim}--\ref{sec:exp-stab} (only Lemma~\ref{lem:exp-h12}(2) is needed when applying Lemma~\ref{lem:exp-prop} to Sobolev classes in Theorem~\ref{thm:exp-sing}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp-c0c1} (Automatic $C^0 \Rightarrow C^1$)]
+\emph{Step 1 (Strict injectivity of $u \mapsto v_2(u)$):} If $v = v_2(u_1) = v_2(u_2)$ with $v$-extreme points $C, D$, strict convexity excludes $C \in \{A_{u_i}, B_{u_i}\}$ (since $A_{u_i} B_{u_i}$ is a $v$-secant), so $f_{u_i}(C) \neq C$ and commutativity forces $f_{u_i}(C) = D$ ($i = 1, 2$), giving $u_1 = u_2 = \dir(CD)$ (and $v_2^2 = \id$).
+
+\emph{Step 2 (Corner setup):} Suppose for contradiction that $\gamma$ has a corner at $P$. Apply an affine transformation so $P = (0,0)$ and the two one-sided tangent rays at $P$ are the positive $x$- and $y$-axes. For $m \in (0, \infty)$ ($u_m = \dir(1, -m)$), $\ell_m(x,y) := y + mx$ is uniquely minimized at $P$ and uniquely maximized at $B(m) = (x(m), y(m))$ ($x, y > 0$). By compactness and Step~1, $m \mapsto B(m)$ is continuous and strictly injective; summing the maximizing inequalities for $m_1 < m_2$ shows $x(m)$ strictly increases and $y(m)$ strictly decreases, so $\beta := \{B(m) : m > 0\}$ is the graph $y = \phi(x)$ of a strictly concave decreasing function on a non-empty open interval $I \subset (0, \infty)$. No corner can exist on $\beta$ (else one point maximizes $\ell_m$ on an $m$-interval, violating injectivity), so $\phi \in C^1(I)$ with $m(x) := -\phi'(x) > 0$ strictly increasing.
+
+\emph{Step 3 (Asymmetry at the corner):} As $m \to 0^+$, $\lambda(x(m)) := \frac{y(m)}{m x(m)} \to +\infty$; choose $[a,b] \subset I$ ($a < b$) with $\lambda \ge 2$. At $x_0 \in [a,b]$ ($m_0 = -\phi'(x_0)$, $s_0 = \phi(x_0)/x_0$, $\lambda_0 = s_0/m_0 \ge 2$), the line $y + m_0 x = t$ ($t \to 0^+$) meets $\gamma$ near $P$ at $X_1(t) = (\frac{t}{m_0} + o(t), o(t))$ and $X_2(t) = (o(t), t + o(t))$, where $\xi(x,y) := s_0 x - y$ takes values $\lambda_0 t + o(t)$ and $-t + o(t)$. Mapping by $f_{v_2(u_{m_0})}$ near $B(m_0)$ gives offsets with ratio $u_+(t)/u_-(t) \to \lambda_0 \ge 2$; commutativity yields $g_{x_0}(-u_-(t)) = g_{x_0}(u_+(t)) > g_{x_0}(\frac{3}{2}u_-(t))$ for $g_{x_0}(u) := \phi(x_0) - \phi(x_0+u) + \phi'(x_0)u$. By the intermediate value theorem on $u_-(t)$, $F_r(x_0) := \phi(x_0 + \frac{3}{2}r) - \phi(x_0 - r) - \frac{5}{2}r\phi'(x_0) \ge 0$ for all $r \in (0, r_0(x_0)]$.
+
+\emph{Step 4 (Baire category contradiction):} The closed sets $E_n := \{x_0 \in [a,b] : F_r(x_0) \ge 0\;\forall\,r \in (0, 1/n]\}$ cover $[a,b]$, so some $E_n$ contains an interval $[a', b']$ ($a' < b'$). Integrating $F_r \ge 0$ over $[a', b']$ using $\int_{-r}^{\frac{3}{2}r} \phi(c+s)\,ds = \frac{5}{2}r\phi(c) + \frac{5}{8}r^2\phi'(c) + o(r^2)$ gives $0 \le \frac{5}{8}r^2(\phi'(b') - \phi'(a')) + o(r^2)$, contradicting $\phi'(b') < \phi'(a')$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp-c0sym} ($C^0$ centrally symmetric rigidity)]
+The argument is that of~\cite[Theorem~3]{Tabachnikov2022} (stated there for smooth ovals under rotation conjugacy for all pairs), whose idea is in the proof of~\cite[Theorem~7.2]{GKT2007}; that argument (inscribed parallelograms centered at the center of symmetry, hence an affine reflection symmetry in every direction, hence an ellipse by the John ellipse) takes no derivative and uses the hypothesis only for the conjugate pairs. We record it for merely continuous ovals because Theorems~\ref{thm:exp-c0meas} and~\ref{thm:exp-sing} rest on it. Translate the center of symmetry to $0$, so $S(P) := -P$ commutes with $f_u$, $f_v$, and $F_{u,v}$. Then $T := S \circ F_{u,v}$ is an orientation-preserving homeomorphism of $\gamma$ with $T^2 = \id$ and $T(A_u) = S(B_u) = A_u$. On $\gamma \setminus \{A_u\} \cong \R$, any strictly increasing involution is $\id$, so $f_v(P) = -f_u(P)$ for all $P \in \gamma$. Thus $\frac{1}{2}(P + f_u(P)) = \frac{1}{2}(P - f_v(P)) \in \R v$: the oblique reflection $R_{u,v} \in \mathrm{GL}(2,\R)$ along $u$ across $\R v$ preserves $\gamma$. In the unique John (maximum-area inscribed) ellipse frame~\cite{John1948,Berger1990} of $\conv(\gamma)$, every affine automorphism lies in $O(2)$, and since every ray from $0$ meets $\gamma$ at some $A_u$, the reflection axes $\R v_2(u)$ sweep all of $\RP^1$. Hence the symmetry group contains $SO(2)$, so $\gamma$ is a circle in the John frame---an ellipse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp-c0meas} ($C^0$ simultaneous-measure rigidity)]
+First observe the equivalence of the two hypotheses: if $\Phi : \gamma \to \R/2\pi\Z$ conjugates every $F_{u,v} = f_u \circ f_v$ to a rotation $R_{\beta(u,v)}(t) = t + \beta(u,v)$, then the involutions $g_u := \Phi \circ f_u \circ \Phi^{-1}$ satisfy $g_u \circ R_\beta \circ g_u = g_v \circ g_u = R_{-\beta}$ for all $\beta = \beta(u,v)$ (which sweep $\R/2\pi\Z$ continuously as $v$ varies), forcing $g_u(t) = 2\alpha(u) - t \pmod{2\pi}$ and hence invariance of $\mu := \Phi^*(\frac{dt}{2\pi})$ under every $f_u$; conversely, given an atomless full-support $f_u$-invariant probability measure $\mu$, parameterizing $\gamma$ by $t = \Phi(P) \in \R/2\pi\Z$ with $\Phi_*\mu = \frac{dt}{2\pi}$ forces every orientation-reversing involution $f_u$ to satisfy $\Phi(f_u(P)) = 2\alpha(u) - \Phi(P) \pmod{2\pi}$. Thus the direction of any chord $\gamma(t_1)\gamma(t_2)$ depends only on $t_1 + t_2 \pmod{2\pi}$, and $F_{u,v_2(u)}$ acts as a rigid rotation in $t$ swapping $A_u \leftrightarrow B_u$, hence $F_{u,v_2(u)}^2 = \id$. For all $t_1, t_2$ with $t_2 \not\equiv t_1, t_1+\pi \pmod{2\pi}$,
+\[
+\gamma(t_1)\gamma(t_2) \parallel \gamma(t_1+\pi)\gamma(t_2+\pi)
+\qquad\text{and}\qquad
+\gamma(t_1)\gamma(t_2+\pi) \parallel \gamma(t_2)\gamma(t_1+\pi),
+\]
+so the four vertices $\gamma(t_1), \gamma(t_2), \gamma(t_1+\pi), \gamma(t_2+\pi)$ form a non-degenerate parallelogram and $\gamma(t_1) + \gamma(t_1+\pi) \equiv 2M$ is constant. Theorem~\ref{thm:exp-c0sym} concludes $\gamma$ is an ellipse.
+\end{proof}
+
+\begin{lemma}[General propagation of singularities]\label{lem:exp-prop}
+Let $\mathfrak{X}$ be any local graph regularity class that is affine-invariant for $C^1$ graphs, closed under composition and inversion of local $\mathfrak{X}$-diffeomorphisms with non-vanishing derivative, and transfers cleanly from local graphs to arc-length parameterization (in particular, $\mathfrak{X} \in \{C^3, C^4, C^2 \cap H^{5/2}, C^3 \cap H^{7/2}\}$ by Lemma~\ref{lem:exp-h12}(2)). If a $C^0$ strictly convex oval $\gamma$ satisfies $F_{u,v_2(u)}^2 = \id$ for all $u \in \RP^1$ and its closed singular set $S := S_{\mathfrak{X}}^{\mathrm{graph}}(\gamma)$ of points where $\gamma$ fails to be locally an $\mathfrak{X}$-graph is nowhere dense in $\gamma$, then $S = \emptyset$ and $\gamma$ is globally $\mathfrak{X}$ in arc-length parameterization.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:exp-c0c1}, $\gamma$ is $C^1$, every $P \in \gamma$ has a unique tangent direction $u(P) \in \RP^1$, and $u \mapsto v_2(u)$ is a homeomorphic involution of $\RP^1$. Suppose $S \neq \emptyset$, fix $P_0 \in S$, set $u_0 := u(P_0)$, $v_0 := v_2(u_0)$, and define $P_1(u) := f_u(P_0)$, $P_2(u) := f_{v_2(u)}(P_0)$ (homeomorphisms $\RP^1 \to \gamma$), and $P_3(u) := f_u(f_{v_2(u)}(P_0))$ (continuous). For any $u \notin \{u_0, v_0\}$ ($v := v_2(u)$), $\{A_u, B_u\}$ and $\{A_v, B_v\}$ are $\langle f_u, f_v \rangle$-invariant and exclude $P_0$, so $P_0, P_1(u), P_2(u), P_3(u)$ are distinct and none has tangent $u$ or $v$. In affine coordinates $(x,y)$ with $u = (1,0)$ and $v = (0,1)$, each $P_i$ lies on a $C^1$ graph $y = g_i(x)$ ($g_i'(x_i) \neq 0$), and $f_v(f_u(P)) = f_u(f_v(P))$ yields $g_0 = g_1 \circ g_3^{-1} \circ g_2$. By closure of $\mathfrak{X}$, $P_0 \in S$ implies at least one of $P_1(u), P_2(u), P_3(u)$ lies in $S$.
+
+Since $N := \{u_0, v_0\} \cup P_1^{-1}(S) \cup P_2^{-1}(S)$ is closed and nowhere dense in $\RP^1$, $P_3$ maps the open dense set $U := \RP^1 \setminus N$ into $S$, so $P_3(\RP^1) = P_3(\overline{U}) \subset S$. Because $\RP^1$ is connected and $S \subset \gamma \cong S^1$ has empty interior, $P_3(\RP^1) = \{Q_0\}$ is a singleton; at $u = u_0$, $Q_0 = f_{v_0}(P_0) = B_{u_0} \neq P_0$. For all $u \notin \{u_0, v_0\}$, $(P_0, P_1(u), Q_0, P_2(u))$ is a $(u, v_2(u))$-parallelogram, so $P_1(u) + P_2(u) = P_0 + Q_0 =: 2M$. By continuity and surjectivity of $P_1$, $2M - \gamma = \gamma$; Theorem~\ref{thm:exp-c0sym} implies $\gamma$ is an ellipse, contradicting $S \neq \emptyset$. Thus $S = \emptyset$ and $\gamma$ is globally $\mathfrak{X}$ in arc length.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp-sing}]
+Immediate from Lemma~\ref{lem:exp-prop} followed by Theorem~\ref{thm:exp-q2} in case~(a) or Theorem~\ref{thm:exp-gkt} in case~(b).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:exp-rd} ($\R^d$ ellipsoid rigidity)]
+Translate $O$ to $0 \in \intr(K)$. Every $2$-plane $\Pi$ through $0$ meets $\partial K$ transversely, so by Theorem~\ref{thm:exp-q2}, Theorem~\ref{thm:exp-gkt}, or Theorem~\ref{thm:exp-sing}, every section $\partial K \cap \Pi$ is an ellipse containing $0$ in its interior. Let $\mu(x) := \inf\{\lambda > 0 : x \in \lambda K\}$ be the continuous Minkowski gauge of $K$ ($\partial K = \{\mu(x) = 1\}$, $\mu(\lambda x) = \lambda\mu(x)$ for $\lambda \ge 0$), and define $\ell(x) := \frac{1}{2}(\mu(x) - \mu(-x))$ and $Q(x) := \mu(x)\mu(-x)$. On any $2$-plane $\Pi \ni 0$, the ellipse $\partial K \cap \Pi = \{x \in \Pi : q_\Pi(x) + 2\ell_\Pi(x) = 1\}$ has boundary points $\mu(x)^{-1}x$ and $-\mu(-x)^{-1}x$ along $\R x$, so $s = \mu(x)$ and $s = -\mu(-x)$ are the two roots of $s^2 - 2\ell_\Pi(x)s - q_\Pi(x) = 0$. By Vieta's formulas, $\ell|_\Pi = \ell_\Pi$ and $Q|_\Pi = q_\Pi$. Since any $x, y \in \R^d$ lie in a $2$-plane through $0$, we obtain: (i)~$\ell(x+y) = \ell(x) + \ell(y)$ and $\ell(\lambda x) = \lambda\ell(x)$, so $\ell(x) = b^T x$ is linear; (ii)~$Q(x+y) + Q(x-y) = 2Q(x) + 2Q(y)$. Following Jordan--von Neumann~\cite{JordanVonNeumann1935}, set $B(x,y) := \frac{1}{4}(Q(x+y) - Q(x-y))$ (continuous, symmetric, odd in $x$); subtracting the two parallelogram identities
+\[
+Q(x_1+x_2\pm y) + Q(x_1-x_2\pm y) = 2Q(x_1\pm y) + 2Q(x_2)
+\]
+yields $B(x_1+x_2, y) + B(x_1-x_2, y) = 2B(x_1, y)$, and swapping $x_1 \leftrightarrow x_2$ and adding gives $B(x_1+x_2, y) = B(x_1, y) + B(x_2, y)$, so $Q(x) = B(x,x) = x^T A x$ ($A \succ 0$). Since $s = \mu(x)$ is the unique positive root of $s^2 - 2\ell(x)s - Q(x) = 0$,
+\[
+\partial K = \{x \in \R^d : \mu(x) = 1\} = \{x \in \R^d : x^T A x + 2 b^T x = 1\}
+\]
+\[
+= \bigl\{x \in \R^d : (x + A^{-1}b)^T A(x + A^{-1}b) = 1 + b^T A^{-1}b\bigr\},
+\]
+so $K$ is an ellipsoid.
+\end{proof}

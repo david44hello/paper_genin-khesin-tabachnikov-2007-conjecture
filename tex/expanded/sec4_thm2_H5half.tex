@@ -1,0 +1,99 @@
+\section{Proof of Theorem~\ref{thm:exp-gkt}: full GKT rigidity at \texorpdfstring{$C^2 \cap H^{5/2}$}{C2 cap H5/2}}\label{sec:exp-gkt}
+
+Using a second canonical pair of directions $v_4^\pm(u)$ that creates an exact $4$-cycle of chords yields one extra relation between opposite arcs, lowering the required smoothness by a full derivative (Step~A: classical proof in $C^3$; Step~B: distributional bootstrap down to $C^2 \cap H^{5/2}$).
+
+\begin{lemma}[Exact $4$-cycle and regularity of $v_4^\pm(u)$]\label{lem:exp-v4}
+Let $\gamma \in C^2$ be strictly convex with $F_{u,v_2(u)}^2 = \id$. For every $u = t(\theta_u)$ with conjugate angle $\theta_2(\theta_u) \in (\theta_u, \theta_u+\pi)$, there exist unique directions $v_4^\pm(u)$ with angles $\theta_{v_4^+}(u) \in (\theta_u, \theta_2)$ and $\theta_{v_4^-}(u) \in (\theta_2, \theta_u+\pi)$ such that, writing $P_1 := f_v(A_u)$, we have $P_2 := f_v(B_u) = f_u(P_1)$. At each $v \in \{v_4^\pm(u)\}$, $\{A_u, P_2, B_u, P_1\}$ is an exact $4$-cycle of $F_{u,v}$ (so topological conjugacy to a rotation forces $F_{u,v}^4 = \id$ directly, without Denjoy theory), and $\theta_{v_4^\pm}, \ell_{P_1^\pm}, \ell_{P_2^\pm} \in C^1(S^1)$ (and in $C^2(S^1)$ if $\gamma \in C^3$).
+\end{lemma}
+
+\begin{proof}
+Set $G(u,v) := (f_v(A_u) - f_v(B_u))\cdot e(\theta_u)$. As $\theta_v$ increases from $\theta_u$ to $\theta_2(\theta_u)$, $P_1(v) = f_v(A_u)$ moves strictly down the left arc from $A_u$ to $B_u$ while $P_2(v) = f_v(B_u)$ moves strictly up the right arc from $B_u$ to $A_u$, so $G(u,v)$ decreases strictly from $+w(\theta_u)$ to $-w(\theta_u)$, yielding a unique root $v_4^+(u)$ (and symmetrically $v_4^-(u)$ on $(\theta_2, \theta_u+\pi)$). Since $v \notin \{u, v_2(u)\}$, the four points $A_u, P_2, B_u, P_1$ are distinct and form the exact $4$-cycle $A_u \mapsto P_2 \mapsto B_u \mapsto P_1 \mapsto A_u$ of $F_{u,v}$ (Figure~\ref{fig:exp-q4}), forcing rotation number $\pm 1/4$ and hence $F_{u,v}^4 = \id$ under topological conjugacy to a rotation. By Lemma~\ref{lem:exp-kappa} ($\kappa > 0$), $\gamma(\ell) \in C^2$ (resp.\ $C^3$) and $\ell_{A_u}(u) \in C^1$ (resp.\ $C^2$); since $P_1 \neq A_u$ is not a $v$-tangency point and $P_1, P_2$ move vertically in opposite directions ($\partial_{\theta_v} G \neq 0$), two applications of the implicit function theorem yield $\theta_{v_4^\pm}, \ell_{P_1^\pm}, \ell_{P_2^\pm} \in C^1(S^1)$ (resp.\ $C^2(S^1)$).
+\end{proof}
+
+\input{fig5_q4_cycle}
+
+\subsection{Step A: Classical proof of Theorem~\ref{thm:exp-gkt} in \texorpdfstring{$C^3$}{C3} (distribution-free)}
+
+Assume $\gamma \in C^3$ satisfies $F_{u,v_2(u)}^2 = \id$ and $F_{u,v_4^\pm(u)}^4 = \id$. By Lemmas~\ref{lem:exp-kappa}, \ref{lem:exp-x3}, and Proposition~\ref{prop:exp-radon}, $\kappa > 0$, $h \in C^3$, $m \in C^2$, $R, u_\pm \in C^1$, $u_+' + u_-' = 3m(u_+ + u_-) \in C^2(S^1)$, and $f = f_{\min}/(1-q^2)$. Fix $\theta_0 \in S^1$, $u = t(\theta_0)$, and $v \in \{v_4^\pm(u)\}$ with shear $m_4(\theta_0) := -\cot(\theta_{v_4^\pm}(\theta_0)-\theta_0) \in C^2$ ($v \parallel e(\theta_0) + m_4 t(\theta_0)$). In sheared coordinates $X := \Delta x - m_4\Delta y$, $y := \Delta y$: near $A$, $y = -Y_T(X)$ has $a_3/a_2 = -m_4 u_+ + \frac{1}{3}u_+'$; near $B$ ($\eta := X - X_B$), $y = -w + Y_B(\eta)$ has $b_3/b_2 = +m_4 u_- - \frac{1}{3}u_-'$; near $P_1, P_2$ (neither having tangent $u$ or $v$), $\gamma$ is given by $C^3$ graphs $y = y_1 + \phi_1(X)$ and $y = y_1 + \phi_2(\eta)$ with $m_1 := \phi_1'(0), n_1 := \phi_2'(0) \in \R \setminus \{0\}$ and $m_2 := \frac{1}{2}\phi_1''(0), n_2 := \frac{1}{2}\phi_2''(0)$. Thus $\Phi(X) := \phi_2^{-1}(\phi_1(X)) = \lambda X + c_2 X^2 + o(X^2)$ has $\lambda := m_1/n_1 \in C^2(S^1; \R\setminus\{0\})$ and $c_2 := \frac{m_2}{n_1} - \frac{n_2 m_1^2}{n_1^3} \in C^1(S^1)$.
+
+Tracing $Q_0 = (X, -Y_T(X))$ near $A$ under $F_{u,v}^4 = \id$ yields the local conjugacy $\Phi(\iota_A(X)) = \iota_B(\Phi(X))$ between $\iota_A(X) = -X - \frac{a_3}{a_2}X^2 + o(X^2)$ and $\iota_B(\eta) = -\eta - \frac{b_3}{b_2}\eta^2 + o(\eta^2)$. Equating $O(X^2)$ coefficients gives $\frac{a_3}{a_2} - \lambda\frac{b_3}{b_2} = \frac{2 c_2}{\lambda}$, i.e.,
+\begin{equation}\label{eq:exp-q4-ode}
+u_+'(\theta_0) + \lambda_\pm(\theta_0)\,u_-'(\theta_0) = 3 m_4(\theta_0)\bigl(u_+(\theta_0) + \lambda_\pm(\theta_0)\,u_-(\theta_0)\bigr) + \frac{6 c_2(\theta_0)}{\lambda_\pm(\theta_0)} \in C^1(S^1).
+\end{equation}
+Subtracting $u_+' + u_-' \in C^2(S^1)$ yields $(\lambda_\pm - 1)u_-' \in C^1(S^1)$. Set $Z := \{\theta \in S^1 : \lambda_+(\theta) = \lambda_-(\theta) = 1\}$ (closed) and $U_{\neq} := S^1 \setminus Z$ (open):
+\begin{enumerate}
+\item On $U_{\neq}$, dividing by $\lambda_\pm - 1 \in C^2$ gives $u_-', u_+' \in C^1(U_{\neq})$, hence $R \in C^2$ near $\theta_0$ and $\theta_0 + \pi$: $\gamma$ is locally $C^4$ on $U_{\neq}$.
+\item On $\intr(Z)$ (using \emph{only} $\gamma \in C^2$, $\kappa > 0$, and $f = f_{\min}/(1-q^2)$): for every $\theta \in \intr(Z)$, $\lambda_+(\theta) = 1$ means $m_1^+ = n_1^+$ (parallel tangents at $P_1^+, P_2^+$), so strict convexity makes $P_1^+, P_2^+$ antipodal in the Gauss map with $P_1^+ P_2^+ \parallel u$; by Radon involution ($v_2^2 = \id$), $\{P_1^+, P_2^+\} = \{C_{v_2}, C'_{v_2}\}$ (the two $v_2(u)$-tangency points), and symmetrically $\{P_1^-, P_2^-\} = \{C_{v_2}, C'_{v_2}\}$. Since $v_4^+ \neq v_4^-$, $P_1^+ \neq P_1^-$, so WLOG $P_1^+ = C_{v_2}, P_2^+ = C'_{v_2}$ and $P_1^- = C'_{v_2}, P_2^- = C_{v_2}$: hence $A C_{v_2} \parallel B C'_{v_2}$ and $A C'_{v_2} \parallel B C_{v_2}$, so $(A, C_{v_2}, B, C'_{v_2})$ is a parallelogram. Its diagonals bisect each other: $M(\theta) := \frac{1}{2}(\gamma(\theta)+\gamma(\theta+\pi)) = M(\theta_2(\theta))$ on $\intr(Z)$. Differentiating via $M, \theta_2 \in C^1(S^1)$ (Lemma~\ref{lem:exp-kappa} and Proposition~\ref{prop:exp-radon}) gives $D(\theta_2(\theta))\theta_2'(\theta)t(\theta_2(\theta)) = D(\theta)t(\theta)$; linear independence of $t(\theta), t(\theta_2(\theta))$ forces $D \equiv 0$, $q \equiv 0$, hence $\tilde{h}'' + \tilde{h} = f_{\min}\tilde{h}^{-3}$ on $\intr(Z)$, so $\tilde{h}, R \in C^\omega(\intr(Z))$: $\gamma$ is locally $C^\omega \subset C^4$ on $\intr(Z)$.
+\item Thus $S_{C^4}^{\mathrm{graph}}(\gamma) \subset \gamma(\partial Z)$ is nowhere dense in $\gamma$. Lemma~\ref{lem:exp-prop} in Section~\ref{sec:exp-c0} (whose proof uses only $F_{u,v_2(u)}^2 = \id$ and Theorems~\ref{thm:exp-c0c1}--\ref{thm:exp-c0sym}, and does not use Theorem~\ref{thm:exp-gkt}) forces $\gamma$ to be globally $C^4 \subset C^3 \cap H^{7/2}$, and Theorem~\ref{thm:exp-q2} concludes $\gamma$ is an ellipse.
+\end{enumerate}
+
+\subsection{Step B: Critical endpoint \texorpdfstring{$C^2 \cap H^{5/2}$}{C2 cap H5/2}}
+
+Now assume $\gamma \in C^2 \cap H^{5/2}$ satisfies $F_{u,v_2(u)}^2 = \id$ and $F_{u,v_4^\pm(u)}^4 = \id$. By Lemmas~\ref{lem:exp-kappa}, \ref{lem:exp-h12}(2), and~\ref{lem:exp-v4}: $\kappa \ge \kappa_{\min} > 0$, $R, u_\pm \in C^0 \cap H^{1/2}(S^1)$, $h, w, \tilde{h} \in C^2 \cap H^{5/2}(S^1)$, $m, m_4 \in C^1(S^1)$, $\lambda_\pm \in C^1(S^1; \R\setminus\{0\})$, $c_2 \in C^0(S^1)$, and $\Phi(X;\theta_0) = \lambda_\pm(\theta_0)X + c_2(\theta_0)X^2 + o(X^2)$ uniformly on $S^1$.
+
+\begin{lemma}[Universal $C^2$ order-$4$ midpoint comparison]\label{lem:exp-q4-mid}
+For every $C^2$ strictly convex oval with $\kappa > 0$ satisfying $F_{u,v_4^\pm(u)}^4 = \id$, let $p_T(r)$ (resp.\ $p_B(s)$) denote the midpoint of the horizontal $u$-chord of half-length $r > 0$ near $A$ (resp.\ half-length $s > 0$ near $B$) in the $m_4$-sheared frame, solving $Y_T(p_T(r)+r) = Y_T(p_T(r)-r)$ (resp.\ $Y_B(p_B(s)+s) = Y_B(p_B(s)-s)$). Then uniformly in $\theta_0 \in S^1$:
+\begin{equation}\label{eq:exp-mid-cmp}
+\frac{p_T(r)}{r^2} - \lambda_\pm(\theta_0)\,\frac{p_B\bigl(|\lambda_\pm(\theta_0)| r\bigr)}{\bigl(|\lambda_\pm(\theta_0)| r\bigr)^2} = -\frac{c_2(\theta_0)}{\lambda_\pm(\theta_0)} + o(1) \qquad (r \to 0^+).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\lambda := \lambda_\pm(\theta_0)$. Since $|p_T(r)| < r$, uniform equicontinuity of $Y_T''$ gives $Y_T(p_T(r)\pm r) = \frac{1}{2}u_+(p_T(r)\pm r)^2 + o(r^2)$, forcing $|p_T(r)| = o(r)$ (and $|p_B(s)| = o(s)$) uniformly. Differentiating $Y_B(p_B(s)+s) = Y_B(p_B(s)-s)$ yields
+\[
+p_B'(s) = -\frac{Y_B'(p_B(s)+s) + Y_B'(p_B(s)-s)}{Y_B'(p_B(s)+s) - Y_B'(p_B(s)-s)} = -\frac{2u_- p_B(s) + o(s)}{2u_- s + o(s)} = o(1) \qquad \text{uniformly in }\theta_0.
+\]
+By $F_{u,v_4^\pm}^4 = \id$, $\eta_1 := \Phi(p_T+r)$ and $\eta_2 := \Phi(p_T-r)$ are $u$-chord endpoints of $Y_B$ with midpoint $p_B(\tilde{r}) = \frac{1}{2}(\eta_1+\eta_2) = \lambda p_T(r) + c_2 r^2 + o(r^2)$ and half-chord $\tilde{r} = \frac{1}{2}|\eta_1-\eta_2| = |\lambda|r + o(r^2)$ uniformly. By the mean value theorem, $|p_B(\tilde{r}) - p_B(|\lambda|r)| \le (\sup|p_B'|)|\tilde{r} - |\lambda|r| = o(r^2)$ uniformly. Dividing $p_B(|\lambda|r) = \lambda p_T(r) + c_2 r^2 + o(r^2)$ by $\lambda r^2$ (using $\frac{1}{\lambda r^2} = \frac{\lambda}{(|\lambda|r)^2}$) gives~\eqref{eq:exp-mid-cmp}.
+\end{proof}
+
+Fix $m_*, \mu \in C^1(S^1)$ ($\mu > 0$). With $\varepsilon := r > 0$, $R_\varepsilon := R * \rho_\varepsilon$, $e_\varepsilon := R - R_\varepsilon$, Lemma~\ref{lem:exp-h12}(3) and uniform continuity of $R$ give
+\begin{equation}\label{eq:exp-moll-R}
+\|e_\varepsilon\|_{L^2} = o(r^{1/2}), \qquad \|R_\varepsilon'\|_{L^2} = o(r^{-1/2}), \qquad \|e_\varepsilon\|_\infty = o(1), \qquad \|R_\varepsilon'\|_\infty = o(r^{-1}).
+\end{equation}
+Define the smooth regularized endpoint $\phi_{0,\varepsilon}^\pm(\theta_0) := b_\varepsilon^\pm(\theta_0)r$ with $b_\varepsilon^\pm := \mu/R_{\pm,\varepsilon}$; then $\|(b_\varepsilon^\pm)'\|_\infty = o(r^{-1})$ and $\|(b_\varepsilon^\pm)'\|_{L^2} = o(r^{-1/2})$, so $\theta_0 \mapsto \theta_0 \pm \sigma b_\varepsilon^\pm(\theta_0)r$ ($\sigma \in [0,1]$) is a smooth diffeomorphism of $S^1$ with derivative in $[\frac{1}{2}, \frac{3}{2}]$ for small $r > 0$.
+
+\begin{lemma}[Direct parametric $L^1(S^1)$ midpoint expansion at $C^2 \cap H^{5/2}$]\label{lem:exp-mid-L1}
+For every $C^2 \cap H^{5/2}$ oval ($\kappa > 0$) and $m_*, \mu \in C^1(S^1)$ ($\mu > 0$), as $r \to 0^+$:
+\begin{align}
+\frac{p_T(\mu r)}{(\mu r)^2} &= \frac{1}{2}m_* u_+ + \frac{1}{2\mu^2 r^2 \phi_{0,\varepsilon}^+}\int_0^{\phi_{0,\varepsilon}^+} (\phi_{0,\varepsilon}^+ - s)\bigl[R_+(\theta_0+s) - R_+(\theta_0-s)\bigr]\,ds + \mathcal{E}_r^+(\theta_0), \label{eq:exp-pT}\\
+\frac{p_B(\mu r)}{(\mu r)^2} &= -\frac{1}{2}m_* u_- - \frac{1}{2\mu^2 r^2 \phi_{0,\varepsilon}^-}\int_0^{\phi_{0,\varepsilon}^-} (\phi_{0,\varepsilon}^- - s)\bigl[R_-(\theta_0+s) - R_-(\theta_0-s)\bigr]\,ds + \mathcal{E}_r^-(\theta_0), \label{eq:exp-pB}
+\end{align}
+where $\|\mathcal{E}_r^\pm\|_{L^1(S^1)} \to 0$ as $r \to 0^+$.
+\end{lemma}
+
+\begin{proof}
+We prove~\eqref{eq:exp-pT} (writing $R := R_+$, $\phi_{0,\varepsilon} := \phi_{0,\varepsilon}^+$, $h_0 := \mu(\theta_0)r$); \eqref{eq:exp-pB} follows via $\theta_0 \mapsto \theta_0+\pi$ and negating $\eta = X - X_B$. Exact Gauss-angle integration in the $m_*$-sheared frame at $A = \gamma(\theta_0)$ gives $X(\phi) = \int_0^\phi R(\theta_0+s)(\cos s + m_*(\theta_0)\sin s)\,ds$ and $Y_T(\phi) = \int_0^\phi R(\theta_0+s)\sin s\,ds$. Let $\phi_1 > 0 > \phi_2$ solve $Y_T(\phi_1) = Y_T(\phi_2)$ and $X(\phi_1) - X(\phi_2) = 2h_0$, so $2p_T(h_0) = X(\phi_1) + X(\phi_2)$. Set $\phi_0 := h_0/R(\theta_0) = u_+\mu r$, $\phi_1 = \phi_0 + \delta_1 = \phi_{0,\varepsilon} + \tilde{\delta}_1$, $\phi_2 = -\phi_0 + \delta_2 = -\phi_{0,\varepsilon} + \tilde{\delta}_2$, $C_0 := 2\max(\mu/R)$, $\Delta(\theta_0, s) := R(\theta_0+s) - R(\theta_0)$, and $H_h(\theta_0) := \int_{-2h}^{2h}|\Delta(\theta_0, s)|\,ds$. By Lemma~\ref{lem:exp-h12}(3) and Minkowski, $\|H_{C_0 r}\|_{L^2} = o(r^{3/2})$ and $\|H_{C_0 r}\|_\infty = o(r)$.
+
+\emph{(1) Bounds on $\tilde{\delta}_j$:} Uniform convergence gives $|\delta_1|, |\delta_2| = o(r)$ uniformly; splitting $R(\theta_0+s) = R(\theta_0) + \Delta(\theta_0, s)$ in $X(\phi_1)-X(\phi_2) = 2R\phi_0$ and $Y_T(\phi_1) = Y_T(\phi_2)$ yields $|\delta_1| + |\delta_2| \le C H_{C_0 r} + C r^3$. Since $|\phi_0 - \phi_{0,\varepsilon}| \le C r|e_\varepsilon|$, \eqref{eq:exp-moll-R} gives $\|\tilde{\delta}_1\|_{L^2} + \|\tilde{\delta}_2\|_{L^2} = o(r^{3/2})$ and $\|\tilde{\delta}_1\|_\infty + \|\tilde{\delta}_2\|_\infty = o(r)$.
+
+\emph{(2) Shift-integral $L^1(S^1)$ bound:} For both signs $\pm$ and $j \in \{1, 2\}$,
+\[
+\left\|\int_{\pm\phi_{0,\varepsilon}(\theta_0)}^{\pm\phi_{0,\varepsilon}(\theta_0)+\tilde{\delta}_j(\theta_0)} |\Delta(\theta_0, s)|\,ds\right\|_{L^1(S^1)} = o(r^2).
+\]
+Indeed, split $\Delta(\theta_0, s) = (R_\varepsilon(\theta_0+s) - R_\varepsilon(\theta_0)) - e_\varepsilon(\theta_0) + e_\varepsilon(\theta_0+s)$. On $[-2C_0 r, 2C_0 r]$, $|R_\varepsilon(\theta_0+s)-R_\varepsilon(\theta_0)| \le M_\varepsilon(\theta_0) := \int_{-2C_0 r}^{2C_0 r}|R_\varepsilon'(\theta_0+t)|\,dt$ with $\|M_\varepsilon\|_{L^2} \le 4C_0 r\|R_\varepsilon'\|_{L^2} = o(r^{1/2})$, so $\int |\tilde{\delta}_j|(M_\varepsilon + |e_\varepsilon|) \le \|\tilde{\delta}_j\|_{L^2}(\|M_\varepsilon\|_{L^2} + \|e_\varepsilon\|_{L^2}) = o(r^2)$. For $e_\varepsilon(\theta_0+s)$, set $v_\pm(\theta_0) := \theta_0 \pm \phi_{0,\varepsilon}(\theta_0)$ ($v_\pm' \in [\frac{1}{2}, \frac{3}{2}]$) and let $\mathcal{M}g(u) := \sup_{0<\rho\le\pi}\frac{1}{2\rho}\int_{-\rho}^\rho |g(u+\tau)|\,d\tau$ be the centered Hardy--Littlewood maximal function on $S^1$~\cite{Stein1970}. Then $\int_{\pm\phi_{0,\varepsilon}}^{\pm\phi_{0,\varepsilon}+\tilde{\delta}_j}|e_\varepsilon(\theta_0+s)|\,ds \le 2|\tilde{\delta}_j(\theta_0)|(\mathcal{M}e_\varepsilon)(v_\pm(\theta_0))$, whose $L^1$-norm is at most $2\sqrt{2}\,C_{\mathrm{HL}}\|\tilde{\delta}_j\|_{L^2}\|e_\varepsilon\|_{L^2} = o(r^2)$. (In the $C^{2,\alpha}$ subcase with $\alpha > 1/2$, no maximal operator is needed: simply bound $|e_\varepsilon| \le \|e_\varepsilon\|_\infty = O(r^\alpha)$ to get $|\tilde{\delta}_j|\|e_\varepsilon\|_\infty = O(r^{1+2\alpha}) = o(r^2)$ pointwise.)
+
+\emph{(3) Expansion around $\pm\phi_{0,\varepsilon}$:} Expanding $0 = Y_T(\phi_1) - Y_T(\phi_2)$ around $\pm\phi_{0,\varepsilon}$ via steps (1)--(2) gives $R(\theta_0)(\tilde{\delta}_1 + \tilde{\delta}_2) = -\frac{1}{\phi_{0,\varepsilon}}\int_0^{\phi_{0,\varepsilon}} s[R(\theta_0+s) - R(\theta_0-s)]\,ds + E_Y$ with $\|E_Y\|_{L^1} = o(r^2)$. Expanding $2p_T(h_0) = X(\phi_1) + X(\phi_2)$ around $\pm\phi_{0,\varepsilon}$ gives $\int_0^{\phi_{0,\varepsilon}}[R(\theta_0+s)-R(\theta_0-s)]\,ds + m_* u_+ h_0^2 + R(\theta_0)(\tilde{\delta}_1+\tilde{\delta}_2) + E_X$ with $\|E_X\|_{L^1} = o(r^2)$. Substituting $R(\tilde{\delta}_1+\tilde{\delta}_2)$ and dividing by $2h_0^2 = 2\mu^2 r^2$ yields~\eqref{eq:exp-pT}.
+\end{proof}
+
+\begin{lemma}[Critical $H^{1/2}$ variable-step distributional limit]\label{lem:exp-varstep}
+Let $R \in C^0 \cap H^{1/2}(S^1)$ ($R > 0$, $u := 1/R$), $\mu, \psi \in C^1(S^1)$ ($\mu > 0$), and $\phi_{0,\varepsilon}(\theta_0) := b_\varepsilon(\theta_0)r$ ($b_\varepsilon := \mu/R_\varepsilon$, $\varepsilon = r$). Then
+\[
+\lim_{r \to 0^+} \int_{S^1} \frac{\psi(\theta_0)}{2\mu(\theta_0)^2 r^2 \phi_{0,\varepsilon}(\theta_0)}\int_0^{\phi_{0,\varepsilon}(\theta_0)} (\phi_{0,\varepsilon}(\theta_0) - s)\bigl[R(\theta_0+s) - R(\theta_0-s)\bigr]\,ds\,d\theta_0 = \frac{1}{6}\int_{S^1} \psi'(w)\,u(w)\,dw.
+\]
+\end{lemma}
+
+\begin{proof}
+Substituting $s = b_\varepsilon(\theta_0)r\tau$ ($\tau \in [0,1]$) gives $I(r) = \int_0^1 (1-\tau)\int_{S^1}\frac{\psi(\theta_0)}{2r\mu(\theta_0)R_\varepsilon(\theta_0)}[R(w_+(\theta_0)) - R(w_-(\theta_0))]\,d\theta_0\,d\tau$ with $w_\pm(\theta_0) := \theta_0 \pm b_\varepsilon(\theta_0)r\tau$ ($w_\pm' \in [\frac{1}{2}, \frac{3}{2}]$, inverse $\theta_0^\pm(w)$). By~\eqref{eq:exp-moll-R}, $\|\frac{d\theta_0^\pm}{dw} - 1\|_{L^2} = o(r^{1/2})$ and $\|R_\varepsilon(\theta_0^\pm(w)) - R_\varepsilon(w)\|_{L^2} = o(r^{1/2})$ uniformly in $\tau \in [0,1]$. Split $R = R_\varepsilon + e_\varepsilon$:
+\begin{itemize}
+\item \emph{Smooth part $R_\varepsilon$:} Integrating by parts in $\tau$ via $1-\tau = (-\frac{1}{2}(1-\tau)^2)'$ cancels $b_\varepsilon r = \mu r/R_\varepsilon$ against $\mu r$, leaving $\frac{1}{4}\int_0^1 (1-\tau)^2\int_{S^1}\frac{\psi(\theta_0)}{R_\varepsilon(\theta_0)^2}[R_\varepsilon'(w_+) + R_\varepsilon'(w_-)]\,d\theta_0\,d\tau$. Changing variables $w = w_\pm(\theta_0)$ gives $\|\frac{\psi(\theta_0^\pm)}{R_\varepsilon(\theta_0^\pm)^2}\frac{d\theta_0^\pm}{dw} - \frac{\psi(w)}{R_\varepsilon(w)^2}\|_{L^2} = o(r^{1/2})$, which pairs against $R_\varepsilon'(w)$ with $o(1)$ error, leaving $\frac{1}{6}\int_{S^1}\frac{\psi R_\varepsilon'}{R_\varepsilon^2}\,dw + o(1) = \frac{1}{6}\int_{S^1}\frac{\psi'}{R_\varepsilon}\,dw + o(1) \to \frac{1}{6}\int_{S^1}\psi' u\,dw$.
+\item \emph{Rough part $e_\varepsilon$:} With $G(\theta_0) := \frac{\psi(\theta_0)}{2\mu(\theta_0)R_\varepsilon(\theta_0)}$ and $w = w_\pm(\theta_0)$, $\|G(\theta_0^\pm)\frac{d\theta_0^\pm}{dw} - G(w)\|_{L^2} = o(r^{1/2})$; subtracting $-$ from $+$ cancels $G(w)$ identically, so Cauchy--Schwarz against $\frac{1}{r}e_\varepsilon(w)$ gives $\frac{1}{r}o(r^{1/2})o(r^{1/2}) = o(1)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:exp-gkt}]
+\emph{(1) Order-$2$ and Radon symmetrization:} For any $\varphi \in C^1(S^1)$, testing $\frac{p_T(r) - p_B(r)}{r^2} = 0$ ($m_* = m, \mu \equiv 1$) via Lemmas~\ref{lem:exp-mid-L1}--\ref{lem:exp-varstep} yields $\frac{1}{2}\int \varphi m(u_+ + u_-) + \frac{1}{6}\int \varphi'(u_+ + u_-) = 0$; taking $\varphi = \chi/w^3 \in C^1(S^1)$ ($\chi \in C^\infty(S^1)$) gives $\int \chi'\frac{u_+ + u_-}{w^3} = 0$, hence $u_+ + u_- = C w^3$ and $f = f_{\min}/(1-q^2)$ classically (Proposition~\ref{prop:exp-radon}).
+
+\emph{(2) Distributional order-$4$:} Testing~\eqref{eq:exp-mid-cmp} ($m_* = m_4$) against $\varphi \in C^\infty(S^1)$ via Lemmas~\ref{lem:exp-mid-L1}--\ref{lem:exp-varstep} (top: $\psi = \varphi, \mu \equiv 1$; bottom: $\psi = \lambda_\pm\varphi \in C^1, \mu = |\lambda_\pm| \in C^1$) yields $u_+' + \lambda_\pm u_-' = 3m_4(u_+ + \lambda_\pm u_-) + \frac{6c_2}{\lambda_\pm}$ in $\mathcal{D}'(S^1)$. Subtracting $u_+' + u_-' = 3m(u_+ + u_-)$ gives $(\lambda_\pm - 1)u_-' = F_\pm \in C^0(S^1)$ in $\mathcal{D}'(S^1)$.
+
+\emph{(3) Two-stage propagation bootstrap:} On $\{\lambda_+ \neq 1\}$, for any $\chi \in C_c^\infty(\{\lambda_+ \neq 1\})$, approximating $\varphi := \chi/(\lambda_+ - 1) \in C_c^1(S^1)$ in $C^1(S^1)$ by $\varphi_n \in C^\infty(S^1)$ gives $-\int \chi' u_- = \lim -\int ((\lambda_+-1)\varphi_n)' u_- = \lim \int F_+\varphi_n = \int \frac{F_+}{\lambda_+ - 1}\chi$, so $u_-' = \frac{F_+}{\lambda_+ - 1} \in C^0$ (and symmetrically on $\{\lambda_- \neq 1\}$). Hence $u_\pm, R_\pm \in C^1(U_{\neq})$, giving $\theta'(\ell) = 1/R(\theta(\ell)) \in C^1 \implies \gamma \in C^3$ locally on $U_{\neq}$. On $\intr(Z)$, Step~A(2) (which uses only $\gamma \in C^2$, $\kappa > 0$, $f = f_{\min}/(1-q^2)$) gives $\gamma \in C^\omega \subset C^3$ locally. Thus $S_{C^3}^{\mathrm{graph}}(\gamma) \subset \gamma(\partial Z)$ is nowhere dense. Applying the General Propagation Lemma (Lemma~\ref{lem:exp-prop}) to $\mathfrak{X} = C^3$ forces $S_{C^3}^{\mathrm{graph}}(\gamma) = \emptyset$, so $\gamma$ is globally $C^3$. Step~A then concludes $\gamma$ is an ellipse.
+\end{proof}

@@ -1,0 +1,450 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepgfplotslibrary{fillbetween}
+
+\definecolor{unknownK}{gray}{0.90}
+\definecolor{priorK}{RGB}{212,228,244}
+\definecolor{ruledBefore}{RGB}{236,170,166}
+\definecolor{ruledNow}{RGB}{194,44,40}
+\definecolor{holdsK}{RGB}{32,215,72}
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{pdftitle={The Genin-Khesin-Tabachnikov (2007) conjecture is true},pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\GLp}{\mathrm{GL}_+(2,\R)}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dir}{\operatorname{dir}}
+
+\newcommand{\paperversion}{1.03}
+\newcommand{\paperdate}{November 30, 2026}
+\newcommand{\paperfirstdate}{November 30, 2026}
+
+\title{The Genin--Khesin--Tabachnikov (2007) conjecture is true}
+\author{Dave Goel}
+
+\gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://doi.org/10.5281/zenodo.24684156}\spacefactor=3000 }
+
+\skip\footins=7pt plus 11pt minus 3pt
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.60}
+
+\begin{document}
+
+\maketitle\footnotetext[1]{\fnone}
+\vspace{-14pt}
+
+\begin{center}
+\footnotesize First version: \paperfirstdate. This version (\paperversion): \paperdate.
+\end{center}
+
+\begin{abstract}
+For a strictly convex closed curve $\gamma \subset \R^2$ (an oval) and a direction $u \in \RP^1$, let $f_u : \gamma \to \gamma$ swap the endpoints of each chord parallel to $u$. For any pair $(u,v)$, $F_{u,v} := f_u \circ f_v$ is an orientation-preserving circle homeomorphism. On an ellipse, every $F_{u,v}$ is smoothly (and hence topologically) conjugate to a circle rotation. In 2007, Genin, Khesin, and Tabachnikov conjectured the converse for smooth ovals: if every $F_{u,v}$ is conjugate to a rotation, then $\gamma$ is an ellipse. Earlier partial results required a single common conjugating coordinate for all pairs $(u,v)$, or a centrally symmetric oval, or the same property for a larger family of maps in which chords through a point outside $\gamma$ replace parallel chords, for every pair of outside points whose joining line misses $\gamma$; general smooth ovals stayed open, even real-analytic ones. For each $u$, two points of $\gamma$ have tangents parallel to $u$; let the \emph{conjugate direction} $v(u)$ be the direction of the chord joining them. Because $F_{u,v(u)}$ swaps those two points in a $2$-cycle, rotation conjugacy forces $F_{u,v(u)}^2 = \id$ ($f_u$ and $f_{v(u)}$ commute). We prove that every strictly convex oval with five continuous derivatives ($C^5$, with no a priori positive-curvature assumption) for which $f_u$ and $f_{v(u)}$ commute for all $u$ is an ellipse. This resolves the Genin--Khesin--Tabachnikov (2007) conjecture completely by a short, self-contained proof.\footnotemark[1]
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Take a smooth oval $\gamma$ in the plane and choose two directions $u$ and $v$. Starting from a point on $\gamma$, move along the chord parallel to $v$ to its other endpoint, then along the chord parallel to $u$ to reach a new point on $\gamma$. This two-step bounce defines an orientation-preserving circle homeomorphism $F_{u,v} := f_u \circ f_v : \gamma \to \gamma$, where $f_u : \gamma \to \gamma$ is the parallel-chord involution in direction $u$ (fixing the two $u$-tangency points of $\gamma$).
+
+\input{fig1_before_after}
+
+This elementary circle map has appeared across several areas of mathematics. Fritz John~\cite{John1941} introduced it to analyze well-posedness of the Dirichlet problem for the two-dimensional hyperbolic wave equation $\phi_{xy} = 0$ on a convex domain. It arises for Sobolev's equation~\cite{Sobolev1954} for small oscillations of a fluid in a rapidly rotating tank. Arnold~\cite{Arnold1999} linked it to Hilbert's thirteenth problem on superpositions of functions, and in the theory of Lorentz surfaces~\cite{Weinstein1996} its rotation number (the average turn per step, as a fraction of a full circle) provides a continuous conformal invariant of a Lorentz disk. More recently, the same parallel-chord maps were studied as \emph{chess billiards}~\cite{HanusaMahankali2021,NogueiraTroubetzkoy2022}.
+
+In their study of geodesic flows on triaxial ellipsoids in Minkowski space, Genin, Khesin, and Tabachnikov~\cite[Section~7]{GKT2007} looked at the flat limit, where the ellipsoid becomes an ellipse in the Lorentz plane, and then at the billiard inside any oval $\gamma$ of that plane: restricted to lightlike lines, the billiard map is $F_{u,v}$ (with $u$ and $v$ the two null directions). When $\gamma$ is an ellipse, an affine transformation maps $\gamma$ to a circle, turning every $F_{u,v}$ into a rigid rotation through twice the angle between the transformed directions. Genin, Khesin, and Tabachnikov~\cite[Conjecture~7.1]{GKT2007} posed the converse as a rigidity conjecture, a Lorentzian counterpart to the classical Birkhoff--Poritsky conjecture for integrable Euclidean billiards~\cite{BialyMironov2022,KaloshinSorrentino2018}:
+\begin{quote}\itshape
+\textup{\textbf{Conjecture (Genin--Khesin--Tabachnikov, 2007; ``GKT'' below).}} Let $\gamma \subset \R^2$ be a smooth strictly convex oval such that, for every pair of directions $(u,v)$, the circle map $F_{u,v} : \gamma \to \gamma$ is conjugate to a circle rotation. Then $\gamma$ is an ellipse.
+\end{quote}
+In words: only ellipses make every such two-step bounce a rotation in disguise (Figure~\ref{fig:before-after} summarizes what was known and what is proved here). Open since 2007, the problem was featured in the 2021 CIRM (Centre International de Rencontres Math\'ematiques, Marseille) open-problems collection on billiards and geometric optics~\cite[Tabachnikov, Problem~2, Question~1]{CIRM2022} and restated as Conjecture~1 by Tabachnikov~\cite{Tabachnikov2022}.
+
+Previous partial results all required substantially stronger hypotheses. Genin, Khesin, and Tabachnikov~\cite[Theorem~7.2]{GKT2007} proved that $\gamma$ is an ellipse if there exists a \emph{single common} conjugating coordinate $t$ turning every $F_{u,v}$ simultaneously into a translation $t \mapsto t + c(u,v)$. Tabachnikov~\cite[Theorem~3]{Tabachnikov2022} (expanding an argument in~\cite{GKT2007}) proved the conjecture under the extra assumption that $\gamma$ is \emph{centrally symmetric}, and also established a projective version~\cite[Theorem~2]{Tabachnikov2022}: for a point $P$ outside $\gamma$, let $\sigma_P$ swap the two points of $\gamma$ on each line through $P$; if $\sigma_P \circ \sigma_Q$ is conjugate to a rotation for \emph{all} outside points $P, Q$ whose line $PQ$ misses $\gamma$, then $\gamma$ is a conic (via a computer-assisted local polar-duality calculation). To our knowledge, general non-centrally-symmetric ovals remained completely open even in the real-analytic ($C^\omega$) class.
+
+We resolve the conjecture by proving a stronger statement that uses only a one-parameter family of commuting involutions. For any direction $u \in \RP^1$, let $A_u, B_u \in \gamma$ be the two points where $\gamma$ has supporting lines parallel to $u$. The chord $A_u B_u$ is the \emph{affine diameter} conjugate to $u$, and its direction $v(u) := \dir(A_u B_u) \neq u$ is the direction \emph{conjugate} to $u$ (Figure~\ref{fig:setup}(a)). The proofs of~\cite[Theorem~7.2]{GKT2007} and~\cite[Theorem~3]{Tabachnikov2022} already show that the hypothesis of the conjecture makes $f_u$ and $f_{v(u)}$ commute, and that conjugacy of directions is then mutual: $v(v(u)) = u$ (which, as noted in~\cite{GKT2007}, makes $\gamma$ a Blaschke $P$-curve~\cite{Blaschke1956}). (Throughout, ``conjugate'' is used in two standard senses: for directions via affine diameters, and for maps equal after a change of coordinate.)
+
+\begin{theorem}[Order-$2$ conjugate rigidity]\label{thm:main}
+Let $\gamma \subset \R^2$ be a $C^5$ strictly convex closed curve (with no a priori assumption of positive curvature). Suppose that for every direction $u \in \RP^1$ and its conjugate direction $v = v(u)$, the parallel-chord involutions $f_u$ and $f_v$ commute, that is, $F_{u,v}^2 = \id$. Then $\gamma$ is an ellipse.
+\end{theorem}
+
+\begin{corollary}[The Genin--Khesin--Tabachnikov conjecture]\label{cor:gkt}
+Let $\gamma \subset \R^2$ be a $C^5$ (in particular, any smooth) strictly convex closed curve such that, for every pair of directions $(u,v)$, the circle map $F_{u,v} : \gamma \to \gamma$ is topologically (in particular, smoothly) conjugate to a circle rotation. Then $\gamma$ is an ellipse.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gkt} from Theorem~\ref{thm:main}]
+Fix $u \in \RP^1$, let $A_u, B_u \in \gamma$ be its two $u$-tangency points, and set $v := v(u) = \dir(A_u B_u)$. Since $v \neq u$ by strict convexity, we have $f_u(A_u) = A_u$, $f_u(B_u) = B_u$, $f_v(A_u) = B_u$, and $f_v(B_u) = A_u$. Thus $F_{u,v} = f_u \circ f_v$ exchanges $A_u \leftrightarrow B_u$, forming an exact $2$-cycle. As in the proofs of~\cite[Theorem~7.2]{GKT2007} and~\cite[Theorem~3]{Tabachnikov2022}, any circle homeomorphism topologically conjugate to a rotation and possessing a $2$-cycle must be conjugate to rotation by $\pi$, hence $F_{u,v}^2 = \id$. Theorem~\ref{thm:main} therefore forces $\gamma$ to be an ellipse.
+\end{proof}
+
+\begin{corollary}[Projective single-line and Lorentz null-billiard rigidity]\label{cor:proj-lorentz}
+Two geometric consequences follow immediately from Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Projective pencil involutions:} Let $\ell \subset \RP^2$ be a projective line and let $\gamma \subset \RP^2 \setminus \ell$ be a $C^5$ curve bounding a compact strictly convex domain in the affine plane $\RP^2 \setminus \ell$. For each $P \in \ell$, let $\sigma_P : \gamma \to \gamma$ be the chord involution through $P$, and let $Q(P) \in \ell$ be the point where the line through the two tangency points from $P$ to $\gamma$ meets $\ell$. If $\sigma_P \circ \sigma_{Q(P)} = \sigma_{Q(P)} \circ \sigma_P$ for all $P \in \ell$, then $\gamma$ is a projective conic.
+\item[\textup{(b)}] \emph{Lorentz null billiards:} Let $\gamma \subset \R^2$ be a $C^5$ strictly convex closed curve. Suppose that for every direction $u$, every lightlike billiard orbit inside $\gamma$ for the flat Lorentzian metric with null directions $(u, v(u))$---that is, every polygonal orbit whose segments are alternately parallel to $u$ and to $v(u)$---that never meets a $u$- or $v(u)$-tangency point is $4$-periodic (closes after four reflections). Then $\gamma$ is an ellipse.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (a), choose $T \in \mathrm{PGL}(3,\R)$ sending $\ell$ to the line at infinity. Since $\gamma \subset \RP^2 \setminus \ell$, the restriction $T|_{\RP^2 \setminus \ell}$ is a real-analytic diffeomorphism onto $\R^2$ sending projective lines to affine lines, so $T(\gamma)$ is a $C^5$ strictly convex oval in $\R^2$ with $\sigma_P \mapsto f_u$ and $Q(P) \mapsto v(u)$; Theorem~\ref{thm:main} implies $T(\gamma)$ is an ellipse, hence $\gamma$ is a projective conic. For (b), any pair of distinct directions $(u, v(u))$ is the null cone of a flat Lorentzian metric on $\R^2$ (namely $\alpha_1 \otimes \alpha_2 + \alpha_2 \otimes \alpha_1$ for nonzero linear functionals $\alpha_1, \alpha_2$ vanishing on $u$ and $v(u)$, respectively); two consecutive lightlike reflections act on $\gamma$ as $F_{u,v(u)}$ (an orbit of period~$2$ cannot exist since $u \neq v(u)$), so $4$-periodicity of these orbits gives $F_{u,v(u)}^2 = \id$ off the at most countable set of points whose orbits ever meet a tangency point, hence everywhere on $\gamma$ by continuity. Theorem~\ref{thm:main} concludes.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Best earlier results versus our main results on the Genin--Khesin--Tabachnikov (2007) oval rigidity question.}
+\label{tab:before-after}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.47\textwidth} >{\raggedright\arraybackslash}p{0.47\textwidth} @{}}
+\toprule
+\textbf{Best result before this paper} & \textbf{New result (this paper)} \\
+\midrule
+General ovals open even in the real-analytic ($C^\omega$) class; proved earlier only with a single common conjugating coordinate~\cite[Thm.~7.2]{GKT2007}, central symmetry~\cite{GKT2007,Tabachnikov2022}, or the projective hypothesis below. & \textbf{Theorem~\ref{thm:main} (Order-$2$ conjugate rigidity):} Every $C^5$ strictly convex oval (positive curvature not assumed) whose conjugate chord involutions commute ($F_{u,v(u)}^2 = \id$) is an ellipse. \\
+\addlinespace
+General ovals open in every smoothness class since 2007~\cite[Conj.~7.1]{GKT2007} (proved earlier only with the extra assumptions above); listed in CIRM~\cite[Tabachnikov, Prob.~2, Q1]{CIRM2022} and~\cite[Conj.~1]{Tabachnikov2022}. & \textbf{Corollary~\ref{cor:gkt} (The 2007 conjecture):} Every $C^5$ (in particular, smooth) oval with every $F_{u,v}$ topologically or smoothly conjugate to a rotation is an ellipse. \\
+\addlinespace
+Projective case: Tabachnikov~\cite[Thm.~2]{Tabachnikov2022} needed rotation conjugacy for \emph{all} outside pairs $P,Q$ whose line misses $\gamma$ (computer-assisted). Lorentz billiards: general ovals open. & \textbf{Corollary~\ref{cor:proj-lorentz} (Projective \& billiard forms):} For $C^5$ ovals, it suffices that $\sigma_P$ and $\sigma_{Q(P)}$ commute for points $P$ on \emph{one} line $\ell$ outside $\gamma$ (conic, no computer); if every orbit with sides parallel to $u$ and $v(u)$ closes after four reflections, $\gamma$ is an ellipse. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:before-after} and Figure~\ref{fig:before-after} summarize the contrast with earlier work. Notice that the proof of Corollary~\ref{cor:gkt} uses the hypothesis only for the conjugate pairs $(u, v(u))$, requiring no other pairs.
+
+\emph{Overview of the proof.} The proof is elementary and self-contained. Compare the radii of curvature $R_+$ and $R_-$ at two opposite points of $\gamma$ (points with parallel tangents) and set $q := (R_- - R_+)/(R_- + R_+)$. If $q \equiv 0$ everywhere, then $\gamma$ is centrally symmetric, and a short last computation shows that it is an ellipse; our goal is therefore to prove $q \equiv 0$. Section~\ref{sec:setup} shows that commuting conjugate involutions automatically force strictly positive curvature $\kappa > 0$ everywhere, giving global coordinates by the outward normal angle $\theta$. Section~\ref{sec:local} expands commutativity near an affine diameter to obtain two Taylor identities, at third and fifth order. Section~\ref{sec:radon} shows that the central symmetrization $\tilde{\gamma}$ (the curve of half-differences of opposite points) is a \emph{Radon curve} (a centrally symmetric oval on which conjugacy of diameters works both ways)~\cite{Radon1916,Blaschke1956,MartiniSwanepoel2006}, and uses the third-order identity to express its Blaschke function $f = \tilde{R}\tilde{h}^3$ (mean radius of curvature times the cube of half the width) in terms of $q$ up to one constant factor (so $f$ is constant when $q \equiv 0$). Section~\ref{sec:conservation} applies a pointwise linear normalization to remove shear and converts the fifth-order identity into an exact differential conservation law for $q$ around the oval. Section~\ref{sec:contradiction} integrates that law once; comparing the resulting quantity across conjugate directions near a zero of $q$ yields two unequal slopes unless $q \equiv 0$ (Figure~\ref{fig:energy-gap}), forcing $\gamma$ to be an ellipse.
+
+\input{fig2_setup}
+
+\section{Automatic positive curvature and support-function setup}\label{sec:setup}
+
+For $\theta \in S^1 := \R/2\pi\Z$, set $e(\theta) := (\cos\theta, \sin\theta)$ and $t(\theta) := e'(\theta) = (-\sin\theta, \cos\theta)$. We first show that strictly positive curvature $\kappa > 0$ is not an extra hypothesis: it follows automatically from $F_{u,v(u)}^2 = \id$ already for $C^2$ ovals.
+
+\begin{lemma}[Automatic $\kappa > 0$]\label{lem:kappa-pos}
+Let $\gamma \subset \R^2$ be a $C^2$ strictly convex closed curve satisfying $F_{u,v(u)}^2 = \id$ for all $u \in \RP^1$. Then its curvature $\kappa$ is strictly positive everywhere on $\gamma$. Consequently, if $\gamma$ is $C^5$ in arc-length parameterization, its inverse Gauss map $\theta \mapsto \gamma(\theta)$ lies in $C^4(S^1)$, its support function $h(\theta) := \gamma(\theta) \cdot e(\theta)$ lies in $C^5(S^1)$, and its radius of curvature $R(\theta) := h(\theta) + h''(\theta) = 1/\kappa(\gamma(\theta))$ lies in $C^3(S^1)$ with $R > 0$ everywhere.
+\end{lemma}
+
+\begin{proof}
+Since $\gamma \in C^2$ is strictly convex (no line segments), its Gauss map $\gamma \to S^1$ is a continuous bijection, hence a homeomorphism with inverse $\theta \mapsto \gamma(\theta)$, and $0 \le \kappa \le \kappa_{\max} < \infty$. By the supporting-line inequalities $\gamma(\theta)\cdot e(\phi) \le h(\phi)$ and $\gamma(\phi)\cdot e(\theta) \le h(\theta)$, the difference quotients of $h(\theta) := \gamma(\theta)\cdot e(\theta)$ are squeezed between $\gamma(\theta)\cdot\frac{e(\phi)-e(\theta)}{\phi-\theta}$ and $\gamma(\phi)\cdot\frac{e(\phi)-e(\theta)}{\phi-\theta}$; continuity of $\gamma(\phi)$ therefore gives $h \in C^1(S^1)$ with $h'(\theta) = \gamma(\theta)\cdot t(\theta)$. Hence the central symmetrization $\tilde{\gamma}(\theta) := \frac{1}{2}(\gamma(\theta) - \gamma(\theta+\pi)) = \tilde{h}(\theta)e(\theta) + \tilde{h}'(\theta)t(\theta)$ is continuous on $S^1$ with $\tilde{h}(\theta) := \frac{1}{2}(h(\theta) + h(\theta+\pi)) \ge \tilde{h}_{\min} > 0$.
+
+For any direction $u$ with conjugate direction $v = v(u)$ and $v$-tangency points $C, D$, strict convexity gives $v \neq u$, and since $\gamma \in C^2 \subset C^1$ has a unique tangent at each point, $C$ is not a $u$-tangency point, so $f_u(C) \neq C$. Since $f_v(f_u(C)) = f_u(f_v(C)) = f_u(C)$, the point $f_u(C)$ is a fixed point of $f_v$ distinct from $C$, forcing $f_u(C) = D$, that is, $CD \parallel u$. Now let $u$ be parallel to $t(\theta_1)$, so its two tangency points are $\gamma(\theta_1)$ and $\gamma(\theta_1+\pi)$, and write $C = \gamma(\theta_2)$ and $D = \gamma(\theta_2+\pi)$. Because $\gamma(\theta) - \gamma(\theta+\pi) = 2\tilde{\gamma}(\theta)$, the relation $v = v(u)$ says $\tilde{\gamma}(\theta_1)\cdot e(\theta_2) = 0$ and $CD \parallel u$ says $\tilde{\gamma}(\theta_2)\cdot e(\theta_1) = 0$, so this symmetric conjugacy (see the proof of~\cite[Theorem~3]{Tabachnikov2022}) reads
+\begin{equation}\label{eq:radon-sym}
+\tilde{\gamma}(\theta_1) \cdot e(\theta_2) = 0 \iff \tilde{\gamma}(\theta_2) \cdot e(\theta_1) = 0,
+\end{equation}
+which defines a map $\theta_2 : S^1 \to S^1$ with $\theta_2(\theta_1) \in (\theta_1, \theta_1+\pi)$ and $\theta_2(\theta_2(\theta_1)) = \theta_1 + \pi$; explicitly $t(\theta_2(\theta_1)) = -\tilde{\gamma}(\theta_1)/\|\tilde{\gamma}(\theta_1)\|$, so $\theta_2$ is continuous and hence a homeomorphism of $S^1$ (with inverse $\theta_2(\cdot) - \pi$).
+
+Let $U_+ := \{\theta \in S^1 : \kappa(\gamma(\theta)) > 0\}$. Since $\kappa \circ \gamma$ is continuous, $U_+$ is open; it is also dense in $S^1$, because if $\kappa \equiv 0$ on a non-empty arc $(\theta_a, \theta_b)$ then in arc length $\ell$, $\theta_b - \theta_a = \int_{\ell(\theta_a)}^{\ell(\theta_b)} \kappa(\ell)\,d\ell = 0$, a contradiction. Set $U := U_+ \cap (U_+ + \pi)$ and $W_1 := U \cap \theta_2^{-1}(U)$; then $W_1$ is open, dense, and satisfies $\theta_2(W_1) = W_1$. For every $\theta_1 \in W_1$, all four points $\theta_1, \theta_1+\pi, \theta_2, \theta_2+\pi$ have $\kappa > 0$, so the inverse Gauss map is locally $C^1$ near $\theta_1$ and $\theta_2$ with $\tilde{\gamma}'(\theta) = \tilde{R}(\theta)t(\theta)$, where $\tilde{R}(\theta) := \frac{1}{2}(R(\theta)+R(\theta+\pi)) \ge \kappa_{\max}^{-1}$. Setting $\Delta := \theta_2 - \theta_1 \in (0,\pi)$, \eqref{eq:radon-sym} and $\tilde{\gamma}(\theta)\cdot e(\theta) = \tilde{h}(\theta)$ yield
+\begin{equation}\label{eq:tilde-gamma-t}
+\tilde{\gamma}(\theta_1) = -\frac{\tilde{h}(\theta_1)}{\sin\Delta}\,t(\theta_2), \qquad \tilde{\gamma}(\theta_2) = \frac{\tilde{h}(\theta_2)}{\sin\Delta}\,t(\theta_1),
+\end{equation}
+and the continuous area function $K(\theta_1) := \det[\tilde{\gamma}(\theta_1), \tilde{\gamma}(\theta_2)] = \frac{\tilde{h}(\theta_1)\tilde{h}(\theta_2)}{\sin\Delta} \in (0, K_{\max}]$ satisfies $K(\theta_2) = \det[\tilde{\gamma}(\theta_2), -\tilde{\gamma}(\theta_1)] = K(\theta_1)$. Since $\partial_{\theta_2}(\tilde{\gamma}(\theta_1)\cdot e(\theta_2)) = \tilde{\gamma}(\theta_1)\cdot t(\theta_2) = -\frac{\tilde{h}(\theta_1)}{\sin\Delta} \neq 0$, the implicit function theorem shows $\theta_2$ is $C^1$ on $W_1$ with
+\[
+\frac{d\theta_2}{d\theta_1} = \frac{\tilde{R}(\theta_1)\sin^2\Delta}{\tilde{h}(\theta_1)} = \frac{f(\theta_1)}{K(\theta_1)^2}\,\frac{\tilde{h}(\theta_2)^2}{\tilde{h}(\theta_1)^2}, \qquad f(\theta) := \tilde{R}(\theta)\,\tilde{h}(\theta)^3.
+\]
+Differentiating $\theta_2(\theta_2(\theta_1)) = \theta_1 + \pi$ on $W_1$ gives $\theta_2'(\theta_2(\theta_1))\,\theta_2'(\theta_1) = 1$; substituting the formula above (using $\theta_2(W_1) = W_1$ and $K(\theta_2) = K(\theta_1)$) yields $f(\theta_1)f(\theta_2) = K(\theta_1)^4 \le K_{\max}^4$ pointwise on $W_1$. Since $f(\theta_2) \ge \tilde{h}_{\min}^3/\kappa_{\max}$, every $\theta_1 \in W_1$ satisfies
+\[
+\frac{1}{2\kappa(\gamma(\theta_1))} < \tilde{R}(\theta_1) = \frac{K(\theta_1)^4}{\tilde{h}(\theta_1)^3 f(\theta_2)} \le \frac{K_{\max}^4\kappa_{\max}}{\tilde{h}_{\min}^6},
+\qquad\text{so}\qquad
+\kappa(\gamma(\theta_1)) > \frac{\tilde{h}_{\min}^6}{2 K_{\max}^4\kappa_{\max}} > 0.
+\]
+By density of $W_1$ and continuity of $\kappa \circ \gamma$, we obtain $\kappa(\gamma(\theta)) \ge \tilde{h}_{\min}^6 / (2 K_{\max}^4\kappa_{\max}) > 0$ everywhere on $S^1$. For $\gamma(\ell) \in C^5$ in arc length, $\theta'(\ell) = \kappa(\ell) \in C^3$ with $\kappa > 0$ gives $\ell(\theta) \in C^4$, $\gamma(\theta) \in C^4$, $h'(\theta) = \gamma(\theta)\cdot t(\theta) \in C^4$, hence $h \in C^5(S^1)$ and $R = h + h'' \in C^3(S^1)$ with $R > 0$.
+\end{proof}
+
+Under the hypotheses of Theorem~\ref{thm:main}, we now work globally in the outward normal angle $\theta \in S^1$, with $\gamma(\theta) = h(\theta)e(\theta) + h'(\theta)t(\theta)$ and $\gamma'(\theta) = R(\theta)t(\theta)$. Define:
+\begin{itemize}
+\item the $\pi$-periodic width $w(\theta) := h(\theta) + h(\theta+\pi) = 2\tilde{h}(\theta) \in C^5(S^1)$ ($w > 0$) and shear $m(\theta) := w'(\theta)/w(\theta) \in C^4(S^1)$;
+\item the antipodal radii of curvature $R_+(\theta) := R(\theta)$ and $R_-(\theta) := R(\theta+\pi)$, their reciprocals $u_\pm(\theta) := 1/R_\pm(\theta) \in C^3(S^1)$, and the symmetric part $\tilde{R}(\theta) := \frac{1}{2}(R_+ + R_-)$;
+\item the Blaschke function $f(\theta) := \tilde{R}(\theta)\tilde{h}(\theta)^3 \in C^3(S^1)$ ($f > 0$, $f(\theta+\pi) = f(\theta)$) and the normalized curvature asymmetry
+\[
+q(\theta) := \frac{R_-(\theta) - R_+(\theta)}{R_-(\theta) + R_+(\theta)} \in (-1, 1) \qquad (q \in C^3(S^1),\; q(\theta+\pi) = -q(\theta)),
+\]
+so that $R_+ = \tilde{R}(1 - q)$ and $R_- = \tilde{R}(1 + q)$;
+\item the strictly increasing $C^6$ intrinsic coordinate $\tau(\theta)$ defined by
+\[
+d\tau := \frac{d\theta}{w(\theta)^2}, \qquad \dot{g} := \frac{dg}{d\tau} = w(\theta)^2\,g'(\theta).
+\]
+\end{itemize}
+
+\section{Local \texorpdfstring{$C^5$}{C5} Taylor invariants}\label{sec:local}
+
+We now expand the commuting property near the two ends of one affine diameter $AB$, obtaining a third-order and a fifth-order identity between $A$ and $B$. Fix $\theta_0 \in S^1$ and set $A := \gamma(\theta_0)$, $B := \gamma(\theta_0+\pi)$, $u = t(\theta_0)$. Since $A - B = 2\tilde{\gamma}(\theta_0) = w'(\theta_0)t(\theta_0) + w(\theta_0)e(\theta_0)$, the conjugate direction $v = v(u)$ is parallel to $m(\theta_0)t(\theta_0) + e(\theta_0)$. Decomposing $\gamma - A = \Delta x\,t(\theta_0) + \Delta y\,e(\theta_0)$, introduce the sheared coordinates
+\[
+X := \Delta x - m(\theta_0)\Delta y, \qquad y := \Delta y,
+\]
+so that $u$-chords are horizontal, $v$-chords are vertical, and $X(A) = X(B) = 0$ (Figure~\ref{fig:setup}(b)). In the $C^5$ arc-length parameterization $\ell \mapsto \gamma(\ell)$, we have $dX/d\ell = t(\theta_0)\cdot(t(\theta_0) - m(\theta_0)e(\theta_0)) = 1$ at $A$ and $dX/d\ell = -1$ at $B$, so the $C^5$ inverse function theorem represents $\gamma$ near $A$ and $B$ as $C^5$ graphs $y_T(X) = -Y_T(X)$ and $y_B(X) = -w(\theta_0) + Y_B(X)$ with $Y_T(0) = Y_T'(0) = Y_B(0) = Y_B'(0) = 0$ and $Y_T''(0) = u_+ > 0$, $Y_B''(0) = u_- > 0$.
+
+\begin{lemma}[Order-$X^3$ and order-$X^5$ compatibility]\label{lem:local-invariants}
+Write $Y_T(X) = \sum_{k=2}^5 a_k X^k + o(X^5)$ and $Y_B(X) = \sum_{k=2}^5 b_k X^k + o(X^5)$ ($a_2, b_2 > 0$). Commutativity $f_u \circ f_v = f_v \circ f_u$ near $AB$ implies
+\begin{equation}\label{eq:I3-I5}
+\frac{b_3}{b_2} = \frac{a_3}{a_2}
+\qquad\text{and}\qquad
+\mathcal{I}_5(A) = \mathcal{I}_5(B),
+\end{equation}
+where $\mathcal{I}_5(A) := \frac{a_5}{a_2} - 2\frac{a_3 a_4}{a_2^2}$ and $\mathcal{I}_5(B) := \frac{b_5}{b_2} - 2\frac{b_3 b_4}{b_2^2}$.
+\end{lemma}
+
+\begin{proof}
+By Taylor's theorem with integral remainder, $Y_T(X) = X^2 g_T(X)$ and $Y_B(X) = X^2 g_B(X)$, where $g_T(X) = \int_0^1 (1-r)Y_T''(rX)\,dr \in C^3$ and $g_B \in C^3$ satisfy $g_T(0) = a_2 > 0$ and $g_B(0) = b_2 > 0$. Thus $Z(X) := X\sqrt{g_T(X)}$ is a $C^3$ local diffeomorphism near $0$ ($Z'(0) = \sqrt{a_2} > 0$) with $Y_T(X) = Z(X)^2$. For small $X_1 > 0$, $f_u$ pairs $(X_1, -Y_T(X_1))$ with $(X_2, -Y_T(X_2))$ where $Z(X_2) = -Z(X_1)$, and $f_v$ projects vertically onto the bottom arc. Commutativity near $AB$ therefore means $Y_B(Z^{-1}(\xi)) = Y_B(Z^{-1}(-\xi))$ for all small $\xi$. Dividing by $\xi^2 = Y_T(Z^{-1}(\xi))$ for $\xi \neq 0$ shows that the $C^3$ function $Q(\xi) := g_B(Z^{-1}(\xi))/g_T(Z^{-1}(\xi))$ is even near $0$. Hence $Q'(0) = Q'''(0) = 0$, so $Q(\xi) = \lambda_1 + \lambda_2 \xi^2 + o(\xi^3)$. Substituting $\xi = Z(X)$ yields
+\[
+Y_B(X) = \lambda_1 Y_T(X) + \lambda_2 Y_T(X)^2 + o(X^5).
+\]
+Equating coefficients of $X^2, X^3, X^4, X^5$ gives $b_2 = \lambda_1 a_2$, $b_3 = \lambda_1 a_3$ (hence $b_3/b_2 = a_3/a_2$), $b_4 = \lambda_1 a_4 + \lambda_2 a_2^2$ (so $\lambda_2 = \frac{b_2}{a_2^2}(\frac{b_4}{b_2} - \frac{a_4}{a_2})$), and $b_5 = \lambda_1 a_5 + 2\lambda_2 a_2 a_3$. Dividing the $X^5$ identity by $b_2 = \lambda_1 a_2$ and substituting $\lambda_2$ yields $\mathcal{I}_5(B) = \mathcal{I}_5(A)$.
+\end{proof}
+
+\begin{lemma}[Global $X^3$-ODE]\label{lem:x3}
+There exists a constant $C > 0$ such that $u_+(\theta) + u_-(\theta) = C w(\theta)^3$ for all $\theta \in S^1$.
+\end{lemma}
+
+\begin{proof}
+On the top arc ($\theta = \theta_0 + \phi$), integrating $\gamma'(\theta) = R(\theta)t(\theta)$ gives $\Delta x_T = R_+\phi + \frac{R_+'}{2}\phi^2 + O(\phi^3)$ and $Y_T = \frac{R_+}{2}\phi^2 + \frac{R_+'}{3}\phi^3 + O(\phi^4)$, whence $X_T = \Delta x_T + m Y_T = R_+\phi + \frac{R_+' + m R_+}{2}\phi^2 + O(\phi^3)$. Inverting gives $\phi = u_+ X_T - \frac{R_+' + m R_+}{2 R_+^3} X_T^2 + O(X_T^3)$, so $Y_T(X) = \frac{1}{2}u_+ X^2 - (\frac{m}{2}u_+^2 + \frac{R_+'}{6 R_+^3})X^3 + O(X^4)$ and $\frac{a_3}{a_2} = -m u_+ + \frac{1}{3}u_+'$. On the bottom arc ($\theta = \theta_0+\pi+\psi$, with displacements relative to $B$), $\Delta x_B = -R_-\psi - \frac{R_-'}{2}\psi^2 + O(\psi^3)$ and $Y_B = \frac{R_-}{2}\psi^2 + \frac{R_-'}{3}\psi^3 + O(\psi^4)$, so $X_B = \Delta x_B - m Y_B = -R_-\psi - \frac{R_-' + m R_-}{2}\psi^2 + O(\psi^3)$, giving $\frac{b_3}{b_2} = m u_- - \frac{1}{3}u_-'$. Equating $a_3/a_2 = b_3/b_2$ by Lemma~\ref{lem:local-invariants} gives $(u_+ + u_-)' = 3\frac{w'}{w}(u_+ + u_-)$, which integrates globally to $u_+ + u_- = C w^3$.
+\end{proof}
+
+\begin{lemma}[Unsheared curvature formula for $\mathcal{I}_5$]\label{lem:I5-unsheared}
+For any $C^5$ arc $x(r) = \int_0^r \rho(\alpha)\cos\alpha\,d\alpha$, $Y(r) = \int_0^r \rho(\alpha)\sin\alpha\,d\alpha$ with $\rho(\alpha) = \rho_0 + \rho_1\alpha + \frac{1}{2}\rho_2\alpha^2 + \frac{1}{6}\rho_3\alpha^3 + o(\alpha^3)$ ($\rho_0 > 0$), its expansion $Y(x) = \sum_{k=2}^5 a_k x^k + o(x^5)$ satisfies
+\begin{equation}\label{eq:I5-formula}
+\mathcal{I}_5 = \frac{1}{\rho_0^3}\left[-\frac{1}{12}\left(\frac{\rho_1}{\rho_0}\right)^3 + \frac{1}{9}\left(\frac{\rho_1}{\rho_0}\right)\left(\frac{\rho_2}{\rho_0}\right) - \frac{3}{20}\left(\frac{\rho_1}{\rho_0}\right) - \frac{1}{60}\left(\frac{\rho_3}{\rho_0}\right)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under the scaling $(x,Y) \mapsto (\rho_0 x, \rho_0 Y)$, we have $a_k \mapsto \rho_0^{1-k} a_k$ and $\mathcal{I}_5 \mapsto \rho_0^{-3}\mathcal{I}_5$, so we may set $\rho_0 = 1$. Expanding $\rho(\alpha)\cos\alpha$ and integrating gives $x(r) = r + p_2 r^2 + p_3 r^3 + p_4 r^4 + o(r^4)$ with $p_2 = \frac{\rho_1}{2}$, $p_3 = \frac{\rho_2 - 1}{6}$, and $p_4 = \frac{\rho_3 - 3\rho_1}{24}$. Series reversion yields $r(x) = x + c_2 x^2 + c_3 x^3 + c_4 x^4 + o(x^4)$ with $c_2 = -p_2$, $c_3 = 2p_2^2 - p_3$, and $c_4 = -5p_2^3 + 5p_2 p_3 - p_4$. Integrating $\frac{dY}{dx} = \tan r(x) = x + c_2 x^2 + (c_3 + \frac{1}{3})x^3 + (c_4 + c_2)x^4 + o(x^4)$ gives $a_2 = \frac{1}{2}$, $a_3 = -\frac{\rho_1}{6}$, $a_4 = \frac{3\rho_1^2 - \rho_2 + 3}{24}$, and $a_5 = \frac{-15\rho_1^3 + 10\rho_1\rho_2 - 19\rho_1 - \rho_3}{120}$, whence $\mathcal{I}_5 = 2a_5 - 8a_3 a_4$ equals the right-hand side of~\eqref{eq:I5-formula}.
+\end{proof}
+
+\section{Radon symmetrization and curvature duality}\label{sec:radon}
+
+Next we collect the global consequences: the symmetrized oval $\tilde{\gamma}$ is a Radon curve (each of two conjugate diameters is parallel to the tangents at the ends of the other; Figure~\ref{fig:radon}), and its Blaschke function $f = \tilde{R}\tilde{h}^3$ is determined by the asymmetry $q$ up to one constant factor.
+
+\begin{proposition}[Radon symmetrization]\label{prop:radon}
+Under the hypotheses of Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item[\textup{(a)}] The central symmetrization $\tilde{\gamma}$ is a Radon curve: the conjugate map $\theta_2(\theta_1) \in (\theta_1, \theta_1+\pi)$ defined by $\tilde{\gamma}(\theta_1)\cdot e(\theta_2) = 0$ lies in $C^4(S^1)$, satisfies $\tilde{\gamma}(\theta_2)\cdot e(\theta_1) = 0$, and the area $K := \det[\tilde{\gamma}(\theta_1), \tilde{\gamma}(\theta_2)] = \frac{\tilde{h}(\theta_1)\tilde{h}(\theta_2)}{\sin(\theta_2-\theta_1)} > 0$ is constant.
+\item[\textup{(b)}] In the intrinsic coordinate $d\tau = d\theta/w(\theta)^2$, conjugation satisfies $\frac{d\tau_2}{d\tau_1} = \frac{f(\theta_1)}{K^2}$ and $f(\theta_1)f(\theta_2) = K^4$.
+\item[\textup{(c)}] Setting $f_{\min} := \min_\theta f(\theta) > 0$, we have $\frac{1}{4C} = f_{\min}$ and $f(\theta) = \frac{f_{\min}}{1 - q(\theta)^2}$ for all $\theta \in S^1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:kappa-pos}, $\kappa > 0$ everywhere on $\gamma$, so $W_1 = S^1$, $\tilde{\gamma} \in C^4(S^1)$, and~\eqref{eq:radon-sym}--\eqref{eq:tilde-gamma-t} hold globally. Since $\partial_{\theta_2}(\tilde{\gamma}(\theta_1)\cdot e(\theta_2)) = -\frac{\tilde{h}(\theta_1)}{\sin\Delta} \neq 0$, the $C^4$ implicit function theorem yields $\theta_2 \in C^4(S^1)$. Differentiating $K(\theta_1) = \det[\tilde{\gamma}(\theta_1), \tilde{\gamma}(\theta_2)]$ using $\tilde{\gamma}'(\theta) = \tilde{R}(\theta)t(\theta)$ and~\eqref{eq:tilde-gamma-t} gives $K'(\theta_1) = \det[\tilde{R}(\theta_1)t(\theta_1), \tilde{\gamma}(\theta_2)] + \det[\tilde{\gamma}(\theta_1), \tilde{R}(\theta_2)t(\theta_2)]\frac{d\theta_2}{d\theta_1} = 0$, so $K$ is constant.
+
+(b) Differentiating $\tilde{\gamma}(\theta_1)\cdot e(\theta_2(\theta_1)) = 0$ gives $\tilde{R}(\theta_1)\sin\Delta - \frac{\tilde{h}(\theta_1)}{\sin\Delta}\frac{d\theta_2}{d\theta_1} = 0$. Substituting $\sin\Delta = \frac{\tilde{h}(\theta_1)\tilde{h}(\theta_2)}{K}$ and $w = 2\tilde{h}$ yields
+\[
+\frac{d\theta_2}{d\theta_1} = \frac{\tilde{R}(\theta_1)\sin^2\Delta}{\tilde{h}(\theta_1)} = \frac{f(\theta_1)}{K^2}\,\frac{w(\theta_2)^2}{w(\theta_1)^2}
+\implies
+\frac{d\tau_2}{d\tau_1} = \frac{f(\theta_1)}{K^2}.
+\]
+Because $\theta_2(\theta_2(\theta_1)) = \theta_1 + \pi$ and $w(\theta+\pi) = w(\theta)$, symmetry gives $\frac{d\tau_1}{d\tau_2} = \frac{f(\theta_2)}{K^2}$; multiplying yields $f(\theta_1)f(\theta_2) = K^4$.
+
+(c) By Lemma~\ref{lem:x3}, $8C\tilde{h}^3 = C w^3 = u_+ + u_- = \frac{2}{\tilde{R}(1-q^2)}$, so $1 - q(\theta)^2 = \frac{1}{4Cf(\theta)}$. Since $q(\theta+\pi) = -q(\theta)$ is continuous, $q$ vanishes at some $\theta_*$, giving $\frac{1}{4C} = f(\theta_*) = f_{\min}$ and $f(\theta) = \frac{f_{\min}}{1 - q(\theta)^2}$.
+\end{proof}
+
+\input{fig3_radon}
+
+\section{Affine-covariant derivation of the global conservation law}\label{sec:conservation}
+
+Next, a pointwise linear change of coordinates removes the shear and turns the fifth-order identity into an exact differential conservation law for $q$.
+
+\begin{lemma}[$\GLp$-covariance of $d\tau$, $q$, and $f$]\label{lem:gl2}
+Under any $M \in \GLp$ sending $\gamma \mapsto \hat{\gamma} = M\gamma$, the induced outward normal angle $\hat{\theta}$ defined by $e(\hat{\theta}) = \frac{M^{-T}e(\theta)}{\|M^{-T}e(\theta)\|}$ satisfies
+\[
+d\hat{\tau} = (\det M)^{-1}\,d\tau, \qquad \hat{q}(\hat{\theta}) = q(\theta), \qquad \hat{f}(\hat{\theta}) = (\det M)^2\,f(\theta).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\xi(\theta) := M^{-T}e(\theta)$ and $\mu(\theta) := \|\xi(\theta)\| > 0$. Then $\hat{h}(\hat{\theta}) = (M\gamma(\theta))\cdot e(\hat{\theta}) = h(\theta)/\mu(\theta)$, so $\hat{w}(\hat{\theta}) = w(\theta)/\mu(\theta)$ and $\hat{\tilde{h}}(\hat{\theta}) = \tilde{h}(\theta)/\mu(\theta)$. Meanwhile,
+\[
+\frac{d\hat{\theta}}{d\theta} = \frac{\det(\xi(\theta), \xi'(\theta))}{\|\xi(\theta)\|^2} = \frac{\det(M^{-T}e(\theta), M^{-T}t(\theta))}{\mu(\theta)^2} = \frac{(\det M)^{-1}}{\mu(\theta)^2},
+\]
+so $d\hat{\tau} = d\hat{\theta}/\hat{w}^2 = (\det M)^{-1}d\tau$. Writing $t(\theta) = J e(\theta)$ (where $J$ is the $+90^\circ$ rotation) and using $MJ = (\det M)JM^{-T}$ gives $Mt(\theta) = (\det M)\mu(\theta)\,t(\hat{\theta})$. Differentiating $\hat{\gamma}(\hat{\theta}) = M\gamma(\theta)$ directly yields
+\[
+\hat{R}(\hat{\theta})\,t(\hat{\theta}) = \frac{d\hat{\gamma}}{d\hat{\theta}} = M\gamma'(\theta)\,\frac{d\theta}{d\hat{\theta}} = (\det M)\mu(\theta)R(\theta)\,t(\hat{\theta})\cdot (\det M)\mu(\theta)^2,
+\]
+so $\hat{R}(\hat{\theta}) = (\det M)^2\mu(\theta)^3 R(\theta)$. Since $\mu(\theta+\pi) = \mu(\theta)$, the antipodal ratio $\hat{q} = q$ is invariant and $\hat{f} = \hat{\tilde{R}}\hat{\tilde{h}}^3 = (\det M)^2 f$.
+\end{proof}
+
+\begin{proposition}[Global conservation law]\label{prop:conservation}
+Define $\mathcal{C}(\theta) := 3 q\ddot{q} - \dot{q}^2 + \frac{288 f_{\min}}{1 - q^2}$. Under the hypotheses of Theorem~\ref{thm:main}, $\mathcal{C}(\theta) \equiv K_0$ is constant on $S^1$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:gl2}, $\frac{d}{d\hat{\tau}} = (\det M)\frac{d}{d\tau}$ and $\hat{f}_{\min} = (\det M)^2 f_{\min}$, so $\hat{\mathcal{C}}(\hat{\theta}) = (\det M)^2\mathcal{C}(\theta)$ and $\frac{d\hat{\mathcal{C}}}{d\hat{\tau}}(\hat{\theta}) = (\det M)^3\frac{d\mathcal{C}}{d\tau}(\theta)$. It therefore suffices to fix an arbitrary $\theta_0 \in S^1$, apply a convenient $M = M_{\theta_0} \in \GLp$, and prove $\frac{d\hat{\mathcal{C}}}{d\hat{\tau}}(0) = 0$.
+
+Choose $M_{\theta_0} \in \GLp$ mapping $\tilde{\gamma}(\theta_0) \mapsto e(0) = (1,0)$ and $t(\theta_0) \mapsto \alpha_0 t(0) = (0, \alpha_0)$ with $\alpha_0 := (\tilde{h}(\theta_0)\tilde{R}(\theta_0))^{-1/2} > 0$. Since $\det[\tilde{\gamma}(\theta_0), t(\theta_0)] = \tilde{h}(\theta_0)$, we have $\det M_{\theta_0} = \alpha_0/\tilde{h}(\theta_0) = f(\theta_0)^{-1/2} > 0$ and $M_{\theta_0}^{-T}e(\theta_0) = \tilde{h}(\theta_0)e(0)$ (so $\mu(\theta_0) = \tilde{h}(\theta_0)$ and $\hat{\tilde{R}}(0) = (\det M_{\theta_0})^2\mu(\theta_0)^3\tilde{R}(\theta_0) = 1$). Thus $\hat{\gamma} = M_{\theta_0}(\gamma)$ sends $\theta_0 \mapsto \hat{\theta} = 0$ and satisfies
+\[
+\hat{\tilde{h}}(0) = 1, \qquad \hat{\tilde{h}}'(0) = 0 \;\;(\text{so }\hat{m}(0) = 0), \qquad \hat{\tilde{R}}(0) = 1 \;\;(\text{so }\hat{\tilde{h}}''(0) = 0),
+\]
+whence $\hat{f}(0) = 1$ and $\hat{f}_{\min} = 1 - q(\theta_0)^2$ by Proposition~\ref{prop:radon}(c). Drop hats temporarily (keeping $\hat{f}_{\min}$ explicit) and denote $\hat{\theta}$-derivatives by primes. Because $m(0) = 0$ (unsheared frame), the top arc has $\rho^A(\alpha) = R_+(\alpha)$ and the bottom arc (re-oriented via $\alpha = -\psi$) has $\rho^B(\alpha) = R_-(-\alpha)$, with derivatives $(R_-, -R_-', R_-'', -R_-''')$ at $\alpha = 0$. By Lemma~\ref{lem:x3} at $m(0) = 0$, $k := R_+'(0)/R_+(0)^2 = -R_-'(0)/R_-(0)^2$ is common to both arcs. Applying Lemma~\ref{lem:local-invariants} and Lemma~\ref{lem:I5-unsheared} cancels $-\frac{1}{12}k^3$ identically:
+\[
+\mathcal{I}_5(A) - \mathcal{I}_5(B) = \frac{k}{9}\!\left(\frac{R_+''}{R_+^3} - \frac{R_-''}{R_-^3}\right) - \frac{3k}{20}\!\left(\frac{1}{R_+^2} - \frac{1}{R_-^2}\right) - \frac{1}{60}\!\left(\frac{R_+'''}{R_+^4} + \frac{R_-'''}{R_-^4}\right) = 0.
+\]
+Substituting $R''/R^3 = -u u'' + 2(R'/R^2)^2$ and $R'''/R^4 = -u^2 u''' - 6(R'/R^2)u u'' + 6(R'/R^2)^3$ at $R_\pm'/R_\pm^2 = \pm k$ cancels $\pm 6k^3$ and yields
+\[
+60\bigl(\mathcal{I}_5(A) - \mathcal{I}_5(B)\bigr) = \bigl(u_+^2 u_+''' + u_-^2 u_-'''\bigr) - \frac{2}{3}k\bigl(u_+ u_+'' - u_- u_-''\bigr) - 9k\bigl(u_+^2 - u_-^2\bigr) = 0.
+\]
+Write $u_\pm = P_0 \pm Q_0$, where $P_0 = \frac{1}{2}(u_+ + u_-) = \hat{f}_{\min}^{-1}\tilde{h}^3$ (by Lemma~\ref{lem:x3} and Proposition~\ref{prop:radon}(c) for $\hat{\gamma}$) and $Q_0 = \frac{1}{2}(u_+ - u_-) = P_0 q$. Since $\tilde{h}(0) = 1$ and $\tilde{h}'(0) = \tilde{h}''(0) = 0$, we have $P_0'(0) = P_0''(0) = 0$, $Q_0'(0) = -k$, and $P_0'''(0) = 3P_0(0)\tilde{h}'''(0) = 3P_0(0)\tilde{R}'(0)$. Since $P_0\tilde{R} = (1-q^2)^{-1}$ everywhere (from $u_\pm = (\tilde{R}(1\mp q))^{-1}$), differentiating at $\hat{\theta} = 0$ (where $P_0' = 0$, $\tilde{R} = 1$, and $P_0(0) = (1-q^2)^{-1}$) gives $\tilde{R}'(0) = \frac{2qq'}{1-q^2}$, so $P_0'''(0)/P_0(0) = \frac{6qq'}{1-q^2}$. Substituting $u_\pm = P_0 \pm Q_0$ into the displayed identity and dividing by $2$ gives
+\[
+(P_0^2 + Q_0^2)P_0''' + 2 P_0 Q_0 Q_0''' + \frac{2}{3}P_0 Q_0' Q_0'' + 18 P_0 Q_0 Q_0' = 0.
+\]
+Since $P_0' = P_0'' = 0$, we have $Q_0' = P_0 q'$, $Q_0'' = P_0 q''$, and $Q_0''' = P_0''' q + P_0 q'''$. Substituting directly (without ever dividing by $q$) and dividing by $2 P_0^3$ yields
+\[
+q\,q''' + \frac{1}{3}\,q' q'' + \left(\frac{1 + 3q^2}{2}\,\frac{P_0'''}{P_0} + 9 q q'\right) = 0.
+\]
+Inserting $\frac{P_0'''}{P_0} = \frac{6qq'}{1-q^2}$ and combining $\frac{3(1 + 3q^2)}{1 - q^2} + 9 = \frac{12}{1 - q^2}$ produces at $\hat{\theta} = 0$:
+\begin{equation}\label{eq:q-3rd-order}
+q\,q''' + \frac{1}{3}\,q' q'' + \frac{12\,q q'}{1 - q^2} = 0.
+\end{equation}
+Finally, since $w(0) = 2$ and $w'(0) = w''(0) = 0$, we have $w(0)^2 = 4$, $(w^2)'(0) = 0$, and $(w^2)''(0) = 0$. Applying $\frac{d}{d\hat{\tau}} = w(\hat{\theta})^2\frac{d}{d\hat{\theta}}$ three times at $\hat{\theta} = 0$ yields $\dot{q}(0) = 4 q'(0)$, $\ddot{q}(0) = 16 q''(0)$, and $\dddot{q}(0) = 64 q'''(0)$ with zero extra terms. Using $\hat{f}_{\min} = 1 - q(0)^2$ and~\eqref{eq:q-3rd-order}, we conclude
+\[
+\frac{d\hat{\mathcal{C}}}{d\hat{\tau}}(0) = \left(3 q\dddot{q} + \dot{q}\ddot{q} + \frac{576\hat{f}_{\min} q\dot{q}}{(1-q^2)^2}\right)\!\bigg|_{\hat{\theta}=0} = 192\!\left(q q''' + \frac{1}{3}q' q'' + \frac{12 q q'}{1 - q^2}\right)\!\bigg|_{\hat{\theta}=0} = 0.
+\]
+Thus $\frac{d\mathcal{C}}{d\tau}(\theta_0) = 0$ for every $\theta_0 \in S^1$, and since $\mathcal{C} \in C^1(S^1)$, $\mathcal{C}$ is constant.
+\end{proof}
+
+\section{Global energy integral, contradiction, and ellipse closure}\label{sec:contradiction}
+
+Finally, we integrate the conservation law once and compare the result across conjugate directions to show that only $q \equiv 0$ is possible, which proves that $\gamma$ is an ellipse. Applying a global homothety (scaling $f \mapsto f/f_{\min}$), normalize $f_{\min} = 1$, so $f = (1 - q^2)^{-1}$ and $3q\ddot{q} - \dot{q}^2 + \frac{288}{1 - q^2} \equiv K_0$. Assume for contradiction that $q \not\equiv 0$, and set $\sigma := \max_\tau q(\tau)^2 \in (0, 1)$. Define the real-analytic potential on $(-1, 1)$:
+\[
+\tilde{V}(z) := 192 \sum_{n=1}^{\infty} \frac{z^n}{2n - \frac{2}{3}} \qquad (z \in (-1, 1)).
+\]
+
+\begin{proposition}[Global energy integral]\label{prop:energy}
+Set $H(s) := 4(s - 1)\bigl(\tilde{V}(\sigma) - \tilde{V}(1 - s^{-1})\bigr)$ for $s \in [1, (1-\sigma)^{-1}]$. Globally on $\R$,
+\[
+\dot{q}(\tau)^2 = \tilde{V}(\sigma) - \tilde{V}\bigl(q(\tau)^2\bigr),
+\qquad
+\frac{\dot{f}(\tau)^2}{f(\tau)^3} = H\bigl(f(\tau)\bigr) = 4\,\frac{q(\tau)^2}{1 - q(\tau)^2}\Bigl(\tilde{V}(\sigma) - \tilde{V}\bigl(q(\tau)^2\bigr)\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $J = (\tau_a, \tau_b)$ be any connected component of $\{\tau \in \R : q(\tau) \neq 0\}$. Since $q(\theta+\pi) = -q(\theta)$ is continuous, $J$ is bounded and $q(\tau_a) = q(\tau_b) = 0$. Replacing $q$ by $-q$ on $J$ if needed (which preserves Proposition~\ref{prop:conservation}), $q(\tau) > 0$ on $J$. Multiplying $3q\ddot{q} - \dot{q}^2 = (K_0 - 288) - 288\sum_{n=1}^\infty q^{2n}$ by $\frac{2}{3}q^{-5/3}\dot{q}$ integrates term-by-term (uniformly convergent on compact subintervals of $J$ since $|q| \le \sqrt{\sigma} < 1$) to
+\[
+\frac{d}{d\tau}\bigl(q^{-2/3}\dot{q}^2\bigr) = \frac{d}{d\tau}\Bigl(E_0 q^{-2/3} - q^{-2/3}\tilde{V}(q^2)\Bigr), \qquad E_0 := 288 - K_0.
+\]
+Hence $\dot{q}^2 = E_0 - \tilde{V}(q^2) + A_J q^{2/3}$ on $J$ for some constant $A_J \in \R$. Substituting back into $3q\ddot{q} = \dot{q}^2 + K_0 - \frac{288}{1 - q^2}$ and dividing by $3q > 0$ gives
+\[
+\ddot{q}(\tau) = \frac{A_J}{3}\,q(\tau)^{-1/3} - \frac{\tilde{V}(q(\tau)^2)}{3 q(\tau)} - \frac{96 q(\tau)}{1 - q(\tau)^2}.
+\]
+As $\tau \to \tau_a^+$ inside $J$, $q(\tau) \to 0^+$, the last two terms vanish, and $q(\tau)^{-1/3} \to +\infty$. Since $q \in C^3 \subset C^2$, $\ddot{q}$ is bounded near $\tau_a$, forcing $A_J = 0$ on every component $J$. Evaluating $\dot{q}^2 = E_0 - \tilde{V}(q^2)$ at a global maximum of $q^2$ (where $q^2 = \sigma > 0$ and $\dot{q} = 0$) gives $E_0 = \tilde{V}(\sigma) > 0$. This simultaneously rules out any non-empty interior of $\{q = 0\}$ (where Proposition~\ref{prop:conservation} would give $K_0 = 288$, contradicting $E_0 > 0$), so $\{q \neq 0\}$ is dense in $\R$. By continuity, $\dot{q}^2 = \tilde{V}(\sigma) - \tilde{V}(q^2)$ holds everywhere on $\R$, and substituting $f = (1 - q^2)^{-1}$ and $\dot{f} = \frac{2q\dot{q}}{(1-q^2)^2}$ gives $\dot{f}^2/f^3 = H(f)$.
+\end{proof}
+
+\begin{proposition}[Radon invariance of $H(f)$]\label{prop:H-invariance}
+For every $\theta_1 \in S^1$ and its conjugate angle $\theta_2 = \theta_2(\theta_1)$, we have $H(f(\theta_2)) = H(f(\theta_1))$.
+\end{proposition}
+
+\begin{proof}
+Differentiating $f(\tau_2) = K^4/f(\tau_1)$ with respect to $\tau_1$ and substituting $\frac{d\tau_2}{d\tau_1} = \frac{f(\tau_1)}{K^2}$ (Proposition~\ref{prop:radon}(b)) gives $\dot{f}(\tau_2) = -\frac{K^6}{f(\tau_1)^3}\dot{f}(\tau_1)$, whence
+\[
+H\bigl(f(\tau_2)\bigr) = \frac{\dot{f}(\tau_2)^2}{f(\tau_2)^3} = \frac{K^{12}}{f(\tau_1)^6}\,\dot{f}(\tau_1)^2 \cdot \frac{f(\tau_1)^3}{K^{12}} = \frac{\dot{f}(\tau_1)^2}{f(\tau_1)^3} = H\bigl(f(\tau_1)\bigr). \qedhere
+\]
+\end{proof}
+
+\input{fig4_energy_gap}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Because $\theta_2 : S^1 \to S^1$ is a bijection and $f(\theta_2(\theta_1)) = K^4/f(\theta_1)$, $f(\theta_2)$ attains $f_{\max}$ precisely where $f(\theta_1) = f_{\min}$, so $K^4 = f_{\min}f_{\max} = (1 - \sigma)^{-1}$. Pick any zero $\theta_a$ of $q$ (so $f(\theta_a) = 1$). Because $\dot{q}(\tau_a)^2 = \tilde{V}(\sigma) > 0$, for $\theta_1$ in a punctured neighborhood of $\theta_a$, $x := q(\theta_1)^2 \in (0, \sigma)$ approaches $0^+$ as $\theta_1 \to \theta_a$. At the conjugate angle $\theta_2 = \theta_2(\theta_1)$,
+\[
+f(\theta_2) = \frac{1 - x}{1 - \sigma}
+\implies
+q(\theta_2)^2 = 1 - \frac{1}{f(\theta_2)} = \frac{\sigma - x}{1 - x} = \sigma - (1 - \sigma)x + O(x^2),
+\qquad
+\frac{q(\theta_2)^2}{1 - q(\theta_2)^2} = \frac{\sigma - x}{1 - \sigma}.
+\]
+Expanding Proposition~\ref{prop:energy} as $x \to 0^+$ (note the $(1-\sigma)$ factors cancel cleanly) gives
+\[
+H\bigl(f(\theta_1)\bigr) = 4\tilde{V}(\sigma)\,x + O(x^2),
+\qquad
+H\bigl(f(\theta_2)\bigr) = 4\sigma\tilde{V}'(\sigma)\,x + O(x^2).
+\]
+Equating these by Proposition~\ref{prop:H-invariance}, dividing by $4x > 0$, and letting $x \to 0^+$ yields
+\[
+0 = \sigma\tilde{V}'(\sigma) - \tilde{V}(\sigma) = 192 \sum_{n=2}^{\infty} \frac{(n - 1)\sigma^n}{2n - \frac{2}{3}} > 0,
+\]
+a contradiction for every $\sigma \in (0, 1)$ (Figure~\ref{fig:energy-gap}).
+
+Therefore $\sigma = 0$, so $q \equiv 0$ and $R(\theta+\pi) = R(\theta)$ everywhere. Consequently $(\gamma(\theta) + \gamma(\theta+\pi))' = R(\theta)t(\theta) + R(\theta+\pi)t(\theta+\pi) = 0$, so the rescaled oval $\gamma$ (normalized to $f_{\min} = 1$) is centrally symmetric about some point $p_0 \in \R^2$. Translating $p_0$ to the origin gives $h = \tilde{h}$, $R = \tilde{R}$, and $f(\theta) = R(\theta)h(\theta)^3 \equiv 1$, i.e., $h'' + h = h^{-3}$. Multiplying by $2h'$ integrates to $(h')^2 + h^2 + h^{-2} \equiv E$ for a constant $E \ge 2$. Setting $W := h^2 > 0$ and differentiating twice gives
+\[
+W'' = 2(h')^2 + 2 h h'' = 2(E - h^2 - h^{-2}) + 2(h^{-2} - h^2) = 2E - 4W
+\implies
+W'' + 4W = 2E.
+\]
+Every $2\pi$-periodic positive solution has the form $W(\theta) = \frac{E}{2} + c_1\cos 2\theta + c_2\sin 2\theta = e(\theta)^T Q e(\theta)$, where the symmetric $2\times 2$ matrix $Q$ is positive definite because $z^T Q z = \|z\|^2 W(\theta) > 0$ for all $z \neq 0$, so $h(\theta) = \sqrt{e(\theta)^T Q e(\theta)}$. Differentiating gives $h'(\theta) = (e(\theta)^T Q t(\theta))/h(\theta)$, whence $\gamma(\theta) = h(\theta)e(\theta) + h'(\theta)t(\theta) = Q e(\theta)/h(\theta)$ satisfies $\gamma(\theta)^T Q^{-1}\gamma(\theta) = (e(\theta)^T Q e(\theta))/h(\theta)^2 = 1$. Thus the rescaled and translated curve---and therefore the original oval---is an ellipse.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Before this paper, the Genin--Khesin--Tabachnikov (2007) conjecture was known only under extra hypotheses: a common conjugating coordinate~\cite{GKT2007}, central symmetry~\cite{GKT2007,Tabachnikov2022}, or rotation conjugacy for all pairs of outside points $P, Q$ whose line misses $\gamma$~\cite{Tabachnikov2022}; general smooth ovals remained open. Theorem~\ref{thm:main} settles the conjecture completely by showing that ellipses are already forced by commuting parallel-chord involutions along conjugate affine diameters alone, without assuming positive curvature or central symmetry, and Corollary~\ref{cor:proj-lorentz} sharpens the projective and Lorentzian billiard consequences to a single outside line and $4$-periodic conjugate orbits.
+
+The expanded companion paper~\cite{GoelExpanded} extends these methods in four directions. First, it lowers the required smoothness to fractional Sobolev thresholds ($C^3 \cap H^{7/2}$ for commuting conjugate involutions and $C^2 \cap H^{5/2}$ for the full conjecture; \cite[Theorems~1.1 and~1.2]{GoelExpanded}). Second, it proves stability: a smooth oval with positive curvature whose conjugate involutions nearly commute is close to an ellipse, with explicit bounds; for $C^\infty$ ovals the exponent can be taken as near $1/4$ as wished ($1/2$ for the symmetrized oval), and an explicit two-harmonic family shows that no larger exponent is possible (\cite[Theorem~1.4 and Proposition~1.5]{GoelExpanded}). Third, with no smoothness assumed, commuting conjugate involutions rule out corners, and a centrally symmetric oval with that property is an ellipse (by the argument of~\cite{GKT2007,Tabachnikov2022}, which needs no smoothness); one atomless full-support measure preserved by all $f_u$ also forces an ellipse; and if $\gamma$ satisfies the involution conditions of~\cite[Theorem~1.1 or~1.2]{GoelExpanded} without assuming that smoothness globally, the points where $\gamma$ lacks the matching smoothness cannot form a non-empty nowhere-dense set (\cite[Theorems~1.6--1.9]{GoelExpanded}). Fourth, it extends rigidity to ellipsoids in $\R^d$ for $d \ge 3$ (\cite[Corollary~1.10]{GoelExpanded}).
+
+\emph{Intersecting-line and interior M\"obius conjugacy.} Tabachnikov~\cite[Conjecture~2]{Tabachnikov2022} and the CIRM collection~\cite[Tabachnikov, Problem~2, Question~2]{CIRM2022} ask whether an oval $\gamma$ must be an ellipse when $F_{P,Q} = \sigma_P \circ \sigma_Q$ is $C^\infty$-conjugate to a M\"obius transformation for all pairs $(P,Q)$ of exterior points whose line meets $\gamma$ and all pairs of interior points. Because $F_{P,Q}$ then fixes $PQ \cap \gamma$, our order-$2$ conjugate-involution method does not apply directly, and the global rigidity question remains open.
+
+\emph{Subcritical regularity below $C^2 \cap H^{5/2}$.} While~\cite{GoelExpanded} proves that any $C^0$ oval with commuting conjugate involutions is automatically $C^1$ and settles rigidity down to $C^2 \cap H^{5/2}$ (and $C^3 \cap H^{7/2}$ under conjugate commutativity alone), it remains unknown whether non-elliptic $C^1$ or $C^2$ ovals can satisfy $F_{u,v(u)}^2 = \id$ or the full GKT hypothesis without central symmetry.
+
+\emph{Higher-dimensional Lorentzian and projective analogues.} The expanded companion~\cite{GoelExpanded} characterizes ellipsoids in $\R^d$ ($d \ge 3$) via $2$-plane sections through a single interior point. Characterizing ellipsoids directly from intrinsic higher-dimensional lightlike billiard reflections or hyperbolic Dirichlet boundary maps without assuming planar-section hypotheses remains an intriguing geometric problem.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{-0.5pt plus 0.5pt}
+
+\bibitem{Arnold1999}
+V.~I.~Arnold, \emph{From Hilbert's superposition problem to dynamical systems}, in \emph{The Arnoldfest}, Fields Inst.\ Commun.\ \textbf{24}, Amer.\ Math.\ Soc., Providence, RI, 1999, 1--18.
+
+\bibitem{BialyMironov2022}
+M.~Bialy and A.~E.~Mironov, \emph{The Birkhoff--Poritsky conjecture for centrally-symmetric billiard tables}, Ann.\ of Math.\ (2) \textbf{196} (2022), no.~1, 389--413.
+
+\bibitem{CIRM2022}
+M.~Bialy, C.~Fierobe, A.~Glutsyuk, M.~Levi, A.~Plakhov, and S.~Tabachnikov, \emph{Open problems on billiards and geometric optics}, Arnold Math.\ J.\ \textbf{8} (2022), no.~3--4, 411--422 (arXiv:2110.10750).
+
+\bibitem{Blaschke1956}
+W.~Blaschke, \emph{Zur Affingeometrie der Eilinien und Eifl\"achen}, Math.\ Nachr.\ \textbf{15} (1956), 258--264.
+
+\bibitem{GKT2007}
+D.~Genin, B.~Khesin, and S.~Tabachnikov, \emph{Geodesics on an ellipsoid in Minkowski space}, Enseign.\ Math.\ (2) \textbf{53} (2007), no.~3--4, 307--331 (arXiv:0705.0188).
+
+\bibitem{GoelExpanded}
+D.~Goel, \emph{Expanded Version of ``The Genin--Khesin--Tabachnikov (2007) conjecture is true''}, Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.24684156}
+
+\bibitem{HanusaMahankali2021}
+C.~R.~H.~Hanusa and A.~Mahankali, \emph{A billiards-like dynamical system for attacking chess pieces}, European J.\ Combin.\ \textbf{95} (2021), Paper No.~103341, 26~pp.
+
+\bibitem{John1941}
+F.~John, \emph{The Dirichlet problem for a hyperbolic equation}, Amer.\ J.\ Math.\ \textbf{63} (1941), 141--154.
+
+\bibitem{KaloshinSorrentino2018}
+V.~Kaloshin and A.~Sorrentino, \emph{On the local Birkhoff conjecture for convex billiards}, Ann.\ of Math.\ (2) \textbf{188} (2018), no.~1, 315--380.
+
+\bibitem{MartiniSwanepoel2006}
+H.~Martini and K.~J.~Swanepoel, \emph{Antinorms and Radon curves}, Aequationes Math.\ \textbf{72} (2006), no.~1--2, 110--138.
+
+\bibitem{NogueiraTroubetzkoy2022}
+A.~Nogueira and S.~Troubetzkoy, \emph{Chess billiards}, Math.\ Intelligencer \textbf{44} (2022), no.~4, 331--338.
+
+\bibitem{Radon1916}
+J.~Radon, \emph{\"Uber eine besondere Art ebener konvexer Kurven}, Ber.\ Verh.\ Kgl.\ S\"achs.\ Ges.\ Wiss.\ Leipzig Math.-Phys.\ Kl.\ \textbf{68} (1916), 123--128.
+
+\bibitem{Sobolev1954}
+S.~L.~Sobolev, \emph{On a new problem of mathematical physics}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{18} (1954), 3--50 (in Russian).
+
+\bibitem{Tabachnikov2022}
+S.~Tabachnikov, \emph{Remarks on rigidity properties of conics}, Regul.\ Chaotic Dyn.\ \textbf{27} (2022), no.~1, 18--23 (arXiv:2110.08909).
+
+\bibitem{Weinstein1996}
+T.~Weinstein, \emph{An Introduction to Lorentz Surfaces}, de Gruyter Expositions in Mathematics \textbf{22}, Walter de Gruyter, Berlin, 1996.
+
+\end{thebibliography}
+
+\end{document}

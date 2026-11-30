@@ -1,0 +1,83 @@
+\begin{figure}[t!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small, >=stealth]
+  \node[anchor=west, font=\normalsize\bfseries] at (0, 11.45) {(A) Scope of ellipse rigidity for planar ovals: Before vs.\ After};
+
+  \node[anchor=east, font=\footnotesize\bfseries] at (4.15, 10.75) {What is assumed};
+  \node[font=\footnotesize\bfseries] at (7.05, 10.75) {Before this paper (2007--2026)};
+  \node[font=\footnotesize\bfseries] at (13.30, 10.75) {After this paper};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (4.15, 9.85) {Projective version:\\[-1pt]\scriptsize chords through outside points};
+  \fill[holdsK!16, draw=holdsK!50!black, rounded corners=2pt] (4.35, 9.42) rectangle (9.75, 10.28);
+  \node[font=\scriptsize\bfseries, text=holdsK!35!black, align=center] at (7.05, 9.85) {Proved (needs \emph{all} outside pairs\\[-1pt]\textnormal{whose line misses $\gamma$; Tabachnikov 2022)}};
+  \draw[->, very thick, holdsK!55!black] (9.90, 9.85) -- (10.40, 9.85);
+  \fill[holdsK!72, draw=holdsK!50!black, thick, rounded corners=2pt] (10.55, 9.42) rectangle (16.05, 10.28);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.30, 9.85) {PROVED (needs only one line\\[-1pt]\textnormal{outside $\gamma$; Cor.\ \ref{cor:proj-lorentz}(a), no computer)}};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (4.15, 8.75) {Common coordinate\\[-1pt]\scriptsize(one relabeling for all $u,v$)};
+  \fill[holdsK!16, draw=holdsK!50!black, rounded corners=2pt] (4.35, 8.32) rectangle (9.75, 9.18);
+  \node[font=\scriptsize\bfseries, text=holdsK!35!black, align=center] at (7.05, 8.75) {Proved\\[-1pt]\textnormal{(GKT 2007, Thm.\ 7.2)}};
+  \draw[->, thick, black!60] (9.90, 8.75) -- (10.40, 8.75);
+  \fill[teal!24, draw=teal!60!black, rounded corners=2pt] (10.55, 8.32) rectangle (16.05, 9.18);
+  \node[font=\scriptsize\bfseries, text=teal!40!black, align=center] at (13.30, 8.75) {Follows from Cor.\ \ref{cor:gkt} ($C^5$);\\[-1pt]\textnormal{in \cite{GoelExpanded}: merely continuous ($C^0$) suffices}};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (4.15, 7.65) {Centrally symmetric\\[-1pt]\scriptsize(symmetry assumed a priori)};
+  \fill[holdsK!16, draw=holdsK!50!black, rounded corners=2pt] (4.35, 7.22) rectangle (9.75, 8.08);
+  \node[font=\scriptsize\bfseries, text=holdsK!35!black, align=center] at (7.05, 7.65) {Proved\\[-1pt]\textnormal{(GKT 2007; Tabachnikov 2022)}};
+  \draw[->, thick, black!60] (9.90, 7.65) -- (10.40, 7.65);
+  \fill[teal!24, draw=teal!60!black, rounded corners=2pt] (10.55, 7.22) rectangle (16.05, 8.08);
+  \node[font=\scriptsize\bfseries, text=teal!40!black, align=center] at (13.30, 7.65) {Follows from Cor.\ \ref{cor:gkt} ($C^5$);\\[-1pt]\textnormal{for $C^0$, the proof of \cite[Thm.\ 3]{Tabachnikov2022} applies}};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (4.15, 6.55) {General ovals:\\[-1pt]\scriptsize all direction pairs $(u,v)$};
+  \fill[unknownK, draw=black!55, densely dashed, rounded corners=2pt] (4.35, 6.12) rectangle (9.75, 6.98);
+  \node[font=\scriptsize\bfseries, text=black!75, align=center] at (7.05, 6.55) {OPEN since 2007\\[-1pt]\textnormal{even for real-analytic ovals}};
+  \draw[->, very thick, holdsK!55!black] (9.90, 6.55) -- (10.40, 6.55);
+  \fill[holdsK!72, draw=holdsK!50!black, thick, rounded corners=2pt] (10.55, 6.12) rectangle (16.05, 6.98);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.30, 6.55) {PROVED (Cor.\ \ref{cor:gkt})\\[-1pt]\textnormal{all $C^5$ (hence all smooth) ovals}};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (4.15, 5.45) {General ovals:\\[-1pt]\scriptsize only conjugate pairs $(u, v(u))$};
+  \fill[unknownK, draw=black!55, densely dashed, rounded corners=2pt] (4.35, 5.02) rectangle (9.75, 5.88);
+  \node[font=\scriptsize\bfseries, text=black!75, align=center] at (7.05, 5.45) {Not proved\\[-1pt]\textnormal{(assumes less than row above)}};
+  \draw[->, very thick, holdsK!55!black] (9.90, 5.45) -- (10.40, 5.45);
+  \fill[holdsK!72, draw=holdsK!50!black, thick, rounded corners=2pt] (10.55, 5.02) rectangle (16.05, 5.88);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.30, 5.45) {PROVED (Thm.\ \ref{thm:main})\\[-1pt]\textnormal{all $C^5$ ovals (positive curvature proved)}};
+
+  \draw[black!25, thick] (0, 4.45) -- (16.05, 4.45);
+
+  \node[anchor=west, font=\normalsize\bfseries] at (0, 3.92) {(B) Smoothness spectrum for general (non-symmetric) ovals: Before vs.\ After};
+
+  \node[anchor=east, font=\footnotesize\bfseries] at (1.9, 3.00) {Before:};
+  \fill[unknownK, draw=black!55, densely dashed] (2.1, 2.65) rectangle (15.85, 3.35);
+  \node[font=\footnotesize\bfseries, text=black!75] at (8.975, 3.00) {OPEN across all smoothness classes (including $C^\infty$ and real-analytic $C^\omega$)};
+
+  \node[anchor=east, font=\footnotesize\bfseries] at (1.9, 1.85) {After:};
+  \fill[unknownK, draw=black!55, densely dashed] (2.1, 1.45) rectangle (5.75, 2.25);
+  \node[font=\scriptsize, text=black!75, align=center] at (3.925, 1.85) {Open\\[-1pt](corners ruled out, \cite{GoelExpanded})};
+  \fill[teal!24, draw=teal!60!black] (5.75, 1.45) rectangle (8.35, 2.25);
+  \node[font=\scriptsize\bfseries, text=teal!40!black, align=center] at (7.05, 1.85) {Conjecture\\[-1pt]\textnormal{proved in \cite{GoelExpanded}}};
+  \fill[teal!24, draw=teal!60!black] (8.35, 1.45) rectangle (11.25, 2.25);
+  \node[font=\scriptsize\bfseries, text=teal!40!black, align=center] at (9.80, 1.85) {Thm.\ \ref{thm:main} \& conj.\\[-1pt]\textnormal{proved in \cite{GoelExpanded}}};
+  \fill[holdsK!72, draw=holdsK!50!black, thick] (11.25, 1.45) rectangle (15.85, 2.25);
+  \node[font=\scriptsize\bfseries, text=black, align=center] at (13.55, 1.85) {This paper ($C^5$ and smooth)\\[-1pt]\textnormal{Thm.\ \ref{thm:main} \& Cor.\ \ref{cor:gkt}}};
+
+  \draw[->, thick] (2.0, 1.05) -- (16.05, 1.05);
+  \foreach \x/\lab in {2.1/$C^0$, 3.9/$C^1$, 5.75/$C^2\!\cap\!H^{5/2}$, 8.35/$C^3\!\cap\!H^{7/2}$, 11.25/$C^5$, 13.55/$C^\infty$, 15.85/$C^\omega$} {
+    \draw[thick] (\x, 0.95) -- (\x, 1.15);
+    \node[anchor=north, font=\scriptsize] at (\x, 0.90) {\lab};
+  }
+  \node[anchor=north, font=\scriptsize\itshape, text=black!65] at (8.975, 0.36) {Increasing smoothness of the oval $\gamma$ (no a priori positive-curvature assumption throughout)};
+
+  \fill[holdsK!72, draw=holdsK!50!black, thick] (0.0, -0.45) rectangle (0.45, -0.18);
+  \node[anchor=west, font=\scriptsize] at (0.55, -0.315) {Proved in this paper};
+  \fill[teal!24, draw=teal!60!black] (3.90, -0.45) rectangle (4.35, -0.18);
+  \node[anchor=west, font=\scriptsize] at (4.45, -0.315) {Proved in companion \cite{GoelExpanded}};
+  \fill[holdsK!16, draw=holdsK!50!black] (8.65, -0.45) rectangle (9.10, -0.18);
+  \node[anchor=west, font=\scriptsize] at (9.20, -0.315) {Proved earlier (2007--2022)};
+  \fill[unknownK, draw=black!55, densely dashed] (13.45, -0.45) rectangle (13.90, -0.18);
+  \node[anchor=west, font=\scriptsize] at (14.00, -0.315) {Open / unknown};
+\end{tikzpicture}%
+}
+\caption{Overview of ellipse rigidity for planar ovals before and after this paper. \textbf{(A)}~Prior results required rotation conjugacy for a larger family of maps, in which chords through a point outside $\gamma$ replace parallel chords (for every pair of outside points whose joining line misses $\gamma$), or a single common conjugating coordinate, or central symmetry; general ovals were open even under the full Genin--Khesin--Tabachnikov (2007) hypothesis. Writing $v(u)$ for the direction of the chord joining the two $u$-tangency points of $\gamma$, Theorem~\ref{thm:main} settles general ovals from commuting conjugate involutions ($F_{u,v(u)}^2 = \id$) alone, implying the 2007 conjecture (Corollary~\ref{cor:gkt}) and strengthening the projective theorem to points on a single line outside $\gamma$ (Corollary~\ref{cor:proj-lorentz}(a)). \textbf{(B)}~Smoothness spectrum for general ovals: previously open across all smoothness classes including real-analytic curves ($C^\omega$); this paper proves both Theorem~\ref{thm:main} and Corollary~\ref{cor:gkt} for $C^5$ ovals (and hence all smooth ovals) by a self-contained elementary argument. The expanded companion~\cite{GoelExpanded} lowers the required smoothness to fractional Sobolev classes ($H^s$: $s$ derivatives in the mean-square sense), proving Theorem~\ref{thm:main} at $C^3 \cap H^{7/2}$ and the full conjecture at $C^2 \cap H^{5/2}$, and shows that any $C^0$ oval with commuting conjugate involutions has no corners (is at least $C^1$).}
+\label{fig:before-after}
+\end{figure}

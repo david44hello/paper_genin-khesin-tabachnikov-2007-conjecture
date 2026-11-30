@@ -1,0 +1,71 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, font=\small, >=stealth]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (0, 2.50) {(a) Conjugate involutions $f_u$ and $f_v$};
+    \draw[very thick, blue!70!black, domain=0:360, samples=120, variable=\t]
+      plot ({1.65*cos(\t) + 0.28*sin(\t)}, {1.52*sin(\t)});
+    \draw[dashed, black!55] (-2.2, 1.52) -- (2.2, 1.52);
+    \draw[dashed, black!55] (-2.2, -1.52) -- (2.2, -1.52);
+    \draw[thick, red!75!black] (0.28, 1.52) -- (-0.28, -1.52);
+    \fill[black] (0.28, 1.52) circle (2.2pt) node[above right, yshift=1pt, font=\scriptsize] {$A = \gamma(\theta_0)$};
+    \fill[black] (-0.28, -1.52) circle (2.2pt) node[below left, yshift=-1pt, font=\scriptsize] {$B = \gamma(\theta_0+\pi)$};
+
+    \coordinate (P1) at ({1.65*cos(132) + 0.28*sin(132)}, {1.52*sin(132)});
+    \coordinate (P2) at ({1.65*cos(48)  + 0.28*sin(48)},  {1.52*sin(48)});
+    \coordinate (Q1) at ({1.65*cos(-132)+ 0.28*sin(-132)},{1.52*sin(-132)});
+    \coordinate (Q2) at ({1.65*cos(-48) + 0.28*sin(-48)}, {1.52*sin(-48)});
+
+    \draw[thick, holdsK!55!black] (P1) -- (P2) node[pos=0.28, below, font=\scriptsize] {$f_u$};
+    \draw[thick, holdsK!55!black] (Q1) -- (Q2) node[pos=0.72, above, font=\scriptsize] {$f_u$};
+    \draw[thick, orange!80!black] (P1) -- (Q1) node[midway, left, font=\scriptsize] {$f_v$};
+    \draw[thick, orange!80!black] (P2) -- (Q2) node[midway, right, font=\scriptsize] {$f_v$};
+    \fill[black] (P1) circle (1.8pt) node[anchor=east, xshift=-3pt, yshift=1pt, font=\scriptsize] {$P$};
+    \fill[black] (P2) circle (1.8pt) node[anchor=west, xshift=3pt, yshift=-1pt, font=\scriptsize] {$f_u(P)$};
+    \fill[black] (Q1) circle (1.8pt) node[anchor=east, xshift=-3pt, yshift=2pt, font=\scriptsize] {$f_v(P)$};
+    \fill[black] (Q2) circle (1.8pt) node[anchor=west, xshift=3pt, yshift=2pt, font=\scriptsize] {$F_{u,v}(P)$};
+
+    \draw[<-, thick, holdsK!55!black] (-2.2, -2.25) -- (-1.15, -2.25) node[right, font=\scriptsize] {$u = t(\theta_0)$};
+    \draw[->, thick, red!75!black] (0.95, -2.42) -- (1.07, -1.78) node[right, font=\scriptsize] {$v = v(u)$};
+    \node[font=\footnotesize, blue!70!black] at (1.92, 0.15) {$\gamma$};
+  \end{scope}
+
+  \begin{scope}[shift={(7.3,0)}]
+    \node[font=\small\bfseries] at (0, 2.50) {(b) Sheared coordinates $(X,y)$};
+    \draw[->, black!55] (-2.2, 1.55) -- (2.35, 1.55) node[right, font=\scriptsize] {$X$};
+    \draw[->, black!55] (0, -2.00) -- (0, 2.22) node[left, font=\scriptsize] {$y$};
+
+    \draw[very thick, blue!70!black, domain=-1.55:1.55, samples=60]
+      plot (\x, {1.55 - 0.36*\x*\x - 0.04*\x*\x*\x});
+    \draw[very thick, blue!70!black, domain=-1.55:1.55, samples=60]
+      plot (\x, {-1.50 + 0.44*\x*\x + 0.0489*\x*\x*\x});
+    \draw[blue!35, dashed] (-1.55, {1.55 - 0.36*2.4025 + 0.04*3.7239}) to[bend right=25] (-1.55, {-1.50 + 0.44*2.4025 - 0.0489*3.7239});
+    \draw[blue!35, dashed] (1.55, {1.55 - 0.36*2.4025 - 0.04*3.7239}) to[bend left=25] (1.55, {-1.50 + 0.44*2.4025 + 0.0489*3.7239});
+
+    \fill[black] (0, 1.55) circle (2.2pt);
+    \node[font=\scriptsize, anchor=west] at (0.14, 2.08) {$A=(0,0)$};
+    \draw[->, thin, black!60] (0.20, 1.98) -- (0.04, 1.60);
+    \fill[black] (0, -1.50) circle (2.2pt) node[below right, xshift=2pt, yshift=-1pt, font=\scriptsize] {$B=(0,-w)$};
+    \draw[thick, red!75!black] (0, 1.55) -- (0, -1.50);
+
+    \coordinate (T1) at (1.15, 1.013);
+    \coordinate (T2) at (-1.32, 1.013);
+    \coordinate (B1) at (1.15, -0.844);
+    \coordinate (B2) at (-1.32, -0.844);
+    \draw[thick, holdsK!55!black] (T2) -- (T1);
+    \draw[thick, holdsK!55!black] (B2) -- (B1);
+    \draw[thick, orange!80!black] (T1) -- (B1);
+    \draw[thick, orange!80!black] (T2) -- (B2);
+    \foreach \pt in {T1, T2, B1, B2} \fill[black] (\pt) circle (1.8pt);
+
+    \node[anchor=west, font=\scriptsize, blue!70!black] at (1.35, 1.22) {$-Y_T(X)$};
+    \node[anchor=west, font=\scriptsize, blue!70!black] at (1.18, -1.28) {$-w + Y_B(X)$};
+    \node[above, font=\scriptsize] at (1.15, 1.57) {$X_1$};
+    \node[above, font=\scriptsize] at (-1.32, 1.57) {$X_2$};
+    \draw[dotted, black!60] (1.15, 1.55) -- (T1);
+    \draw[dotted, black!60] (-1.32, 1.55) -- (T2);
+  \end{scope}
+\end{tikzpicture}
+\caption{\textbf{(a)}~Parallel-chord involutions $f_u$ and $f_v$ for a direction $u$ (dashed: tangents parallel to $u$) and its conjugate affine-diameter direction $v = v(u)$ (red chord $AB$), drawn on an ellipse where commutativity $F_{u,v}^2 = \id$ holds: every point $P \in \gamma$ lies on an inscribed parallelogram with sides parallel to $u$ and $v$. \textbf{(b)}~In sheared coordinates $(X, y)$ with $u$ horizontal and $v$ vertical, $-Y_T(X)$ is the top arc near $A$ and $-w + Y_B(X)$ is the bottom arc near $B$ ($w$ is the width between the two $u$-tangents). Commutativity near $AB$ says that whenever the top arc has the same height at $X_1$ and $X_2$ ($Y_T(X_1) = Y_T(X_2)$), so does the bottom arc ($Y_B(X_1) = Y_B(X_2)$), yielding the third-order and fifth-order Taylor identities of Lemma~\ref{lem:local-invariants}.}
+\label{fig:setup}
+\end{figure}
