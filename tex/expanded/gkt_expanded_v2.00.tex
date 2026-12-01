@@ -22,6 +22,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{conjecture}{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -34,12 +35,14 @@
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\intr}{\operatorname{int}}
 
-\newcommand{\paperversion}{1.04}
-\newcommand{\paperdate}{November 30, 2026}
+\newcommand{\paperversion}{2.00}
+\newcommand{\paperdate}{December 1, 2026}
 \newcommand{\paperfirstdate}{November 30, 2026}
 
 \title[Expanded Version of ``The Genin--Khesin--Tabachnikov (2007) conjecture is true'']{Expanded Version of ``The Genin--Khesin--Tabachnikov (2007) conjecture is true''}
 \author{Dave Goel}
+
+\gdef\fnone{\raggedright Theorem~1.1, Corollary~1.2, and Corollary~1.3 of the focused article~\cite{GoelFocused} are proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda 0.4.32: \url{https://github.com/david44hello/paper_genin-khesin-tabachnikov-2007-conjecture/tree/v2.00/lean}\spacefactor=3000 }
 
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.85}
@@ -49,7 +52,7 @@
 
 \begin{document}
 
-\maketitle
+\maketitle\footnotetext[1]{\fnone}
 \vspace{-18pt}
 
 \begin{center}
@@ -57,14 +60,16 @@
 \end{center}
 \vspace{-4pt}
 \begin{center}
-\footnotesize\textbf{NOTE:} This is an expanded version of the more focused article~\cite{GoelFocused}: \url{https://doi.org/10.5281/zenodo.24684158}\spacefactor=3000
+\footnotesize\textbf{NOTE:} This is an expanded version of the more focused article~\cite{GoelFocused}: \url{https://hexagonmath.org/2611.01481}\spacefactor=3000
 \end{center}
 \vspace{-4pt}
 
 \begin{abstract}
-For a strictly convex closed planar curve $\gamma \subset \R^2$ (an oval) and each direction $u \in \RP^1$, intersecting $\gamma$ with lines parallel to $u$ defines an involution $f_u : \gamma \to \gamma$, and every pair $(u,v)$ yields an orientation-preserving circle homeomorphism $F_{u,v} := f_u \circ f_v$. In 2007, Genin, Khesin, and Tabachnikov conjectured that if $\gamma$ is smooth and $F_{u,v}$ is conjugate to a circle rotation for every pair $(u,v)$, then $\gamma$ is an ellipse. Our focused article proves this for $C^5$ ovals from commuting conjugate involutions ($F_{u,v_2(u)}^2 = \id$, where $v_2(u)$ is the direction of the chord joining the two $u$-tangency points) alone by an elementary computer-free argument.
+For a strictly convex closed planar curve $\gamma \subset \R^2$ (an oval) and each direction $u \in \RP^1$, intersecting $\gamma$ with lines parallel to $u$ defines an involution $f_u : \gamma \to \gamma$, and every pair $(u,v)$ yields an orientation-preserving circle homeomorphism $F_{u,v} := f_u \circ f_v$. In 2007, Genin, Khesin, and Tabachnikov conjectured that if $\gamma$ is smooth and $F_{u,v}$ is conjugate to a circle rotation for every pair $(u,v)$, then $\gamma$ is an ellipse. Our focused article proves this for $C^5$ ovals by an elementary computer-free argument that assumes only that $f_u$ and $f_{v_2(u)}$ commute for every $u$ ($F_{u,v_2(u)}^2 = \id$, where $v_2(u)$ is the direction of the chord joining the two points of $\gamma$ with supporting lines parallel to $u$).
 
-Here we extend that rigidity theory in four directions. First, less smoothness is needed (still without assuming positive curvature): commuting conjugate involutions force an ellipse already for ovals of class $C^3 \cap H^{7/2}$ ($H^s$: $s$ derivatives in the mean-square Sobolev sense), and the full Genin--Khesin--Tabachnikov hypothesis forces an ellipse a full derivative lower, at $C^2 \cap H^{5/2}$. Second, stability: a smooth oval with positive curvature whose conjugate involutions nearly commute is close to an ellipse, with explicit bounds; for $C^\infty$ ovals the exponent can be taken as near $1/4$ as wished ($1/2$ for the centrally symmetrized oval), and an explicit two-harmonic family shows that no larger exponent is possible. Third, rough ovals (without assuming smoothness or positive curvature): commuting conjugate involutions rule out corners ($C^0 \Rightarrow C^1$), centrally symmetric $C^0$ ovals with that property are ellipses, any $C^0$ oval with one atomless full-support measure preserved by all $f_u$ is an ellipse, and under either condition above (commuting conjugate involutions, or the full Genin--Khesin--Tabachnikov hypothesis), the points where $\gamma$ lacks the matching smoothness ($C^3 \cap H^{7/2}$ or $C^2 \cap H^{5/2}$, respectively) cannot form a non-empty nowhere-dense set. Fourth, in all dimensions $d \ge 3$, the same hypotheses on $2$-plane sections through a single interior point force an ellipsoid.
+Here we extend that rigidity theory in four directions. First, less smoothness is needed (still without assuming positive curvature): commuting conjugate involutions force an ellipse already for ovals of class $C^3 \cap H^{7/2}$ ($H^s$: $s$ derivatives in the mean-square Sobolev sense), and the full Genin--Khesin--Tabachnikov hypothesis forces an ellipse a full derivative lower, at $C^2 \cap H^{5/2}$. Second, stability: for a smooth oval with positive curvature whose conjugate involutions nearly commute, the distance to an ellipse is at most an explicit constant (depending on bounds on the oval) times a power of the failure to commute; for $C^\infty$ ovals the exponent of that power can be taken as near $1/4$ as wished ($1/2$ for the centrally symmetrized oval), and an explicit two-harmonic family shows that no larger exponent is possible. Third, rough ovals (without assuming smoothness or positive curvature): commuting conjugate involutions rule out corners ($C^0 \Rightarrow C^1$), centrally symmetric $C^0$ ovals with that property are ellipses, any $C^0$ oval with one atomless full-support measure (no point has mass, every arc has mass) preserved by all $f_u$ is an ellipse, and under either condition above (commuting conjugate involutions, or the full Genin--Khesin--Tabachnikov hypothesis), the points where $\gamma$ lacks the matching smoothness ($C^3 \cap H^{7/2}$ or $C^2 \cap H^{5/2}$, respectively) cannot form a non-empty nowhere-dense set (for example, finitely many points or a Cantor set). Fourth, in all dimensions $d \ge 3$, the same hypotheses on every $2$-plane section through one interior point force an ellipsoid.
+
+Our focused article proves $C^5$ order-$2$ rigidity, thereby settling the conjecture for $C^5$ ovals, and derives projective and Lorentz corollaries; this paper extends these results by self-contained proofs. These $C^5$ results are verified in Lean.\footnotemark[1]
 \end{abstract}
 
 \input{sec1_intro}
@@ -78,7 +83,11 @@ Here we extend that rigidity theory in four directions. First, less smoothness i
 
 This expanded preprint develops the analytic, quantitative, and global geometric theory surrounding the Genin--Khesin--Tabachnikov (2007) oval rigidity conjecture. Starting from the elementary $C^5$ proof of the focused article~\cite{GoelFocused}, we have pushed order-$2$ conjugate rigidity down to the Sobolev threshold $C^3 \cap H^{7/2}$ of our method (Theorem~\ref{thm:exp-q2}), lowered the full conjecture a full derivative further to $C^2 \cap H^{5/2}$ via order-$4$ chords and singularity propagation (Theorem~\ref{thm:exp-gkt}), closed the quantitative stability exponent gap asymptotically to the upper barrier $(\frac{1}{4}, \frac{1}{2})$ (Theorem~\ref{thm:exp-stab} and Proposition~\ref{prop:exp-extremal}), and established global $C^0$ regularity, symmetry, singularity-propagation, and higher-dimensional ellipsoid theorems (Theorems~\ref{thm:exp-c0c1}--\ref{thm:exp-sing} and Corollary~\ref{cor:exp-rd}).
 
-\emph{Regularity below $C^2 \cap H^{5/2}$.} Theorem~\ref{thm:exp-c0c1} rules out corners ($C^0 \Rightarrow C^1$) and Theorem~\ref{thm:exp-sing} shows that the set where an oval fails to be locally a $C^3 \cap H^{7/2}$ graph (under order-$2$ commutativity) or a $C^2 \cap H^{5/2}$ graph (under the full GKT hypothesis) cannot be non-empty and nowhere dense. Whether non-elliptic $C^1$ or $C^2$ ovals without central symmetry can satisfy $F_{u,v_2(u)}^2 = \id$ or the full GKT hypothesis remains unknown.
+\emph{Regularity below $C^2 \cap H^{5/2}$.} Theorem~\ref{thm:exp-c0c1} rules out corners ($C^0 \Rightarrow C^1$) and Theorem~\ref{thm:exp-sing} shows that the set where an oval fails to be locally a $C^3 \cap H^{7/2}$ graph (under order-$2$ commutativity) or a $C^2 \cap H^{5/2}$ graph (under the full GKT hypothesis) cannot be non-empty and nowhere dense. Settling the general non-symmetric case below these Sobolev thresholds appears to require a genuinely new global mechanism; we conjecture that smoothness is not needed at all:
+
+\begin{conjecture}[$C^0$ conjugate-involution oval rigidity]\label{conj:exp-c0}
+Let $\gamma \subset \R^2$ be a strictly convex closed plane curve, with no smoothness assumed. If the conjugate parallel-chord involutions $f_u$ and $f_{v_2(u)}$ commute (equivalently, $F_{u,v_2(u)}^2 = \id$) for every direction $u \in \RP^1$, then $\gamma$ is an ellipse.
+\end{conjecture}
 
 \emph{Intersecting-line and interior M\"obius conjugacy.} Tabachnikov~\cite[Conjecture~2]{Tabachnikov2022} and the CIRM problem collection~\cite[Tabachnikov, Problem~2, Question~2]{CIRM2022} ask whether an oval must be an ellipse when $F_{P,Q} = \sigma_P \circ \sigma_Q$ is $C^\infty$-conjugate to a M\"obius transformation for all pairs $(P,Q)$ of exterior points whose line meets $\gamma$ and all pairs of interior points. Since $F_{P,Q}$ then fixes $PQ \cap \gamma$, a genuinely hyperbolic counterpart to our elliptic conservation law seems to be needed.
 

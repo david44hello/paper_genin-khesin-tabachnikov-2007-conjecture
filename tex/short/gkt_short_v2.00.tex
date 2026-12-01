@@ -23,6 +23,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{conjecture}{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -33,14 +34,15 @@
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\dir}{\operatorname{dir}}
 
-\newcommand{\paperversion}{1.03}
-\newcommand{\paperdate}{November 30, 2026}
+\newcommand{\paperversion}{2.00}
+\newcommand{\paperdate}{December 1, 2026}
 \newcommand{\paperfirstdate}{November 30, 2026}
 
 \title{The Genin--Khesin--Tabachnikov (2007) conjecture is true}
 \author{Dave Goel}
 
-\gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://doi.org/10.5281/zenodo.24684156}\spacefactor=3000 }
+\gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://hexagonmath.org/2611.01480}\spacefactor=3000 }
+\gdef\fntwo{\raggedright Theorem~1.1, Corollary~1.2, and Corollary~1.3 are proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda 0.4.32: \url{https://github.com/david44hello/paper_genin-khesin-tabachnikov-2007-conjecture/tree/v2.00/lean}\spacefactor=3000 }
 
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.85}
@@ -50,16 +52,17 @@
 
 \begin{document}
 
-\maketitle\footnotetext[1]{\fnone}
-\vspace{-14pt}
+\maketitle\footnotetext[1]{\fnone}\footnotetext[2]{\fntwo}
+\vspace{-18pt}
 
 \begin{center}
 \footnotesize First version: \paperfirstdate. This version (\paperversion): \paperdate.
 \end{center}
 
 \begin{abstract}
-For a strictly convex closed curve $\gamma \subset \R^2$ (an oval) and a direction $u \in \RP^1$, let $f_u : \gamma \to \gamma$ swap the endpoints of each chord parallel to $u$. For any pair $(u,v)$, $F_{u,v} := f_u \circ f_v$ is an orientation-preserving circle homeomorphism. On an ellipse, every $F_{u,v}$ is smoothly (and hence topologically) conjugate to a circle rotation. In 2007, Genin, Khesin, and Tabachnikov conjectured the converse for smooth ovals: if every $F_{u,v}$ is conjugate to a rotation, then $\gamma$ is an ellipse. Earlier partial results required a single common conjugating coordinate for all pairs $(u,v)$, or a centrally symmetric oval, or the same property for a larger family of maps in which chords through a point outside $\gamma$ replace parallel chords, for every pair of outside points whose joining line misses $\gamma$; general smooth ovals stayed open, even real-analytic ones. For each $u$, two points of $\gamma$ have tangents parallel to $u$; let the \emph{conjugate direction} $v(u)$ be the direction of the chord joining them. Because $F_{u,v(u)}$ swaps those two points in a $2$-cycle, rotation conjugacy forces $F_{u,v(u)}^2 = \id$ ($f_u$ and $f_{v(u)}$ commute). We prove that every strictly convex oval with five continuous derivatives ($C^5$, with no a priori positive-curvature assumption) for which $f_u$ and $f_{v(u)}$ commute for all $u$ is an ellipse. This resolves the Genin--Khesin--Tabachnikov (2007) conjecture completely by a short, self-contained proof.\footnotemark[1]
+For a strictly convex closed curve $\gamma \subset \R^2$ (an oval) and a direction $u \in \RP^1$, let $f_u : \gamma \to \gamma$ swap the endpoints of each chord parallel to $u$. For any pair $(u,v)$, $F_{u,v} := f_u \circ f_v$ is an orientation-preserving circle homeomorphism. On an ellipse, every $F_{u,v}$ is smoothly (and hence topologically) conjugate to a circle rotation (a rotation after relabeling its points). In 2007, Genin, Khesin, and Tabachnikov conjectured the converse for smooth ovals: if every $F_{u,v}$ is conjugate to a rotation, then $\gamma$ is an ellipse. Earlier partial results required a single common conjugating coordinate for all pairs $(u,v)$, or a centrally symmetric oval, or rotation conjugacy for a larger family of maps in which chords through a point outside $\gamma$ replace parallel chords, for every pair of outside points whose joining line misses $\gamma$; the question stayed open for general smooth ovals, even real-analytic ones. For each $u$, two points of $\gamma$ have supporting lines parallel to $u$; let the \emph{conjugate direction} $v(u)$ be the direction of the chord joining them. Because $F_{u,v(u)}$ swaps those two points in a $2$-cycle, rotation conjugacy forces $F_{u,v(u)}^2 = \id$ ($f_u$ and $f_{v(u)}$ commute). We prove that a strictly convex oval with five continuous derivatives ($C^5$; positive curvature is not assumed) is an ellipse if $f_u$ and $f_{v(u)}$ commute for all $u$. This resolves the Genin--Khesin--Tabachnikov (2007) conjecture completely by a short, self-contained proof.\footnotemark[1] These results are verified in Lean.\footnotemark[2]
 \end{abstract}
+\vspace{-6pt}
 
 \section{Introduction}\label{sec:intro}
 
@@ -69,11 +72,12 @@ Take a smooth oval $\gamma$ in the plane and choose two directions $u$ and $v$. 
 
 This elementary circle map has appeared across several areas of mathematics. Fritz John~\cite{John1941} introduced it to analyze well-posedness of the Dirichlet problem for the two-dimensional hyperbolic wave equation $\phi_{xy} = 0$ on a convex domain. It arises for Sobolev's equation~\cite{Sobolev1954} for small oscillations of a fluid in a rapidly rotating tank. Arnold~\cite{Arnold1999} linked it to Hilbert's thirteenth problem on superpositions of functions, and in the theory of Lorentz surfaces~\cite{Weinstein1996} its rotation number (the average turn per step, as a fraction of a full circle) provides a continuous conformal invariant of a Lorentz disk. More recently, the same parallel-chord maps were studied as \emph{chess billiards}~\cite{HanusaMahankali2021,NogueiraTroubetzkoy2022}.
 
-In their study of geodesic flows on triaxial ellipsoids in Minkowski space, Genin, Khesin, and Tabachnikov~\cite[Section~7]{GKT2007} looked at the flat limit, where the ellipsoid becomes an ellipse in the Lorentz plane, and then at the billiard inside any oval $\gamma$ of that plane: restricted to lightlike lines, the billiard map is $F_{u,v}$ (with $u$ and $v$ the two null directions). When $\gamma$ is an ellipse, an affine transformation maps $\gamma$ to a circle, turning every $F_{u,v}$ into a rigid rotation through twice the angle between the transformed directions. Genin, Khesin, and Tabachnikov~\cite[Conjecture~7.1]{GKT2007} posed the converse as a rigidity conjecture, a Lorentzian counterpart to the classical Birkhoff--Poritsky conjecture for integrable Euclidean billiards~\cite{BialyMironov2022,KaloshinSorrentino2018}:
+In their study of geodesic flows on triaxial ellipsoids in Minkowski space, Genin, Khesin, and Tabachnikov~\cite[Section~7]{GKT2007} looked at the flat limit, where the ellipsoid becomes an ellipse in the Lorentz plane, and then at the billiard inside any oval $\gamma$ of that plane: restricted to lightlike lines, the billiard map is $F_{u,v}$ (with $u$ and $v$ the two null directions). On an ellipse, an affine map to a circle turns every $F_{u,v}$ into a rigid rotation. Genin, Khesin, and Tabachnikov~\cite[Conjecture~7.1]{GKT2007} posed the converse as a rigidity conjecture, a Lorentzian counterpart to the classical Birkhoff--Poritsky conjecture for integrable Euclidean billiards~\cite{BialyMironov2022,KaloshinSorrentino2018}:
+\vspace{-4pt}
 \begin{quote}\itshape
 \textup{\textbf{Conjecture (Genin--Khesin--Tabachnikov, 2007; ``GKT'' below).}} Let $\gamma \subset \R^2$ be a smooth strictly convex oval such that, for every pair of directions $(u,v)$, the circle map $F_{u,v} : \gamma \to \gamma$ is conjugate to a circle rotation. Then $\gamma$ is an ellipse.
 \end{quote}
-In words: only ellipses make every such two-step bounce a rotation in disguise (Figure~\ref{fig:before-after} summarizes what was known and what is proved here). Open since 2007, the problem was featured in the 2021 CIRM (Centre International de Rencontres Math\'ematiques, Marseille) open-problems collection on billiards and geometric optics~\cite[Tabachnikov, Problem~2, Question~1]{CIRM2022} and restated as Conjecture~1 by Tabachnikov~\cite{Tabachnikov2022}.
+In words, the conjecture says that only ellipses make every such two-step bounce a rotation in disguise (Figure~\ref{fig:before-after} summarizes what was known and what is proved here). Open since 2007, the problem was featured in the 2021 CIRM (Centre International de Rencontres Math\'ematiques, Marseille) open-problems collection on billiards and geometric optics~\cite[Tabachnikov, Problem~2, Question~1]{CIRM2022} and restated as Conjecture~1 by Tabachnikov~\cite{Tabachnikov2022}.
 
 Previous partial results all required substantially stronger hypotheses. Genin, Khesin, and Tabachnikov~\cite[Theorem~7.2]{GKT2007} proved that $\gamma$ is an ellipse if there exists a \emph{single common} conjugating coordinate $t$ turning every $F_{u,v}$ simultaneously into a translation $t \mapsto t + c(u,v)$. Tabachnikov~\cite[Theorem~3]{Tabachnikov2022} (expanding an argument in~\cite{GKT2007}) proved the conjecture under the extra assumption that $\gamma$ is \emph{centrally symmetric}, and also established a projective version~\cite[Theorem~2]{Tabachnikov2022}: for a point $P$ outside $\gamma$, let $\sigma_P$ swap the two points of $\gamma$ on each line through $P$; if $\sigma_P \circ \sigma_Q$ is conjugate to a rotation for \emph{all} outside points $P, Q$ whose line $PQ$ misses $\gamma$, then $\gamma$ is a conic (via a computer-assisted local polar-duality calculation). To our knowledge, general non-centrally-symmetric ovals remained completely open even in the real-analytic ($C^\omega$) class.
 
@@ -112,18 +116,18 @@ For (a), choose $T \in \mathrm{PGL}(3,\R)$ sending $\ell$ to the line at infinit
 \toprule
 \textbf{Best result before this paper} & \textbf{New result (this paper)} \\
 \midrule
-General ovals open even in the real-analytic ($C^\omega$) class; proved earlier only with a single common conjugating coordinate~\cite[Thm.~7.2]{GKT2007}, central symmetry~\cite{GKT2007,Tabachnikov2022}, or the projective hypothesis below. & \textbf{Theorem~\ref{thm:main} (Order-$2$ conjugate rigidity):} Every $C^5$ strictly convex oval (positive curvature not assumed) whose conjugate chord involutions commute ($F_{u,v(u)}^2 = \id$) is an ellipse. \\
+Not proved for general ovals, even real-analytic ones, from commuting conjugate pairs alone. Earlier proofs needed a single common conjugating coordinate~\cite[Thm.~7.2]{GKT2007}, central symmetry~\cite{GKT2007,Tabachnikov2022}, or the projective hypothesis below. & \textbf{Theorem~\ref{thm:main} (Order-$2$ conjugate rigidity):} Every $C^5$ strictly convex oval (positive curvature not assumed) whose conjugate chord involutions commute ($F_{u,v(u)}^2 = \id$) is an ellipse. \\
 \addlinespace
 General ovals open in every smoothness class since 2007~\cite[Conj.~7.1]{GKT2007} (proved earlier only with the extra assumptions above); listed in CIRM~\cite[Tabachnikov, Prob.~2, Q1]{CIRM2022} and~\cite[Conj.~1]{Tabachnikov2022}. & \textbf{Corollary~\ref{cor:gkt} (The 2007 conjecture):} Every $C^5$ (in particular, smooth) oval with every $F_{u,v}$ topologically or smoothly conjugate to a rotation is an ellipse. \\
 \addlinespace
-Projective case: Tabachnikov~\cite[Thm.~2]{Tabachnikov2022} needed rotation conjugacy for \emph{all} outside pairs $P,Q$ whose line misses $\gamma$ (computer-assisted). Lorentz billiards: general ovals open. & \textbf{Corollary~\ref{cor:proj-lorentz} (Projective \& billiard forms):} For $C^5$ ovals, it suffices that $\sigma_P$ and $\sigma_{Q(P)}$ commute for points $P$ on \emph{one} line $\ell$ outside $\gamma$ (conic, no computer); if every orbit with sides parallel to $u$ and $v(u)$ closes after four reflections, $\gamma$ is an ellipse. \\
+Projective case: Tabachnikov~\cite[Thm.~2]{Tabachnikov2022} needed rotation conjugacy for \emph{all} outside pairs $P,Q$ whose line misses $\gamma$ (computer-assisted). Lorentz billiards: general ovals open. & \textbf{Corollary~\ref{cor:proj-lorentz} (Projective \& billiard forms):} For $C^5$ ovals, it suffices that $\sigma_P$ and $\sigma_{Q(P)}$ commute for points $P$ on \emph{one} line $\ell$ outside $\gamma$ (conic, no computer); if, for every $u$, every orbit with sides parallel to $u$ and $v(u)$ closes after four reflections, $\gamma$ is an ellipse. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Table~\ref{tab:before-after} and Figure~\ref{fig:before-after} summarize the contrast with earlier work. Notice that the proof of Corollary~\ref{cor:gkt} uses the hypothesis only for the conjugate pairs $(u, v(u))$, requiring no other pairs.
 
-\emph{Overview of the proof.} The proof is elementary and self-contained. Compare the radii of curvature $R_+$ and $R_-$ at two opposite points of $\gamma$ (points with parallel tangents) and set $q := (R_- - R_+)/(R_- + R_+)$. If $q \equiv 0$ everywhere, then $\gamma$ is centrally symmetric, and a short last computation shows that it is an ellipse; our goal is therefore to prove $q \equiv 0$. Section~\ref{sec:setup} shows that commuting conjugate involutions automatically force strictly positive curvature $\kappa > 0$ everywhere, giving global coordinates by the outward normal angle $\theta$. Section~\ref{sec:local} expands commutativity near an affine diameter to obtain two Taylor identities, at third and fifth order. Section~\ref{sec:radon} shows that the central symmetrization $\tilde{\gamma}$ (the curve of half-differences of opposite points) is a \emph{Radon curve} (a centrally symmetric oval on which conjugacy of diameters works both ways)~\cite{Radon1916,Blaschke1956,MartiniSwanepoel2006}, and uses the third-order identity to express its Blaschke function $f = \tilde{R}\tilde{h}^3$ (mean radius of curvature times the cube of half the width) in terms of $q$ up to one constant factor (so $f$ is constant when $q \equiv 0$). Section~\ref{sec:conservation} applies a pointwise linear normalization to remove shear and converts the fifth-order identity into an exact differential conservation law for $q$ around the oval. Section~\ref{sec:contradiction} integrates that law once; comparing the resulting quantity across conjugate directions near a zero of $q$ yields two unequal slopes unless $q \equiv 0$ (Figure~\ref{fig:energy-gap}), forcing $\gamma$ to be an ellipse.
+\emph{Overview of the proof.} The proof is elementary and self-contained. Compare the radii of curvature $R_+$ and $R_-$ at two opposite points of $\gamma$ (points with parallel tangents) and set $q := (R_- - R_+)/(R_- + R_+)$. If $q \equiv 0$ everywhere, then $\gamma$ is centrally symmetric, and a short last computation shows that it is an ellipse; our goal is therefore to prove $q \equiv 0$. Section~\ref{sec:setup} shows that commuting conjugate involutions automatically force strictly positive curvature $\kappa > 0$ everywhere, giving global coordinates by the outward normal angle $\theta$. Section~\ref{sec:local} expands commutativity near an affine diameter (a chord joining two opposite points) to obtain two Taylor identities, at third and fifth order. Section~\ref{sec:radon} shows that the central symmetrization $\tilde{\gamma}$ (the curve of half-differences of opposite points) is a \emph{Radon curve} (a centrally symmetric oval on which conjugacy of diameters works both ways)~\cite{Radon1916,Blaschke1956,MartiniSwanepoel2006}, and uses the third-order identity to express its Blaschke function $f = \tilde{R}\tilde{h}^3$ (mean radius of curvature times the cube of half the width) in terms of $q$ up to one constant factor (so $f$ is constant when $q \equiv 0$). Section~\ref{sec:conservation} applies a pointwise linear normalization to remove shear and converts the fifth-order identity into an exact differential conservation law for $q$ around the oval. Section~\ref{sec:contradiction} integrates that law once; comparing the resulting quantity across conjugate directions near a zero of $q$ shows that if $q \not\equiv 0$, one and the same function would have two different slopes at $0$ (Figure~\ref{fig:energy-gap}). Hence $q \equiv 0$, and $\gamma$ is an ellipse.
 
 \input{fig2_setup}
 
@@ -202,7 +206,7 @@ Y_B(X) = \lambda_1 Y_T(X) + \lambda_2 Y_T(X)^2 + o(X^5).
 Equating coefficients of $X^2, X^3, X^4, X^5$ gives $b_2 = \lambda_1 a_2$, $b_3 = \lambda_1 a_3$ (hence $b_3/b_2 = a_3/a_2$), $b_4 = \lambda_1 a_4 + \lambda_2 a_2^2$ (so $\lambda_2 = \frac{b_2}{a_2^2}(\frac{b_4}{b_2} - \frac{a_4}{a_2})$), and $b_5 = \lambda_1 a_5 + 2\lambda_2 a_2 a_3$. Dividing the $X^5$ identity by $b_2 = \lambda_1 a_2$ and substituting $\lambda_2$ yields $\mathcal{I}_5(B) = \mathcal{I}_5(A)$.
 \end{proof}
 
-\begin{lemma}[Global $X^3$-ODE]\label{lem:x3}
+\begin{lemma}[Global third-order relation]\label{lem:x3}
 There exists a constant $C > 0$ such that $u_+(\theta) + u_-(\theta) = C w(\theta)^3$ for all $\theta \in S^1$.
 \end{lemma}
 
@@ -221,7 +225,7 @@ For any $C^5$ arc $x(r) = \int_0^r \rho(\alpha)\cos\alpha\,d\alpha$, $Y(r) = \in
 Under the scaling $(x,Y) \mapsto (\rho_0 x, \rho_0 Y)$, we have $a_k \mapsto \rho_0^{1-k} a_k$ and $\mathcal{I}_5 \mapsto \rho_0^{-3}\mathcal{I}_5$, so we may set $\rho_0 = 1$. Expanding $\rho(\alpha)\cos\alpha$ and integrating gives $x(r) = r + p_2 r^2 + p_3 r^3 + p_4 r^4 + o(r^4)$ with $p_2 = \frac{\rho_1}{2}$, $p_3 = \frac{\rho_2 - 1}{6}$, and $p_4 = \frac{\rho_3 - 3\rho_1}{24}$. Series reversion yields $r(x) = x + c_2 x^2 + c_3 x^3 + c_4 x^4 + o(x^4)$ with $c_2 = -p_2$, $c_3 = 2p_2^2 - p_3$, and $c_4 = -5p_2^3 + 5p_2 p_3 - p_4$. Integrating $\frac{dY}{dx} = \tan r(x) = x + c_2 x^2 + (c_3 + \frac{1}{3})x^3 + (c_4 + c_2)x^4 + o(x^4)$ gives $a_2 = \frac{1}{2}$, $a_3 = -\frac{\rho_1}{6}$, $a_4 = \frac{3\rho_1^2 - \rho_2 + 3}{24}$, and $a_5 = \frac{-15\rho_1^3 + 10\rho_1\rho_2 - 19\rho_1 - \rho_3}{120}$, whence $\mathcal{I}_5 = 2a_5 - 8a_3 a_4$ equals the right-hand side of~\eqref{eq:I5-formula}.
 \end{proof}
 
-\section{Radon symmetrization and curvature duality}\label{sec:radon}
+\section{Radon symmetrization and the Blaschke function}\label{sec:radon}
 
 Next we collect the global consequences: the symmetrized oval $\tilde{\gamma}$ is a Radon curve (each of two conjugate diameters is parallel to the tangents at the ends of the other; Figure~\ref{fig:radon}), and its Blaschke function $f = \tilde{R}\tilde{h}^3$ is determined by the asymmetry $q$ up to one constant factor.
 
@@ -311,7 +315,7 @@ Finally, since $w(0) = 2$ and $w'(0) = w''(0) = 0$, we have $w(0)^2 = 4$, $(w^2)
 Thus $\frac{d\mathcal{C}}{d\tau}(\theta_0) = 0$ for every $\theta_0 \in S^1$, and since $\mathcal{C} \in C^1(S^1)$, $\mathcal{C}$ is constant.
 \end{proof}
 
-\section{Global energy integral, contradiction, and ellipse closure}\label{sec:contradiction}
+\section{Global energy integral, contradiction, and the last step to an ellipse}\label{sec:contradiction}
 
 Finally, we integrate the conservation law once and compare the result across conjugate directions to show that only $q \equiv 0$ is possible, which proves that $\gamma$ is an ellipse. Applying a global homothety (scaling $f \mapsto f/f_{\min}$), normalize $f_{\min} = 1$, so $f = (1 - q^2)^{-1}$ and $3q\ddot{q} - \dot{q}^2 + \frac{288}{1 - q^2} \equiv K_0$. Assume for contradiction that $q \not\equiv 0$, and set $\sigma := \max_\tau q(\tau)^2 \in (0, 1)$. Define the real-analytic potential on $(-1, 1)$:
 \[
@@ -386,11 +390,15 @@ Every $2\pi$-periodic positive solution has the form $W(\theta) = \frac{E}{2} + 
 
 Before this paper, the Genin--Khesin--Tabachnikov (2007) conjecture was known only under extra hypotheses: a common conjugating coordinate~\cite{GKT2007}, central symmetry~\cite{GKT2007,Tabachnikov2022}, or rotation conjugacy for all pairs of outside points $P, Q$ whose line misses $\gamma$~\cite{Tabachnikov2022}; general smooth ovals remained open. Theorem~\ref{thm:main} settles the conjecture completely by showing that ellipses are already forced by commuting parallel-chord involutions along conjugate affine diameters alone, without assuming positive curvature or central symmetry, and Corollary~\ref{cor:proj-lorentz} sharpens the projective and Lorentzian billiard consequences to a single outside line and $4$-periodic conjugate orbits.
 
-The expanded companion paper~\cite{GoelExpanded} extends these methods in four directions. First, it lowers the required smoothness to fractional Sobolev thresholds ($C^3 \cap H^{7/2}$ for commuting conjugate involutions and $C^2 \cap H^{5/2}$ for the full conjecture; \cite[Theorems~1.1 and~1.2]{GoelExpanded}). Second, it proves stability: a smooth oval with positive curvature whose conjugate involutions nearly commute is close to an ellipse, with explicit bounds; for $C^\infty$ ovals the exponent can be taken as near $1/4$ as wished ($1/2$ for the symmetrized oval), and an explicit two-harmonic family shows that no larger exponent is possible (\cite[Theorem~1.4 and Proposition~1.5]{GoelExpanded}). Third, with no smoothness assumed, commuting conjugate involutions rule out corners, and a centrally symmetric oval with that property is an ellipse (by the argument of~\cite{GKT2007,Tabachnikov2022}, which needs no smoothness); one atomless full-support measure preserved by all $f_u$ also forces an ellipse; and if $\gamma$ satisfies the involution conditions of~\cite[Theorem~1.1 or~1.2]{GoelExpanded} without assuming that smoothness globally, the points where $\gamma$ lacks the matching smoothness cannot form a non-empty nowhere-dense set (\cite[Theorems~1.6--1.9]{GoelExpanded}). Fourth, it extends rigidity to ellipsoids in $\R^d$ for $d \ge 3$ (\cite[Corollary~1.10]{GoelExpanded}).
+The expanded companion paper~\cite{GoelExpanded} develops these methods further. It lowers the required smoothness to fractional Sobolev thresholds ($C^3 \cap H^{7/2}$ for commuting conjugate involutions and $C^2 \cap H^{5/2}$ for the full conjecture; \cite[Theorems~1.1 and~1.2]{GoelExpanded}). It also proves stability: for a smooth oval with positive curvature whose conjugate involutions nearly commute, the distance to an ellipse is at most an explicit constant (depending on bounds on the oval) times a power of the failure to commute; for $C^\infty$ ovals the exponent of that power can be taken as near $1/4$ as wished ($1/2$ for the symmetrized oval), and an explicit two-harmonic family shows that no larger exponent is possible (\cite[Theorem~1.4 and Proposition~1.5]{GoelExpanded}). With no smoothness assumed, commuting conjugate involutions rule out corners, and a centrally symmetric oval with that property is an ellipse (by the argument of~\cite{GKT2007,Tabachnikov2022}, which needs no smoothness); one atomless full-support measure preserved by all $f_u$ also forces an ellipse; and if $\gamma$ satisfies the involution conditions of~\cite[Theorem~1.1 or~1.2]{GoelExpanded} without assuming that smoothness globally, the points where $\gamma$ lacks the matching smoothness cannot form a non-empty nowhere-dense set (\cite[Theorems~1.6--1.9]{GoelExpanded}). Finally, it extends rigidity to ellipsoids in $\R^d$ for $d \ge 3$ (\cite[Corollary~1.10]{GoelExpanded}).
 
 \emph{Intersecting-line and interior M\"obius conjugacy.} Tabachnikov~\cite[Conjecture~2]{Tabachnikov2022} and the CIRM collection~\cite[Tabachnikov, Problem~2, Question~2]{CIRM2022} ask whether an oval $\gamma$ must be an ellipse when $F_{P,Q} = \sigma_P \circ \sigma_Q$ is $C^\infty$-conjugate to a M\"obius transformation for all pairs $(P,Q)$ of exterior points whose line meets $\gamma$ and all pairs of interior points. Because $F_{P,Q}$ then fixes $PQ \cap \gamma$, our order-$2$ conjugate-involution method does not apply directly, and the global rigidity question remains open.
 
-\emph{Subcritical regularity below $C^2 \cap H^{5/2}$.} While~\cite{GoelExpanded} proves that any $C^0$ oval with commuting conjugate involutions is automatically $C^1$ and settles rigidity down to $C^2 \cap H^{5/2}$ (and $C^3 \cap H^{7/2}$ under conjugate commutativity alone), it remains unknown whether non-elliptic $C^1$ or $C^2$ ovals can satisfy $F_{u,v(u)}^2 = \id$ or the full GKT hypothesis without central symmetry.
+\emph{Subcritical regularity below $C^2 \cap H^{5/2}$.} While~\cite{GoelExpanded} reaches $C^3 \cap H^{7/2}$ under conjugate commutativity alone (and $C^2 \cap H^{5/2}$ under the full GKT hypothesis), the general non-symmetric case below these classes remains open and appears to require a genuinely new global mechanism. We conjecture that smoothness is not needed at all:
+
+\begin{conjecture}[$C^0$ conjugate-involution oval rigidity]\label{conj:c0}
+Let $\gamma \subset \R^2$ be a strictly convex closed plane curve, with no smoothness assumed. For each direction $u \in \RP^1$, let $v(u) \in \RP^1$ be the direction of the chord joining the two points at which supporting lines of direction $u$ meet $\gamma$. If the parallel-chord involutions $f_u$ and $f_{v(u)}$ commute for every $u \in \RP^1$, then $\gamma$ is an ellipse.
+\end{conjecture}
 
 \emph{Higher-dimensional Lorentzian and projective analogues.} The expanded companion~\cite{GoelExpanded} characterizes ellipsoids in $\R^d$ ($d \ge 3$) via $2$-plane sections through a single interior point. Characterizing ellipsoids directly from intrinsic higher-dimensional lightlike billiard reflections or hyperbolic Dirichlet boundary maps without assuming planar-section hypotheses remains an intriguing geometric problem.
 

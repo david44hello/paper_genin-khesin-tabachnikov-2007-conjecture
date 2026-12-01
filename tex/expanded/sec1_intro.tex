@@ -8,9 +8,9 @@ This circle map arises in several settings: Fritz John's~\cite{John1941} analysi
 \begin{quote}\itshape
 \textup{\textbf{Conjecture (Genin--Khesin--Tabachnikov, 2007; ``GKT'' below).}} Let $\gamma \subset \R^2$ be a smooth strictly convex oval such that, for every pair of directions $(u,v)$, the circle map $F_{u,v} : \gamma \to \gamma$ is conjugate to a circle rotation. Then $\gamma$ is an ellipse.
 \end{quote}
-Prior work proved this only under a single common conjugating coordinate~\cite[Theorem~7.2]{GKT2007}, central symmetry~\cite[Theorem~3]{Tabachnikov2022} (expanding~\cite{GKT2007}), or a projective version~\cite[Theorem~2]{Tabachnikov2022} assuming rotation conjugacy for chord involutions through \emph{all} pairs of outside points $P, Q$ whose line misses $\gamma$. The proofs of~\cite[Theorem~7.2]{GKT2007} and~\cite[Theorem~3]{Tabachnikov2022} already show that the hypothesis of the conjecture makes conjugate chord involutions commute, and that conjugacy of directions is then mutual: $v_2(v_2(u)) = u$ (which, as noted in~\cite{GKT2007}, makes $\gamma$ a Blaschke $P$-curve~\cite{Blaschke1956}).
+Prior work proved this only under a single common conjugating coordinate~\cite[Theorem~7.2]{GKT2007} or central symmetry~\cite[Theorem~3]{Tabachnikov2022} (expanding~\cite{GKT2007}), and proved a projective version~\cite[Theorem~2]{Tabachnikov2022} that assumes rotation conjugacy of $\sigma_P \circ \sigma_Q$ ($\sigma_P$: the chord involution through an outside point $P$) for \emph{all} outside points $P, Q$ whose line misses $\gamma$. The proofs of~\cite[Theorem~7.2]{GKT2007} and~\cite[Theorem~3]{Tabachnikov2022} already show that the hypothesis of the conjecture makes conjugate chord involutions commute, and that conjugacy of directions is then mutual: $v_2(v_2(u)) = u$ (which, as noted in~\cite{GKT2007}, makes $\gamma$ a Blaschke $P$-curve~\cite{Blaschke1956}).
 
-In our focused article~\cite{GoelFocused}, we gave a short, self-contained, computer-free proof settling the conjecture for all $C^5$ ovals from commuting conjugate involutions $F_{u,v_2(u)}^2 = \id$ alone. The present expanded preprint develops the regularity, quantitative stability, $C^0$, and higher-dimensional theory by self-contained, computer-free proofs. In plain words: (1)~the same conclusion holds for much rougher ovals (down to $C^3 \cap H^{7/2}$ and $C^2 \cap H^{5/2}$); (2)~if a smooth oval with positive curvature satisfies the commuting property only up to a small error, it is close to an ellipse, with explicit bounds whose exponents approach the unimprovable limits $1/4$ and $1/2$; (3)~merely continuous ovals with commuting conjugate involutions have no corners, centrally symmetric ones are ellipses, and so is any oval whose chord involutions all preserve one atomless full-support measure; and (4)~the result carries over to ellipsoids in three and more dimensions.
+In our focused article~\cite{GoelFocused}, we gave a short, self-contained, computer-free proof settling the conjecture for all $C^5$ ovals from commuting conjugate involutions $F_{u,v_2(u)}^2 = \id$ alone. The present expanded preprint develops the regularity, quantitative stability, $C^0$, and higher-dimensional theory by self-contained, computer-free proofs. In plain words: (1)~the same conclusion holds for much rougher ovals (down to $C^3 \cap H^{7/2}$ and $C^2 \cap H^{5/2}$); (2)~if a smooth oval with positive curvature satisfies the commuting property only up to a small error, it is close to an ellipse, with explicit bounds whose exponents approach, as the smoothness grows, the unimprovable limits $1/4$ (the oval) and $1/2$ (the centrally symmetrized oval); (3)~merely continuous ovals with commuting conjugate involutions have no corners, centrally symmetric ones are ellipses, and so is any oval whose chord involutions all preserve one atomless full-support measure; and (4)~the result carries over to ellipsoids in three and more dimensions.
 
 \subsection{Sobolev regularity rigidity}
 
@@ -77,7 +77,7 @@ In Section~\ref{sec:exp-c0}, we establish five further self-contained global res
 Every $C^0$ strictly convex planar oval $\gamma \subset \R^2$ satisfying $F_{u,v_2(u)}^2 = \id$ for all $u \in \RP^1$ is $C^1$ (it has no corners).
 \end{theorem}
 
-\begin{theorem}[$C^0$ centrally symmetric rigidity]\label{thm:exp-c0sym}
+\begin{theorem}[$C^0$ centrally symmetric rigidity; after~\cite{GKT2007,Tabachnikov2022}]\label{thm:exp-c0sym}
 Every $C^0$ centrally symmetric strictly convex oval $\gamma \subset \R^2$ with $F_{u,v_2(u)}^2 = \id$ for all $u \in \RP^1$ is an ellipse.
 \end{theorem}
 
@@ -99,12 +99,13 @@ That a convex body whose $2$-plane sections through one interior point are ellip
 \centering
 \caption{Best earlier results versus all main results in this expanded preprint.}
 \label{tab:exp-before-after}
-\small
+\footnotesize
+\renewcommand{\arraystretch}{1.02}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.46\textwidth} >{\raggedright\arraybackslash}p{0.48\textwidth} @{}}
 \toprule
 \textbf{Best result before this work} & \textbf{New result (this expanded preprint)} \\
 \midrule
-General ovals open even for real-analytic ($C^\omega$) ovals without central symmetry~\cite{GKT2007,Tabachnikov2022} or a common conjugating coordinate~\cite[Thm.~7.2]{GKT2007}. & \textbf{Theorem~\ref{thm:exp-q2} (Order-$2$ conjugate rigidity at $C^3\cap H^{7/2}$):} Commuting conjugate involutions alone force an ellipse at $C^3\cap H^{7/2}$ (positive curvature not assumed). \\
+Not proved for general ovals, even real-analytic ones, from commuting conjugate pairs alone. Earlier proofs needed a single common conjugating coordinate~\cite[Thm.~7.2]{GKT2007}, central symmetry~\cite{GKT2007,Tabachnikov2022}, or the projective hypothesis below. & \textbf{Theorem~\ref{thm:exp-q2} (Order-$2$ conjugate rigidity at $C^3\cap H^{7/2}$):} Commuting conjugate involutions alone force an ellipse at $C^3\cap H^{7/2}$ (positive curvature not assumed). \\
 \addlinespace
 General ovals open in every smoothness class since 2007~\cite{CIRM2022,GKT2007,Tabachnikov2022} (proved earlier only with the extra assumptions above). & \textbf{Theorem~\ref{thm:exp-gkt} (The 2007 conjecture at $C^2\cap H^{5/2}$):} Full Genin--Khesin--Tabachnikov conjecture (and order-$2$ rigidity with the order-$4$ directions) proved at $C^2\cap H^{5/2}$ (positive curvature not assumed). \\
 \addlinespace
