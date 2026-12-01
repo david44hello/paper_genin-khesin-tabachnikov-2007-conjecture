@@ -1,0 +1,158 @@
+version: v0.4
+project:
+  name: The Genin–Khesin–Tabachnikov (2007) conjecture is true
+  description: >-
+    For a strictly convex closed planar curve (oval) Gamma in R^2 and a direction u in RP^1, let
+    f_u : Gamma -> Gamma be the parallel-chord involution swapping the endpoints of every chord
+    parallel to u (fixing the two u-tangency points), let F_{u,v} := f_u o f_v, and let v(u) be
+    the conjugate direction joining the two u-tangency points. This formalization proves
+    unconditionally in Lean 4 from Lean's three standard axioms alone (propext, Classical.choice,
+    Quot.sound) with zero custom axioms and zero sorry that every C^5 strictly convex oval (with
+    no a priori assumption of positive curvature or central symmetry) whose conjugate
+    parallel-chord involutions commute (F_{u,v(u)}^2 = id for all u in RP^1) is an ellipse
+    (Theorem 1.1). It deduces the Genin-Khesin-Tabachnikov (2007) conjecture for both C^5 ovals
+    with topological conjugacy to a rotation and C^infty ovals with smooth conjugacy (Corollary
+    1.2), single-line projective pencil involution rigidity forcing a projective conic (Corollary
+    1.3(a)), and 4-periodic Lorentz null-billiard rigidity forcing an ellipse (Corollary 1.3(b)),
+    together with three non-vacuity witnesses (the unit circle satisfying all hypotheses and the
+    C^5 superellipse x^6 + y^6 = 1 with vanishing curvature at (1, 0), failing commutativity and
+    not an ellipse).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.DG
+  - math.DS
+  - math.MG
+  msc2020:
+  - 53A04
+  - 52A10
+  - 37C83
+  - 37E10
+sources:
+- title: The Genin–Khesin–Tabachnikov (2007) conjecture is true
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24728993
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24728993
+  relationship: formalizes
+- title: 'Expanded Version of "The Genin–Khesin–Tabachnikov (2007) conjecture is true"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24728982
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24728982
+  relationship: background
+status:
+  scope: >-
+    Formalizes the Focused v2.00 paper (10.5281/zenodo.24728993, 13 pp.) in full in Lean 4.35.0:
+    all 34 declarations in GKT.Paper.Statements are proved unconditionally from Lean's three
+    standard axioms alone (propext, Classical.choice, Quot.sound) with zero sorry anywhere in the
+    proof library, zero custom axioms, and zero external mathematical hypotheses. The
+    self-contained Mathlib-only Palomar challenge (RegistryChallenge.lean) compares 7 headline
+    declarations: the five main results (Theorem 1.1, Corollary 1.2 topological and smooth
+    specializations, Corollaries 1.3(a)-(b)) and the two unit-circle non-vacuity witnesses
+    (witness_unit_circle, witness_unit_circle_hypotheses). All 27 remaining declarations,
+    including the zero-curvature superellipse witness (witness_superellipse_zero_curvature),
+    intermediate lemmas/propositions (Lemma 2.1, Lemmas 3.1-3.3, Proposition 4.1(a)-(c),
+    Lemma 5.1, Proposition 5.2, Propositions 6.1-6.2), and running-text coverage claims
+    (C01-C14), are also proved unconditionally in GKT.Paper.Statements and checked by the
+    34-target comparator. Explicitly NOT formalized in Lean: the further extensions presented in
+    the background Expanded companion (10.5281/zenodo.24728982, 25 pp.) — Sobolev regularity
+    thresholds (C^3 cap H^(7/2) and C^2 cap H^(5/2)), quantitative stability estimates, C^0
+    rough-oval / singularity-propagation results, and higher-dimensional R^d (d >= 3) extensions.
+    Posted v2.00 editions: Focused 13-page PDF (10.5281/zenodo.24728993, concept
+    10.5281/zenodo.24684158, Hexagon 2611.01481, PDF MD5 aafd20ac2b7f9afbbca9c4004dd8fbae) and
+    Expanded 25-page PDF (10.5281/zenodo.24728982, concept 10.5281/zenodo.24684156, Hexagon
+    2611.01480, PDF MD5 94caaf08f1d842687ac7ef37375b87c0).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    None on any theorem statement of the formalized Focused paper (10.5281/zenodo.24728993). As
+    documented in lean/WHAT_TO_READ.md, three internal proof routes differ algebraically from the
+    printed proof while proving identical formal statements: Lemma 3.1 expands the local partner
+    involution directly (and the printed polynomial relation is additionally proved as
+    claim_lem_3_1_polynomial_relation); Lemma 3.3 differentiates Y'(x(r)) = tan r via Faa di
+    Bruno's formula; Section 6 uses 1D time rescaling s = sqrt(f_min) tau (and the explicit global
+    homothety bridge is additionally proved as claim_sec6_homothety_bridge). Further extensions
+    appearing only in the background Expanded companion (10.5281/zenodo.24728982: Sobolev
+    endpoints, quantitative stability, C^0 rough ovals, and R^d for d >= 3) are not formalized.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    The independent reviewer matched all 7 compared declarations against the posted v2.00 Focused
+    Zenodo PDF (10.5281/zenodo.24728993, MD5 aafd20ac2b7f9afbbca9c4004dd8fbae) and verified scope
+    alignment against the background Expanded companion PDF (10.5281/zenodo.24728982, MD5
+    94caaf08f1d842687ac7ef37375b87c0), cold-built the Lean 4.35.0 module-mode library (34/34
+    declarations), ran the axiom and sorry audit, and ran the 7-target Palomar registry
+    comparator (standard, nanoda 0.4.32, 6-kernel paranoid, and negative changed-definition
+    control). The 34-target paper comparator (6-kernel paranoid) and whole-library kernel replay
+    (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) ran during
+    packaging on the byte-identical Lean tree; the reviewer checked their input hashes and log
+    records.
+alignment:
+  namespace: GKT.Paper
+  statements:
+  - source: Non-vacuity witness 1 (unit circle is C^infty, C^5 oval and ellipse; accompanies Focused p. 3)
+    lean: GKT.Paper.witness_unit_circle
+    module: RegistryChallenge
+    status: proved
+    note: Proves IsCkOval infinity, IsCkOval 5, and IsEllipse for the Euclidean unit circle.
+  - source: Non-vacuity witness 1b (unit circle satisfies Theorem 1.1 and Corollaries 1.2, 1.3(a)-(b); accompanies Focused p. 3)
+    lean: GKT.Paper.witness_unit_circle_hypotheses
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Proves the unit circle satisfies HasConjugateCommutativity, smooth and topological rotation
+      conjugacy, projective pencil involution hypotheses (with conjugate point existence on the
+      outside line), and 4-periodic Lorentz billiard hypotheses.
+  - source: Theorem 1.1 (Order-2 conjugate rigidity; Focused p. 3)
+    lean: GKT.Paper.thm_1_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Every C^5 strictly convex oval (no a priori assumption of positive curvature) with commuting
+      conjugate parallel-chord involutions F_{u,v(u)}^2 = id for all u in RP^1 is an ellipse.
+  - source: Corollary 1.2 (Genin-Khesin-Tabachnikov conjecture, C^5 topological conjugacy; Focused p. 3)
+    lean: GKT.Paper.cor_1_2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Every C^5 strictly convex oval where every F_{u,v} is topologically conjugate to a circle
+      rotation is an ellipse.
+  - source: Corollary 1.2 (smooth specialization, C^infty smooth conjugacy; Focused p. 3)
+    lean: GKT.Paper.cor_1_2_smooth
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Every C^infty strictly convex oval where every F_{u,v} is smoothly conjugate to a circle
+      rotation is an ellipse.
+  - source: Corollary 1.3(a) (Projective pencil involutions; Focused p. 3)
+    lean: GKT.Paper.cor_1_3_a
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Single-line projective pencil involution commutativity along an outside line forces a
+      non-degenerate projective conic.
+  - source: Corollary 1.3(b) (Lorentz null billiards; Focused p. 3)
+    lean: GKT.Paper.cor_1_3_b
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      4-periodicity of all tangency-avoiding lightlike (u, v(u))-billiard orbits for all u forces
+      an ellipse.

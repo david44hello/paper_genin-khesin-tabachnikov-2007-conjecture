@@ -1,9 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import GKT.Proofs.RadonAndX3
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import GKT.Proofs.RadonAndX3
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+@[expose] public section
 
 /-!
 # Affine Covariance (Lemma 5.1) and Global Conservation Law (Proposition 5.2)

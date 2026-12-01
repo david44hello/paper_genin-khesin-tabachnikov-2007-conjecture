@@ -1,13 +1,17 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import GKT.Proofs.OvalGeometry
-import GKT.Proofs.LocalInvariants
-import GKT.Proofs.RadonAndX3
-import GKT.Proofs.ProjectiveLorentz
-import GKT.Proofs.EllipseClosure
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Calculus.Taylor
+module
+
+public import GKT.Proofs.OvalGeometry
+public import GKT.Proofs.LocalInvariants
+public import GKT.Proofs.RadonAndX3
+public import GKT.Proofs.ProjectiveLorentz
+public import GKT.Proofs.EllipseClosure
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Calculus.Taylor
+
+@[expose] public section
 
 /-!
 # Coverage and Non-Vacuity Completions

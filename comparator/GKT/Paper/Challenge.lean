@@ -1,13 +1,17 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import GKT.Defs.Basic
-import GKT.Defs.Support
-import GKT.Defs.Projective
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Analysis.Asymptotics.Defs
+module
+
+public import GKT.Defs.Basic
+public import GKT.Defs.Support
+public import GKT.Defs.Projective
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Asymptotics.Defs
+
+@[expose] public section
 
 /-!
 # Paper Statements for the Genin–Khesin–Tabachnikov (2007) Conjecture

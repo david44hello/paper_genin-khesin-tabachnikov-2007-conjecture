@@ -1,8 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import GKT.Proofs.Lemma21
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+module
+
+public import GKT.Proofs.Lemma21
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+
+@[expose] public section
 
 /-!
 # Section 3 Sheared Graphs, Global `X³`-ODE (Lemma 3.2), and Radon Symmetrization (Proposition 4.1)

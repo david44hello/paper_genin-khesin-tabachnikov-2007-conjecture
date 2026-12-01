@@ -1,10 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import GKT.Proofs.MainAssembly
-import GKT.Proofs.EllipseClosure
-import Mathlib.Analysis.Analytic.OfScalars
-import Mathlib.Analysis.Analytic.ChangeOrigin
+module
+
+public import GKT.Proofs.MainAssembly
+public import GKT.Proofs.EllipseClosure
+public import Mathlib.Analysis.Analytic.OfScalars
+public import Mathlib.Analysis.Analytic.ChangeOrigin
+
+@[expose] public section
 
 /-!
 # Additional Coverage and Non-Vacuity Proofs

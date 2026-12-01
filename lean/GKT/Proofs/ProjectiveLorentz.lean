@@ -1,8 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import GKT.Defs.Projective
-import GKT.Proofs.Lemma21
+module
+
+public import GKT.Defs.Projective
+public import GKT.Proofs.Lemma21
+
+@[expose] public section
 
 /-!
 # Projective Pencil Involutions (Corollary 1.3(a)) and Lorentz Null Billiards (Corollary 1.3(b))

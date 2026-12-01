@@ -1,25 +1,29 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import GKT.Defs.Basic
-import GKT.Defs.Support
-import GKT.Defs.Projective
-import GKT.Proofs.OvalGeometry
-import GKT.Proofs.AutoPositiveCurvature
-import GKT.Proofs.Lemma21
-import GKT.Proofs.LocalInvariants
-import GKT.Proofs.RadonAndX3
-import GKT.Proofs.ConservationLaw
-import GKT.Proofs.EnergyContradiction
-import GKT.Proofs.EllipseClosure
-import GKT.Proofs.ProjectiveLorentz
-import GKT.Proofs.MainAssembly
-import GKT.Proofs.GeometricCoverage
-import GKT.Proofs.HomothetyAndAnalyticity
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Analysis.Asymptotics.Defs
+module
+
+public import GKT.Defs.Basic
+public import GKT.Defs.Support
+public import GKT.Defs.Projective
+public import GKT.Proofs.OvalGeometry
+public import GKT.Proofs.AutoPositiveCurvature
+public import GKT.Proofs.Lemma21
+public import GKT.Proofs.LocalInvariants
+public import GKT.Proofs.RadonAndX3
+public import GKT.Proofs.ConservationLaw
+public import GKT.Proofs.EnergyContradiction
+public import GKT.Proofs.EllipseClosure
+public import GKT.Proofs.ProjectiveLorentz
+public import GKT.Proofs.MainAssembly
+public import GKT.Proofs.GeometricCoverage
+public import GKT.Proofs.HomothetyAndAnalyticity
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Asymptotics.Defs
+
+@[expose] public section
 
 /-!
 # Paper Statements for the Genin–Khesin–Tabachnikov (2007) Conjecture

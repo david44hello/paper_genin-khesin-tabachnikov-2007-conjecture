@@ -1,11 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import GKT.Proofs.Lemma21
-import GKT.Proofs.LocalInvariants
-import GKT.Proofs.RadonAndX3
-import GKT.Proofs.ConservationLaw
-import GKT.Proofs.EnergyContradiction
+module
+
+public import GKT.Proofs.Lemma21
+public import GKT.Proofs.LocalInvariants
+public import GKT.Proofs.RadonAndX3
+public import GKT.Proofs.ConservationLaw
+public import GKT.Proofs.EnergyContradiction
+
+@[expose] public section
 
 /-!
 # Main-Chain Assembly Helpers

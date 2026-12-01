@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "GKT.Paper.witness_unit_circle",
+    "GKT.Paper.witness_unit_circle_hypotheses",
+    "GKT.Paper.thm_1_1",
+    "GKT.Paper.cor_1_2",
+    "GKT.Paper.cor_1_2_smooth",
+    "GKT.Paper.cor_1_3_a",
+    "GKT.Paper.cor_1_3_b"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
