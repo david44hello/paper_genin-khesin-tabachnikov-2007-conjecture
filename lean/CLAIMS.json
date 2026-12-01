@@ -1,0 +1,521 @@
+{
+  "library": "GKT",
+  "namespace": "GKT.Paper",
+  "counts": {
+    "PROVED": 34
+  },
+  "claims": [
+    {
+      "name": "witness_unit_circle",
+      "doc": "Non-vacuity witness 1: the Euclidean unit circle is a `C^∞` (hence `C^5`) strictly convex oval and an ellipse.",
+      "line": 40,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.witness_unit_circle",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "witness_unit_circle_hypotheses",
+      "doc": "Non-vacuity witness 1b: the Euclidean unit circle satisfies the commutativity, rotation conjugacy (both smooth and topological), projective pencil involution (including existence of a projective conjugate point for every point on the outside line), and 4-periodic Lorentz billiard hypotheses of Theorem 1.1 and Corollaries 1.2, 1.3(a), and 1.3(b).",
+      "line": 50,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.witness_unit_circle_hypotheses",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "witness_superellipse_zero_curvature",
+      "doc": "Non-vacuity witness 2: the superellipse `{ (x, y) : x^6 + y^6 = 1 }` is a `C^5` strictly convex oval whose curvature vanishes at `(1, 0)` (proving that `IsCkOval 5` does not smuggle in a positive-curvature hypothesis), which fails conjugate commutativity and is not an ellipse.",
+      "line": 84,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.witness_superellipse_zero_curvature",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1",
+      "doc": "**Theorem 1.1 (Order-2 conjugate rigidity).** Every `C^5` strictly convex closed curve (with no a priori assumption of positive curvature) whose conjugate parallel-chord involutions commute (`F_{u, v(u)}² = id` for all `u ∈ ℝℙ¹`) is an ellipse.",
+      "line": 101,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.thm_1_1",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "cor_1_2",
+      "doc": "**Corollary 1.2 (The Genin–Khesin–Tabachnikov conjecture).** Every `C^5` (in particular, smooth) strictly convex closed curve such that `F_{u,v}` is topologically (in particular, smoothly) conjugate to a circle rotation for every pair of directions `(u, v)` is an ellipse.",
+      "line": 126,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.cor_1_2",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "cor_1_2_smooth",
+      "doc": "Smooth specialization of Corollary 1.2 (`C^∞` oval, smooth conjugacy to a rotation).",
+      "line": 133,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.cor_1_2_smooth",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "cor_1_3_a",
+      "doc": "**Corollary 1.3(a) (Projective pencil involutions).** Let `ℓ ⊂ ℝℙ²` be a projective line and `γ ⊂ ℝℙ² \\ ℓ` a `C^5` strictly convex oval in the affine plane `ℝℙ² \\ ℓ`. If `σ_P ∘ σ_{Q(P)} = σ_{Q(P)} ∘ σ_P` for all `P ∈ ℓ`, then `γ` is a projective conic.",
+      "line": 143,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.cor_1_3_a",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "cor_1_3_b",
+      "doc": "**Corollary 1.3(b) (Lorentz null billiards).** Let `Γ ⊂ ℝ²` be a `C^5` strictly convex closed curve. If for every direction `u`, every lightlike `(u, v(u))`-billiard orbit that never meets a `u`- or `v(u)`-tangency point is 4-periodic, then `Γ` is an ellipse.",
+      "line": 156,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.cor_1_3_b",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_2_1_kappa_pos",
+      "doc": "**Lemma 2.1 (Automatic `κ > 0`, part 1).** For any `C²` strictly convex closed curve with `F_{u, v(u)}² = id` for all `u`, the curvature `κ` is strictly positive everywhere.",
+      "line": 169,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.lem_2_1_kappa_pos",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_2_1_regularity",
+      "doc": "**Lemma 2.1 (Automatic `κ > 0`, part 2 — regularity of support function and curvature).** If `Γ` is a `C^5` strictly convex oval whose conjugate parallel-chord involutions commute (`F_{u, v(u)}² = id` for all `u`), then the inverse Gauss map `θ ↦ γ(θ)` is `C⁴`, the support function `h(θ) = ⟨γ(θ), e(θ)⟩` is `C⁵`, and the radius of curvature `R(θ) = h(θ) + h''(θ) = 1 / κ(γ(θ))` is `C³` with `R(θ) > 0` everywhere.",
+      "line": 181,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.lem_2_1_regularity",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_1",
+      "doc": "**Lemma 3.1 (Order-`X³` and order-`X⁵` compatibility).** For `C^5` functions `Y_T, Y_B` vanishing to second order at `0` with `a₂, b₂ > 0`, local commutativity (`Y_T(X₁) = Y_T(X₂) → Y_B(X₁) = Y_B(X₂)` near `0`) forces `b₃ / b₂ = a₃ / a₂` and `I₅(A) = I₅(B)`.",
+      "line": 202,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.lem_3_1",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_2",
+      "doc": "**Lemma 3.2 (Global `X³`-ODE).** There exists a constant `C > 0` such that `u_+(θ) + u_-(θ) = C w(θ)³` for all `θ ∈ ℝ`.",
+      "line": 223,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.lem_3_2",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_3",
+      "doc": "**Lemma 3.3 (Unsheared curvature formula for `I₅`).** For an arc `x(r) = ∫_0^r ρ(α) cos α dα`, `Y(r) = ∫_0^r ρ(α) sin α dα` with `ρ ∈ C³` near `0`, `ρ(0) > 0`, and a `C^5` graph `Y_of_x` near `0` satisfying `Y_of_x (x r) = Y r` near `0`, `Y_of_x` satisfies the explicit formula for `I₅` in terms of `ρ(0), ρ'(0), ρ''(0), ρ'''(0)`.",
+      "line": 233,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.lem_3_3",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_4_1_a",
+      "doc": "**Proposition 4.1(a) (Radon symmetrization).** The central symmetrization `γ̃` is a Radon curve: `θ₂ ∈ C⁴`, `θ₂(θ₁ + 2π) = θ₂(θ₁) + 2π`, `θ₂(θ₁) ∈ (θ₁, θ₁ + π)`, `⟨γ̃(θ₁), e(θ₂)⟩ = 0` and `⟨γ̃(θ₂), e(θ₁)⟩ = 0`, and the parallelogram area `K = det [γ̃(θ₁), γ̃(θ₂)] = h̃(θ₁) h̃(θ₂) / sin(θ₂ - θ₁) > 0` is constant.",
+      "line": 262,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.prop_4_1_a",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_4_1_b",
+      "doc": "**Proposition 4.1(b) (Conjugate Jacobian and Blaschke duality).** In the intrinsic coordinate `dτ = dθ / w(θ)²`, `dτ₂/dτ₁ = f(θ₁) / K²` and `f(θ₁) f(θ₂) = K⁴`.",
+      "line": 279,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.prop_4_1_b",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_4_1_c",
+      "doc": "**Proposition 4.1(c) (Blaschke function in terms of `q`).** `f_min > 0`, `1 / (4 C) = f_min`, and `f(θ) = f_min / (1 - q(θ)²)` for all `θ`.",
+      "line": 291,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.prop_4_1_c",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_5_1",
+      "doc": "**Lemma 5.1 (`GL_+(2, ℝ)`-covariance of `dτ`, `q`, and `f`).** Under any orientation-preserving linear automorphism `M` of `ℝ²` (`det M > 0`), the induced outward normal angle `θ̂` satisfies `dτ̂ = (det M)⁻¹ dτ`, `q̂(θ̂) = q(θ)`, and `f̂(θ̂) = (det M)² f(θ)`.",
+      "line": 306,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.lem_5_1",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_5_2",
+      "doc": "**Proposition 5.2 (Global conservation law).** `C(θ) := 3 q q̈ - q̇² + 288 f_min / (1 - q²)` is constant on `S¹`.",
+      "line": 324,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.prop_5_2",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_6_1",
+      "doc": "**Proposition 6.1 (Global energy integral).** For any `C³` antiperiodic function `q : ℝ → ℝ` (`q(τ + T) = -q(τ)`, `T > 0`) with `|q(τ)| < 1`, not identically zero, satisfying the normalized conservation law `3 q q'' - (q')² + 288 / (1 - q²) = K₀`, letting `σ := sSup (Set.range (fun τ => q τ ^ 2))` and `f(τ) := (1 - q(τ)²)⁻¹`, we have `0 < σ < 1` and globally on `ℝ`: `(q')² = Ṽ(σ) - Ṽ(q²)` and `(f')² / f³ = H(σ, f) = 4 (q² / (1 - q²)) (Ṽ(σ) - Ṽ(q²))`.",
+      "line": 339,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.prop_6_1",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "prop_6_2",
+      "doc": "**Proposition 6.2 (Radon invariance of `H(f)`).** If `f, τ₂ : ℝ → ℝ` are `C¹` with `f > 0`, `K > 0`, `f(τ₂(τ₁)) = K⁴ / f(τ₁)`, `τ₂'(τ₁) = f(τ₁) / K²`, and `(f')² / f³ = H(f)`, then `H(f(τ₂(τ₁))) = H(f(τ₁))`.",
+      "line": 358,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.prop_6_2",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_fu_involution_and_Fuv_homeo",
+      "doc": "Coverage C01 (Abstract & Section 1): for any strictly convex oval `Γ` (no smoothness assumed), `f_u` is an involution fixing exactly the two `u`-tangency points, and `F_{u,v}` is an orientation-preserving circle homeomorphism.",
+      "line": 374,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_fu_involution_and_Fuv_homeo",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_ellipse_Fuv_rotation",
+      "doc": "Coverage C02 (Abstract & Section 1): on an ellipse, an affine map sends `Γ` to the unit circle and turns every `F_{u,v}` into a rigid rotation through twice the angle between the transformed directions (hence smoothly and topologically conjugate to a rotation).",
+      "line": 384,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_ellipse_Fuv_rotation",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_conjugate_2cycle_and_mutual",
+      "doc": "Coverage C03 (Abstract & Section 1): `v(u) ≠ u`, unique conjugate direction, `F_{u,v(u)}` swaps `A_u ↔ B_u` in a 2-cycle, rotation conjugacy forces `F_{u,v(u)}² = id` (`f_u` and `f_{v(u)}` commute), and commutativity implies mutual conjugacy `v(v(u)) = u`.",
+      "line": 400,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_conjugate_2cycle_and_mutual",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_cor_1_2_conjugate_pairs_only",
+      "doc": "Coverage C04 (Section 1 remark): Corollary 1.2 holds assuming rotation conjugacy only for conjugate pairs `(u, v(u))`.",
+      "line": 416,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_cor_1_2_conjugate_pairs_only",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_lorentz_billiard_helpers",
+      "doc": "Coverage C05 (Section 1, Corollary 1.3(b) proof helpers): distinct `(u, v)` form the null cone of `α₁ ⊗ α₂ + α₂ ⊗ α₁`; no 2-periodic orbit exists; the set of points whose orbit hits a `u`- or `v`-tangency point is countable.",
+      "line": 426,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_lorentz_billiard_helpers",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_sec2_setup_properties",
+      "doc": "Coverage C06 (Section 2 setup properties): support-function reconstruction and regularity of `w`, `m`, `u_±`, `f`, `q`, and `τ`.",
+      "line": 439,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_sec2_setup_properties",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_sec3_sheared_graphs",
+      "doc": "Coverage C07 (Section 3 sheared coordinate setup): `A - B = 2 γ̃(θ₀) = w'(θ₀) t(θ₀) + w(θ₀) e(θ₀)`, the conjugate direction `v(u)` of `u = [t(θ₀)]` is parallel to `m(θ₀) t(θ₀) + e(θ₀)`, and local `C^5` sheared graph representation near `A` and `B`.",
+      "line": 464,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_sec3_sheared_graphs",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_sec6_Vtilde_convergent",
+      "doc": "Coverage C08 (Section 6 setup): `Ṽ(z) = 192 ∑_{n=1}^∞ z^n / (2n - 2/3)` converges, is real-analytic (`AnalyticOnNhd ℝ Vtilde (Set.Ioo (-1) 1)`), and is differentiable term-by-term on `(-1, 1)`.",
+      "line": 491,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_sec6_Vtilde_convergent",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_sec6_slope_gap_and_q_zero",
+      "doc": "Coverage C09 (Section 6 & Figure 4 caption): strict slope-gap inequality for every `σ ∈ (0, 1)`, forcing `q ≡ 0` under the hypotheses of Theorem 1.1.",
+      "line": 502,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_sec6_slope_gap_and_q_zero",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_sec6_q_zero_ellipse",
+      "doc": "Coverage C10 (Section 1 Overview & Section 6 ellipse closure): under the hypotheses of Theorem 1.1 (`IsCkOval 5 Γ` and `HasConjugateCommutativity Γ`), `q ≡ 0` forces central symmetry, constant Blaschke function `f`, and `Γ` an ellipse.",
+      "line": 516,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_sec6_q_zero_ellipse",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_fig2_parallelogram",
+      "doc": "Coverage C11 (Figure 2 caption): inscribed-parallelogram characterization of `F_{u,v}² = id`.",
+      "line": 540,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_fig2_parallelogram",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_lem_3_1_polynomial_relation",
+      "doc": "Coverage C12 (Section 3, Lemma 3.1 printed polynomial relation): under the hypotheses of Lemma 3.1, `Y_B(X) = ℓ₁ Y_T(X) + ℓ₂ Y_T(X)² + o(X⁵)` as `X → 0`, where `ℓ₁ = b₂ / a₂` and `ℓ₂ = (b₄ - ℓ₁ a₄) / a₂²`.",
+      "line": 552,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_lem_3_1_polynomial_relation",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_sec6_homothety_bridge",
+      "doc": "Coverage C13 (Section 6 homothety normalization and bridge to Propositions 6.1–6.2): for any `C^5` strictly convex oval `Γ` with commuting conjugate involutions, the global homothety `Γ' = f_min^{-1/4} Γ` scales `f ↦ f / f_min` (normalizing `f_min = 1`), preserves `q`, yields `f' = (1 - q'²)⁻¹`, and expresses `q'` and `f'` as functions of intrinsic time `τ` satisfying the normalized conservation law and Radon duality hypotheses of Propositions 6.1 and 6.2.",
+      "line": 575,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_sec6_homothety_bridge",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "claim_sec7_intersecting_line_fixes_intersection",
+      "doc": "Coverage C14 (Section 7 Discussion): if `P, Q ∉ γ` are distinct points whose projective line `PQ` meets a projective oval `γ` at `X`, then `F_{P,Q} = σ_P ∘ σ_Q` fixes `X`.",
+      "line": 613,
+      "direct_cited_input": null,
+      "qualified_name": "GKT.Paper.claim_sec7_intersecting_line_fixes_intersection",
+      "file": "GKT/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "status": "PROVED"
+    }
+  ],
+  "computer_checks": [],
+  "not_formalized": []
+}
