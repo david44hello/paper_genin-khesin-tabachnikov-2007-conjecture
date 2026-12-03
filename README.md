@@ -1,6 +1,8 @@
-# The Genin–Khesin–Tabachnikov (2007) conjecture is true
+# The Genin–Khesin–Tabachnikov (2007) conjecture is true (Lean 4 Formalization)
 
 Author: Dave Goel
+
+This branch (`palomar/v2.02`) is the pure Apache-2.0 Lean 4 formalization and comparator snapshot for Palomar Registry submission (the full repository including the paper PDFs and LaTeX sources lives on `main` and at the Zenodo/Hexagon links below).
 
 ## Papers (v2.00)
 
@@ -11,15 +13,11 @@ Author: Dave Goel
   - Hexagon: https://hexagonmath.org/2611.01480
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24684156 (version 2.00: https://doi.org/10.5281/zenodo.24728982)
 
-## What is in this repository
+## Contents
 
-- `paper/` — frozen PDFs of the focused paper (`gkt_short_v2.00.pdf`) and expanded companion (`gkt_expanded_v2.00.pdf`).
-- `tex/short/` — public LaTeX source for the focused paper.
-- `tex/expanded/` — public LaTeX source for the expanded companion.
-- [lean/](lean/) — the Lean 4 formalization of *The Genin–Khesin–Tabachnikov (2007) conjecture is true* (pinned at tag [`v2.00`](https://github.com/david44hello/paper_genin-khesin-tabachnikov-2007-conjecture/tree/v2.00/lean); 34/34 focused results proved from Lean's three standard axioms alone; the expanded companion's own extensions are outside Lean scope). Its README says what is proved and how to verify it.
+- [lean/](lean/) — the Lean 4 formalization of *The Genin–Khesin–Tabachnikov (2007) conjecture is true* (34/34 focused results proved from Lean's three standard axioms alone; the expanded companion's own extensions are outside Lean scope), plus the Palomar Registry metadata (`formalization.yaml`), challenge (`RegistryChallenge.lean`), solution (`RegistrySolution.lean`), and comparator config (`comparator.json`). Start with [lean/README.md](lean/README.md).
 - [comparator/](comparator/) — the Lean statements with their proofs left out, and the setup that checks that the proof in `lean/` proves exactly these statements. Its README gives the one command.
 
-## Licensing
+## License
 
-- `paper/` and `tex/`: Copyright (C) Dave Goel 2026--now. All rights reserved.
-- `lean/` and `comparator/`: Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [LICENSE](LICENSE).
+Copyright (C) Dave Goel 2026--now. All files in this snapshot are licensed under the Apache License, Version 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
