@@ -34,15 +34,14 @@
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\dir}{\operatorname{dir}}
 
-\newcommand{\paperversion}{2.11}
-\newcommand{\paperdate}{December 4, 2026}
+\newcommand{\paperversion}{3}
+\newcommand{\paperdate}{December 20, 2026}
 \newcommand{\paperfirstdate}{November 30, 2026}
 
 \title{The Genin--Khesin--Tabachnikov (2007) conjecture is true}
 \author{Dave Goel}
 
 \gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://hexagonmath.org/2611.01480}\spacefactor=3000 }
-\gdef\fntwo{\raggedright Theorem~1.1, Corollary~1.2, and Corollary~1.3 are proved in Lean~4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000030&version=1} and on GitHub at \url{https://github.com/david44hello/paper_genin-khesin-tabachnikov-2007-conjecture/tree/v2.00/lean}\spacefactor=3000 }
 
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.85}
@@ -50,17 +49,30 @@
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.60}
 
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
 \begin{document}
 
-\maketitle\footnotetext[1]{\fnone}\footnotetext[2]{\fntwo}
+\maketitle
+\thispagestyle{empty}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_genin-khesin-tabachnikov-2007-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-30, 15:26 UTC} --- v1.03 / first public release (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24684159}{doi:10.5281/zenodo.24684159} (latest at \href{https://doi.org/10.5281/zenodo.24684158}{doi:10.5281/zenodo.24684158}); Hexagon \href{https://hexagonmath.org/2611.01481}{2611.01481} published \textbf{2026-11-30, 16:16 UTC}.
+\item \textbf{2026-12-04, 16:38 UTC} --- v2.11 (Zenodo \href{https://doi.org/10.5281/zenodo.24838244}{doi:10.5281/zenodo.24838244}; full Lean comparison at tag \texttt{v2.00}, registry snapshot at tag \texttt{v2.02}).
+\item \textbf{2026-12-20, 16:50 UTC} --- v3 (this version; Zenodo draft reserved; front-page wording standardized, mathematics and formalization unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25457734}{doi:10.5281/zenodo.25457734} and GitHub \url{https://github.com/david44hello/paper_genin-khesin-tabachnikov-2007-conjecture/tree/v3}
+\end{itemize}}
+\footnotetext[2]{\fnone}
+\footnotetext[3]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000030&version=1} (covering 7 targets on tag \texttt{v2.02}: Theorem~1.1, both forms of Corollary~1.2, both parts of Corollary~1.3, and two unit-circle witnesses). Lean source: \url{https://github.com/david44hello/paper_genin-khesin-tabachnikov-2007-conjecture/tree/v2.00/lean} Details: All 34 compared declarations on tag \texttt{v2.00} prove Theorem~1.1 (for any strictly convex $C^5$ oval with commuting conjugate involutions, with no positive-curvature requirement), both forms of Corollary~1.2, and both parts of Corollary~1.3 unconditionally from Lean's three standard axioms alone with zero custom axioms, while the 7-target Palomar registration is anchored separately to tag \texttt{v2.02}. The expanded companion~\cite{GoelExpanded} lies outside this Lean formalization.\spacefactor=3000 }
+\setcounter{footnote}{3}
 \vspace{-18pt}
 
 \begin{center}
-\footnotesize First version: \paperfirstdate. This version (\paperversion): \paperdate.
+\footnotesize \href{https://doi.org/10.5281/zenodo.24684159}{First version: \paperfirstdate.}\footnotemark[1]\quad This version: \paperdate.
 \end{center}
 
 \begin{abstract}
-For a strictly convex closed curve $\gamma \subset \R^2$ (an oval) and a direction $u \in \RP^1$, let $f_u : \gamma \to \gamma$ swap the endpoints of each chord parallel to $u$. For any pair $(u,v)$, $F_{u,v} := f_u \circ f_v$ is an orientation-preserving circle homeomorphism. On an ellipse, every $F_{u,v}$ is smoothly (and hence topologically) conjugate to a circle rotation (a rotation after relabeling its points). In 2007, Genin, Khesin, and Tabachnikov conjectured the converse for smooth ovals: if every $F_{u,v}$ is conjugate to a rotation, then $\gamma$ is an ellipse. Earlier partial results required a single common conjugating coordinate for all pairs $(u,v)$, or a centrally symmetric oval, or rotation conjugacy for a larger family of maps in which chords through a point outside $\gamma$ replace parallel chords, for every pair of outside points whose joining line misses $\gamma$; the question stayed open for general smooth ovals, even real-analytic ones. For each $u$, two points of $\gamma$ have supporting lines parallel to $u$; let the \emph{conjugate direction} $v(u)$ be the direction of the chord joining them. Because $F_{u,v(u)}$ swaps those two points in a $2$-cycle, rotation conjugacy forces $F_{u,v(u)}^2 = \id$ ($f_u$ and $f_{v(u)}$ commute). We prove that a strictly convex oval with five continuous derivatives ($C^5$; positive curvature is not assumed) is an ellipse if $f_u$ and $f_{v(u)}$ commute for all $u$. This resolves the Genin--Khesin--Tabachnikov (2007) conjecture completely by a short, self-contained proof.\footnotemark[1] These results are verified in Lean.\footnotemark[2]
+For a strictly convex closed curve $\gamma \subset \R^2$ (an oval) and a direction $u \in \RP^1$, let $f_u : \gamma \to \gamma$ swap the endpoints of each chord parallel to $u$. For any pair $(u,v)$, $F_{u,v} := f_u \circ f_v$ is an orientation-preserving circle homeomorphism. On an ellipse, every $F_{u,v}$ is smoothly (and hence topologically) conjugate to a circle rotation (a rotation after relabeling its points). In 2007, Genin, Khesin, and Tabachnikov conjectured the converse for smooth ovals: if every $F_{u,v}$ is conjugate to a rotation, then $\gamma$ is an ellipse. Earlier partial results required a single common conjugating coordinate for all pairs $(u,v)$, or a centrally symmetric oval, or rotation conjugacy for a larger family of maps in which chords through a point outside $\gamma$ replace parallel chords, for every pair of outside points whose joining line misses $\gamma$; the question stayed open for general smooth ovals, even real-analytic ones. For each $u$, two points of $\gamma$ have supporting lines parallel to $u$; let the \emph{conjugate direction} $v(u)$ be the direction of the chord joining them. Because $F_{u,v(u)}$ swaps those two points in a $2$-cycle, rotation conjugacy forces $F_{u,v(u)}^2 = \id$ ($f_u$ and $f_{v(u)}$ commute). We prove that a strictly convex oval with five continuous derivatives ($C^5$; positive curvature is not assumed) is an ellipse if $f_u$ and $f_{v(u)}$ commute for all $u$. This resolves the Genin--Khesin--Tabachnikov (2007) conjecture completely by a short, self-contained proof.\footnotemark[2] These results are verified in Lean.\footnotemark[3]
 \end{abstract}
 \vspace{-6pt}
 
