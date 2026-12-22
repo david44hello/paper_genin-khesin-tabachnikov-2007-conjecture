@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-22 20:50:32 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `541891f6c32774c59b2a6d376bd94546444e286b674e1fae0f9a39dc7ba344aa`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-22 20:50:30 UTC** (signed by DigiCert, serial `0x2CF99F356A4882C5EB5577351C1AE904`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-22 20:50 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981229 at 2026-12-22 21:34:03 UTC** (block hash `000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `541891f6c32774c59b2a6d376bd94546444e286b674e1fae0f9a39dc7ba344aa`) at **`2026-12-22 20:50:30 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Genin_Khesin_Tabachnikov_2007_Conjecture_Expanded_v3.pdf.tsr` certifies `Goel_Genin_Khesin_Tabachnikov_2007_Conjecture_Expanded_v3.pdf` (SHA-256 `00b5524f3ef1583f880160e2dd53f7d2440308c530cdeb1a9d6bcf2e44220812`) at **`2026-12-22 20:50:30 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `541891f6c32774c59b2a6d376bd94546444e286b674e1fae0f9a39dc7ba344aa`) — **Pending Bitcoin confirmation — submitted 2026-12-22 20:50 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Genin_Khesin_Tabachnikov_2007_Conjecture_Expanded_v3.pdf.ots` certifies `Goel_Genin_Khesin_Tabachnikov_2007_Conjecture_Expanded_v3.pdf` (SHA-256 `00b5524f3ef1583f880160e2dd53f7d2440308c530cdeb1a9d6bcf2e44220812`) — **Pending Bitcoin confirmation — submitted 2026-12-22 20:50 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `541891f6c32774c59b2a6d376bd94546444e286b674e1fae0f9a39dc7ba344aa`) — **Confirmed in Bitcoin block #981229 at `2026-12-22 21:34:03 UTC`** (block `000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349`).
+- **OpenTimestamps (`.ots`):** `Goel_Genin_Khesin_Tabachnikov_2007_Conjecture_Expanded_v3.pdf.ots` certifies `Goel_Genin_Khesin_Tabachnikov_2007_Conjecture_Expanded_v3.pdf` (SHA-256 `00b5524f3ef1583f880160e2dd53f7d2440308c530cdeb1a9d6bcf2e44220812`) — **Confirmed in Bitcoin block #981229 at `2026-12-22 21:34:03 UTC`** (block `000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25542631
